@@ -1636,16 +1636,22 @@ main>#p01.cover2{padding:56px 112px 132px}
 #s02 .pP03-sq{display:inline-block;max-width:100%;box-sizing:border-box;margin:12px 0 0;padding:2px 11px;border-radius:999px;background:#FEF3C7;color:#5C4A00;font-size:15px;font-weight:500;line-height:1.35}
 #s02 .pP03-sq b{font-weight:700;color:#9A5B06;margin-right:7px}
 #s02 .pP03-p{font-size:16px;line-height:1.75;color:var(--ink2);max-width:62em;margin:16px 0 0;word-break:keep-all}
-/* 01 규모 — 한 줄 띠: 서비스 | 조직 */
-#s02 .pP03-band{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3.4fr);margin-top:14px;border:1px solid #E3E7EC;border-radius:10px;background:#fff;overflow:hidden}
-#s02 .pP03-band .g{display:flex;align-items:stretch;padding:10px 6px 10px 14px;min-width:0}
-#s02 .pP03-band .g+.g{border-left:1px solid #E3E7EC;background:#F7F9FC}
-#s02 .pP03-band .lb{flex:none;align-self:center;font-size:11.5px;font-weight:700;color:var(--accent);padding-right:10px;line-height:1.3}
-#s02 .pP03-band .kv{flex:1 1 0;min-width:0;padding:0 8px;border-left:1px solid #EEF1F4}
-#s02 .pP03-band .kv b{display:block;font-size:clamp(19px,1.55vw,23px);font-weight:700;letter-spacing:-.02em;line-height:1.15;color:var(--ink);white-space:nowrap}
-#s02 .pP03-band .kv b small{font-size:.6em;font-weight:600;margin-left:2px;color:var(--ink2);letter-spacing:0}
-#s02 .pP03-band .kv span{display:block;white-space:nowrap;font-size:11.5px;color:var(--mute);line-height:1.35;margin-top:3px;word-break:keep-all}
-/* 02 풀고자 한 문제 — 과제 → 결정, 방정식 → 연결선 → 제품 다섯 줄(담당 실 색) */
+/* 01 규모 — 두 카드 나란히, 작게 */
+#s02 .pP03-sc{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;margin-top:16px;align-items:stretch}
+#s02 .pP03-pn{border:1px solid #E3E7EC;border-radius:10px;padding:13px 18px 13px;min-width:0;background:#fff}
+#s02 .pP03-pn .hd{display:flex;align-items:baseline;justify-content:space-between;gap:4px 10px;flex-wrap:wrap}
+#s02 .pP03-pn .e{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:600}
+#s02 .pP03-pn .lb{font-size:11.5px;color:var(--mute);background:#F2F4F7;border-radius:4px;padding:0 7px;line-height:1.6}
+#s02 .pP03-pn h4{font-size:15px;font-weight:700;margin:3px 0 8px;color:var(--ink)}
+#s02 .pP03-pn .pP03-nums{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 14px}
+#s02 .pP03-pn .pP03-nums b{font-size:clamp(20px,1.6vw,24px);margin-top:3px}
+#s02 .pP03-pn .pP03-nums span.d{font-size:12.5px;margin-top:3px;line-height:1.45}
+#s02 .pP03-pn .pP03-nums em{font-size:11.5px;margin-top:1px;line-height:1.4}
+#s02 .pP03-pn .pP03-tg{font-size:11px;padding:0 6px}
+#s02 .pP03-pn .lds{margin-top:9px;padding-top:9px;border-top:1px dashed #E3E7EC}
+#s02 .pP03-pn .lds .pP03-nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+#s02 .pP03-dots{display:block;width:100%;max-width:330px;height:auto;margin:0 0 8px}
+/* 03 풀고자 한 문제 — 과제 → 결정, 방정식 → 연결선 → 제품 다섯 줄(담당 실 색) */
 #s02 .pP03-pb{margin-top:16px;border:1px solid #E3E7EC;border-radius:12px;padding:14px 12px 12px;background:#fff}
 #s02 .pP03-cd{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1.15fr);align-items:stretch}
 #s02 .pP03-cd>div{border-radius:8px;padding:8px 14px;min-width:0}
@@ -1785,9 +1791,9 @@ main>#p01.cover2{padding:56px 112px 132px}
 #s02 .pP03-sq{margin-top:8px}
 #s02 .pP03-nt{font-size:12.5px;color:var(--mute);line-height:1.55;margin:8px 0 0;word-break:keep-all}
 #s02 .pP03-p{font-size:15px;line-height:1.65;margin:12px 0 0}
-@media (max-width:1100px){#s02 .pP03-band{grid-template-columns:minmax(0,1fr)}#s02 .pP03-band .g+.g{border-left:0;border-top:1px solid #E3E7EC}#s02 .p02org-units{grid-template-columns:minmax(0,1fr);gap:18px}#s02 .p02org-hbar,#s02 .p02org-u::before{display:none}#s02 .p02org-uc{min-height:0}}
+@media (max-width:1100px){#s02 .pP03-sc{grid-template-columns:minmax(0,1fr)}#s02 .p02org-units{grid-template-columns:minmax(0,1fr);gap:18px}#s02 .p02org-hbar,#s02 .p02org-u::before{display:none}#s02 .p02org-uc{min-height:0}}
 @media (max-width:860px){#s02 .pP03-cd{grid-template-columns:minmax(0,1fr)}#s02 .pP03-cd>.ar{padding:4px 0}#s02 .pP03-cd>.ar svg{transform:rotate(90deg)}#s02 .pP03-eq{padding:10px 0 0}#s02 .pP03-cn,#s02 .pP03-rw .ln{display:none}#s02 .pP03-fx{display:flex;flex-wrap:wrap;gap:6px 7px;align-items:center}#s02 .pP03-rw{grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr);row-gap:6px}#s02 .pP03-rw .nm,#s02 .pP03-rw .bl{grid-column:1/-1}#s02 .pP03-rw .bl{justify-content:flex-start}#s02 .pP03-rw.hd{display:none}}
-@media (max-width:720px){#s02 .p02org-leaders{flex-direction:column;align-items:stretch;gap:10px}#s02 .p02org-leaders .ln{display:none}#s02 .p02org-ld{width:auto}#s02 .p02org-ld+.p02org-ld{margin-left:0}#s02 .p02org-root{padding:18px 16px 16px}#s02 .p02org-root .big{font-size:52px}#s02 .p02org-direct .dots{display:none}#s02 .p02org-found #s02 .p02org-tag{margin-left:0}#s02 .pP03-band .g{flex-wrap:wrap;row-gap:10px;padding:10px 8px}#s02 .pP03-band .lb{flex-basis:100%;padding:0 0 0 6px}#s02 .pP03-band .kv{flex:1 0 30%}#s02 .pP03-band .kv:nth-child(5){border-left:0}#s02 .pP03-band .kv span{white-space:normal}#s02 .pP03-rw{grid-template-columns:minmax(0,1fr)}#s02 .pP03-rw .ar{display:none}}
+@media (max-width:720px){#s02 .p02org-leaders{flex-direction:column;align-items:stretch;gap:10px}#s02 .p02org-leaders .ln{display:none}#s02 .p02org-ld{width:auto}#s02 .p02org-ld+.p02org-ld{margin-left:0}#s02 .p02org-root{padding:18px 16px 16px}#s02 .p02org-root .big{font-size:52px}#s02 .p02org-direct .dots{display:none}#s02 .p02org-found #s02 .p02org-tag{margin-left:0}#s02 .pP03-pn .pP03-nums{grid-template-columns:repeat(2,minmax(0,1fr))}#s02 .pP03-rw{grid-template-columns:minmax(0,1fr)}#s02 .pP03-rw .ar{display:none}}
 @media (max-width:560px){#s02 .p02org-comp .bar i{font-size:10px}#s02 .pP03-fx span.t{padding:2px 9px;font-size:13px}}
 /* ===== PART II 축소 지도 공용 부품 (part2/fragments/minimap.html) ===== */
 .lm-mini{width:240px;max-width:100%;line-height:0}
@@ -2665,51 +2671,37 @@ main>#p01.cover2{padding:56px 112px 132px}
  <div class="pP03-top">
   <div>
    <p class="pP03-msg">대규모 복합 기술 플랫폼과 이를 구현할 전문 기술조직을 제로부터 구축하고, 상용화까지 주도.</p>
-   <p class="pP03-lede">2021~2022년 브랜디에서 두 경영진은 사업 문제 분석, 기술사업 전략, 전체 시스템 설계, 조직 구축, 대규모 상용 운영까지 <b>전 과정을 처음부터 이끌었다.</b> 규모 → 문제 → 조직 순서로 본다.</p>
+   <p class="pP03-lede">2021~2022년 브랜디에서 두 경영진은 사업 문제 분석, 기술사업 전략, 전체 시스템 설계, 조직 구축, 대규모 상용 운영까지 <b>전 과정을 처음부터 이끌었다.</b> 규모 → 조직 → 문제 순서로 본다.</p>
   </div>
   <nav class="pP03-nav" aria-label="PART I 흐름"><b>PART I 흐름</b><ol><li class=""><a href="#s01">P-01 · Leadership Background</a></li><li class="on"><a href="#s02">P-02 · From Zero to Scale</a></li></ol><div class="nx">다음 → PART II Engineering Landscape · Depth</div></nav>
  </div>
 
  <div class="pP03-sh" id="s02a"><div class="en"><i>01</i>Scale of Engineering</div><h3>대규모 상용 서비스 위에, 1명에서 48명의 전문 기술조직을 구축</h3></div>
- <div class="pP03-band">
-  <div class="g"><span class="lb">서비스</span>
-   <div class="kv"><b>1,900<small>만</small></b><span>누적 다운로드</span></div>
-   <div class="kv"><b>500<small>만</small></b><span>MAU</span></div>
-   <div class="kv"><b>5,000<small>억 원</small></b><span>연간 거래액</span></div>
-   <div class="kv"><b>30<small>억 건+</small></b><span>월 행동 이벤트</span></div>
-   <div class="kv"><b>1.5<small>억 건</small></b><span>하루 최대 상품 노출</span></div>
+ <div class="pP03-sc">
+  <div class="pP03-pn">
+   <div class="hd"><div class="e">Commercial Service Scale</div><span class="lb">당시 회사 전체</span></div><h4>당시 회사의 상용 서비스 규모</h4>
+   <div class="pP03-nums">
+    <div><b>1,900<small>만</small></b><span class="d">누적 다운로드</span><em>앱스플라이어 기준</em></div>
+    <div><b>500<small>만</small></b><span class="d">MAU</span><em>월간 활성 사용자</em></div>
+    <div><b>5,000<small>억 원</small></b><span class="d">연간 거래액</span></div>
+   </div>
+   <div class="lds"><div class="pP03-nums">
+    <div><span class="pP03-tg">시스템이 받은 부하</span><b>30<small>억 건+ / 월</small></b><span class="d">사용자 행동 이벤트</span><em>서비스 전체 · 일평균 약 250GB</em></div>
+    <div><span class="pP03-tg">특정 경로 처리량</span><b>1.5<small>억 건 / 일</small></b><span class="d">최대 상품 노출</span><em>추천·광고 송출 경로</em></div>
+   </div></div>
   </div>
-  <div class="g"><span class="lb">조직</span>
-   <div class="kv"><b>1 → 48<small>명</small></b><span>2021.03 본부 신설</span></div>
-   <div class="kv"><b>33<small>명</small></b><span>개발</span></div>
-   <div class="kv"><b>15<small>명</small></b><span>비개발</span></div>
-  </div>
- </div>
-
- <div class="pP03-sh" id="s02b"><div class="en"><i>02</i>Business Problem &amp; Technology Solutions</div><h3>풀고자 한 문제</h3></div>
- <div class="pP03-pb">
-  <div class="pP03-cd">
-   <div class="ch"><div class="e">Business Challenge · 2021</div><b>돈을 더 써도 거래액을 지킬 수 없는 구조</b><div class="s">광고비를 더 써서는 거래액을 지킬 수 없었다 · 유입 정보와 내부 거래 데이터 미연결</div></div>
-   <div class="ar"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9H14M10 5L14 9L10 13" fill="none" stroke="#7F95B2" stroke-width="1.6"/></svg></div>
-   <div class="dc"><div class="e">Strategic Decision</div><b>지출 대신 기술로 효율·수익성을 높인다</b><div class="s"><strong>“변동비 추가 없이 거래액을 만드는 시스템”</strong> · 모든 제품의 성과를 ‘거래액’ 한 기준으로 측정</div></div>
-  </div>
-  <div class="pP03-eq">
-   <p class="m">2022 전략 · 2021.12 — 각 항을 올리는 제품과 담당 실</p>
-   <div class="pP03-fx"><span class="t">유입수</span><em>×</em><span class="t">전환율</span><em>×</em><span class="t">객단가</span><em>=</em><span class="t r">거래액</span><em>+</em><span class="t tr">트래픽 수익화</span></div>
-   <div class="pP03-cn" aria-hidden="true"><i class="v" style="left:calc(calc(1 * (100% - 88px) / 10 + 0px) - 1px);height:9px"></i><i class="h lf" style="left:-26px;top:8px;width:calc(calc(1 * (100% - 88px) / 10 + 0px) + 26px)"></i><i class="v" style="left:calc(calc(3 * (100% - 88px) / 10 + 22px) - 1px);height:21px"></i><i class="h lf" style="left:-14px;top:20px;width:calc(calc(3 * (100% - 88px) / 10 + 22px) + 14px)"></i><i class="v" style="left:calc(calc(9 * (100% - 88px) / 10 + 88px) - 1px);height:9px"></i><i class="h rt" style="left:calc(calc(9 * (100% - 88px) / 10 + 88px) - 1px);top:8px;right:-28px"></i><i class="v" style="left:calc(calc(5 * (100% - 88px) / 10 + 44px) - 1px);height:21px"></i><i class="h rt" style="left:calc(calc(5 * (100% - 88px) / 10 + 44px) - 1px);top:20px;right:-16px"></i></div>
-   <div class="pP03-rws">
-  <div class="pP03-rw hd"><i class="ln p k1"></i><i class="ln p k2"></i><i class="ln p k3"></i><i class="ln p k4"></i><span>제품 · 올리는 항 · 담당 실</span><span>2022 계획</span><span></span><span>결과</span><span style="text-align:right">상세</span></div>
-  <div class="pP03-rw pP03-ub"><i class="ln p k1"></i><i class="ln p k2"></i><i class="ln p k3"></i><i class="ln e rt k4"></i><div class="nm"><b>AI 개인화 추천</b><span class="ow">AI·머신러닝 시스템 개발실</span><div class="l2"><span class="tm">× 객단가</span><small>노출당 거래액</small></div></div><div class="pP03-pl">노출당 거래액 32% 향상<small>같은 트래픽에서</small></div><div class="ar"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9H14M10 5L14 9L10 13" fill="none" stroke="#7F95B2" stroke-width="1.6"/></svg></div><div class="pP03-rs"><span class="pP03-tg">실측</span>노출당 거래액 약 60% 개선<small>2021.12부터 복수 엔진 경쟁</small></div><div class="bl"><a href="#s15">B-05</a><a href="#s16">B-06</a></div></div>
-  <div class="pP03-rw pP03-ug"><i class="ln p k1"></i><i class="ln p k2"></i><i class="ln e rt k3"></i><div class="nm"><b>AI 추천광고 플랫폼</b><span class="ow">AI 추천·광고 플랫폼 개발실</span><div class="l2"><span class="tm">+ 트래픽 수익화</span><small>광고 수익</small></div></div><div class="pP03-pl">트래픽 일부를 광고 수익으로<small>추천 지면에 광고를 함께 송출</small></div><div class="ar"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9H14M10 5L14 9L10 13" fill="none" stroke="#7F95B2" stroke-width="1.6"/></svg></div><div class="pP03-rs"><span class="pP03-tg">실측</span>출시 7개월 약 14억 원 광고 매출<small>2022년 1분기 정식 출시</small></div><div class="bl"><a href="#s12">B-02</a><a href="#s13">B-03</a><a href="#s14">B-04</a></div></div>
-  <div class="pP03-rw pP03-up"><i class="ln p k1"></i><i class="ln e lf k2"></i><div class="nm"><b>자동화·개인화 CRM</b><span class="ow">그로스 BI·CRM실</span><div class="l2"><span class="tm">× 전환율</span><small>기존 고객의 거래</small></div></div><div class="pP03-pl">거래액의 약 20%를 CRM으로<small>수동 CRM을 자동 CRM으로</small></div><div class="ar"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9H14M10 5L14 9L10 13" fill="none" stroke="#7F95B2" stroke-width="1.6"/></svg></div><div class="pP03-rs"><span class="pP03-tg">운영</span>자동 개인화 발송 운영</div><div class="bl"><a href="#s18">B-08</a></div></div>
-  <div class="pP03-rw pP03-up"><i class="ln e lf k1"></i><div class="nm"><b>유입기여분석 · BI</b><span class="ow">그로스 BI·CRM실</span><div class="l2"><span class="tm">유입수</span><small>유입 효율</small></div></div><div class="pP03-pl">같은 광고비로 광고 ROAS 1.5배<small>새는 광고비를 찾아 끈다</small></div><div class="ar"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9H14M10 5L14 9L10 13" fill="none" stroke="#7F95B2" stroke-width="1.6"/></svg></div><div class="pP03-rs"><span class="pP03-tg">운영</span>2021.11–2022.07 개발 · 운영</div><div class="bl"><a href="#s18">B-08</a></div></div>
-  <div class="pP03-rw pP03-ug base"><div class="nm"><b>데이터인프라</b><span class="ow">AI 추천·광고 플랫폼 개발실</span><div class="l2"><span class="tm">네 항 공통</span><small>네 항 모두를 재는 공통 바닥</small></div></div><div class="pP03-pl so">구성 · 같은 행동 이벤트를 공유<small>광고 · 추천 · 그로스가 함께 씀</small></div><div class="ar"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9H14M10 5L14 9L10 13" fill="none" stroke="#7F95B2" stroke-width="1.6"/></svg></div><div class="pP03-rs"><span class="pP03-tg">규모</span>월 30억 건+ 행동 이벤트<small>Amazon MSK · Glue · EMR</small></div><div class="bl"><a href="#s11">B-01</a><a href="#s17">B-07</a></div></div>
+  <div class="pP03-pn">
+   <div class="hd"><div class="e">Engineering Organization Scale</div></div><h4>본부가 처음부터 구축한 전문 기술조직</h4>
+   <svg class="pP03-dots" viewBox="0 0 330 62" role="img" aria-label="1명에서 48명으로: 개발 33명, 비개발 15명"><circle cx="8" cy="31" r="5.5" fill="#2F4B6C"/><text x="8" y="53" text-anchor="middle" style="font-size:10px;fill:#6E7988;font-family:var(--sans)">1명</text><path d="M20 31H40" stroke="#7F95B2" stroke-width="1.5" fill="none"/><path d="M36 27L41 31L36 35" stroke="#7F95B2" stroke-width="1.5" fill="none"/><circle cx="56" cy="7" r="5.5" fill="#2F4B6C"/><circle cx="79" cy="7" r="5.5" fill="#2F4B6C"/><circle cx="102" cy="7" r="5.5" fill="#2F4B6C"/><circle cx="125" cy="7" r="5.5" fill="#2F4B6C"/><circle cx="148" cy="7" r="5.5" fill="#2F4B6C"/><circle cx="171" cy="7" r="5.5" fill="#2F4B6C"/><circle cx="194" cy="7" r="5.5" fill="#2F4B6C"/><circle cx="217" cy="7" r="5.5" fill="#2F4B6C"/><circle cx="240" cy="7" r="5.5" fill="#2F4B6C"/><circle cx="263" cy="7" r="5.5" fill="#2F4B6C"/><circle cx="286" cy="7" r="5.5" fill="#2F4B6C"/><circle cx="309" cy="7" r="5.5" fill="#2F4B6C"/><circle cx="56" cy="23" r="5.5" fill="#2F4B6C"/><circle cx="79" cy="23" r="5.5" fill="#2F4B6C"/><circle cx="102" cy="23" r="5.5" fill="#2F4B6C"/><circle cx="125" cy="23" r="5.5" fill="#2F4B6C"/><circle cx="148" cy="23" r="5.5" fill="#2F4B6C"/><circle cx="171" cy="23" r="5.5" fill="#2F4B6C"/><circle cx="194" cy="23" r="5.5" fill="#2F4B6C"/><circle cx="217" cy="23" r="5.5" fill="#2F4B6C"/><circle cx="240" cy="23" r="5.5" fill="#2F4B6C"/><circle cx="263" cy="23" r="5.5" fill="#2F4B6C"/><circle cx="286" cy="23" r="5.5" fill="#2F4B6C"/><circle cx="309" cy="23" r="5.5" fill="#2F4B6C"/><circle cx="56" cy="39" r="5.5" fill="#2F4B6C"/><circle cx="79" cy="39" r="5.5" fill="#2F4B6C"/><circle cx="102" cy="39" r="5.5" fill="#2F4B6C"/><circle cx="125" cy="39" r="5.5" fill="#2F4B6C"/><circle cx="148" cy="39" r="5.5" fill="#2F4B6C"/><circle cx="171" cy="39" r="5.5" fill="#2F4B6C"/><circle cx="194" cy="39" r="5.5" fill="#2F4B6C"/><circle cx="217" cy="39" r="5.5" fill="#2F4B6C"/><circle cx="240" cy="39" r="5.5" fill="#2F4B6C"/><circle cx="263" cy="39" r="5.5" fill="#C9D6E5"/><circle cx="286" cy="39" r="5.5" fill="#C9D6E5"/><circle cx="309" cy="39" r="5.5" fill="#C9D6E5"/><circle cx="56" cy="55" r="5.5" fill="#C9D6E5"/><circle cx="79" cy="55" r="5.5" fill="#C9D6E5"/><circle cx="102" cy="55" r="5.5" fill="#C9D6E5"/><circle cx="125" cy="55" r="5.5" fill="#C9D6E5"/><circle cx="148" cy="55" r="5.5" fill="#C9D6E5"/><circle cx="171" cy="55" r="5.5" fill="#C9D6E5"/><circle cx="194" cy="55" r="5.5" fill="#C9D6E5"/><circle cx="217" cy="55" r="5.5" fill="#C9D6E5"/><circle cx="240" cy="55" r="5.5" fill="#C9D6E5"/><circle cx="263" cy="55" r="5.5" fill="#C9D6E5"/><circle cx="286" cy="55" r="5.5" fill="#C9D6E5"/><circle cx="309" cy="55" r="5.5" fill="#C9D6E5"/></svg>
+   <div class="pP03-nums">
+    <div><span class="pP03-tg ac">신규 구축</span><b>1 → 48<small>명</small></b><span class="d">데이터·AI 기술본부</span><em>2021.03 본부 신설부터</em></div>
+    <div><span class="pP03-tg ac">개발 전문인력</span><b>33<small>명</small></b><span class="d">클라이언트·백엔드·ML·DE·DS</span><em>대부분 백엔드·데이터·SRE·MLOps</em></div>
+    <div><span class="pP03-tg ac">비개발 인력</span><b>15<small>명</small></b><span class="d">PM·기획·데이터 분석·마케팅</span><em>3실 · 본부 직속</em></div>
    </div>
   </div>
-  <div class="pP03-lg"><span class="pP03-ub"><i class="c"></i>AI·머신러닝 시스템 개발실</span><span class="pP03-ug"><i class="c"></i>AI 추천·광고 플랫폼 개발실</span><span class="pP03-up"><i class="c"></i>그로스 BI·CRM실</span><span class="sep"></span><span><i></i>실선: 실측·운영</span><span><i class="d"></i>점선: 2022 계획</span></div>
  </div>
 
- <div class="pP03-sh" id="s02c"><div class="en"><i>03</i>Division &amp; Structure</div><h3>설립한 본부 및 구성</h3></div>
+ <div class="pP03-sh" id="s02b"><div class="en"><i>02</i>Division &amp; Structure</div><h3>설립한 본부 및 구성</h3></div>
  <div class="p02org" aria-label="데이터·AI 기술본부 조직도">
   <div class="p02org-root">
    <div class="en">Data &amp; AI Technology Division</div>
@@ -2776,6 +2768,29 @@ main>#p01.cover2{padding:56px 112px 132px}
    <span>3실이 함께 쓰는 실행·배포·관측·보안 기반 · EKS · Terraform · ISMS</span>
    <a class="p02org-tag" href="#s17">B-07</a>
   </div>
+ </div>
+
+ <div class="pP03-sh" id="s02c"><div class="en"><i>03</i>Business Problem &amp; Technology Solutions</div><h3>풀고자 한 문제</h3></div>
+ <div class="pP03-pb">
+  <div class="pP03-cd">
+   <div class="ch"><div class="e">Business Challenge · 2021</div><b>돈을 더 써도 거래액을 지킬 수 없는 구조</b><div class="s">광고비를 더 써서는 거래액을 지킬 수 없었다 · 유입 정보와 내부 거래 데이터 미연결</div></div>
+   <div class="ar"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9H14M10 5L14 9L10 13" fill="none" stroke="#7F95B2" stroke-width="1.6"/></svg></div>
+   <div class="dc"><div class="e">Strategic Decision</div><b>지출 대신 기술로 효율·수익성을 높인다</b><div class="s"><strong>“변동비 추가 없이 거래액을 만드는 시스템”</strong> · 모든 제품의 성과를 ‘거래액’ 한 기준으로 측정</div></div>
+  </div>
+  <div class="pP03-eq">
+   <p class="m">전략 — 각 항을 올리는 제품과 담당 실</p>
+   <div class="pP03-fx"><span class="t">유입수</span><em>×</em><span class="t">전환율</span><em>×</em><span class="t">객단가</span><em>=</em><span class="t r">거래액</span><em>+</em><span class="t tr">트래픽 수익화</span></div>
+   <div class="pP03-cn" aria-hidden="true"><i class="v" style="left:calc(calc(1 * (100% - 88px) / 10 + 0px) - 1px);height:9px"></i><i class="h lf" style="left:-26px;top:8px;width:calc(calc(1 * (100% - 88px) / 10 + 0px) + 26px)"></i><i class="v" style="left:calc(calc(3 * (100% - 88px) / 10 + 22px) - 1px);height:21px"></i><i class="h lf" style="left:-14px;top:20px;width:calc(calc(3 * (100% - 88px) / 10 + 22px) + 14px)"></i><i class="v" style="left:calc(calc(9 * (100% - 88px) / 10 + 88px) - 1px);height:9px"></i><i class="h rt" style="left:calc(calc(9 * (100% - 88px) / 10 + 88px) - 1px);top:8px;right:-28px"></i><i class="v" style="left:calc(calc(5 * (100% - 88px) / 10 + 44px) - 1px);height:21px"></i><i class="h rt" style="left:calc(calc(5 * (100% - 88px) / 10 + 44px) - 1px);top:20px;right:-16px"></i></div>
+   <div class="pP03-rws">
+  <div class="pP03-rw hd"><i class="ln p k1"></i><i class="ln p k2"></i><i class="ln p k3"></i><i class="ln p k4"></i><span>제품 · 올리는 항 · 담당 실</span><span>계획</span><span></span><span>결과</span><span style="text-align:right">상세</span></div>
+  <div class="pP03-rw pP03-ub"><i class="ln p k1"></i><i class="ln p k2"></i><i class="ln p k3"></i><i class="ln e rt k4"></i><div class="nm"><b>AI 개인화 추천</b><span class="ow">AI·머신러닝 시스템 개발실</span><div class="l2"><span class="tm">× 객단가</span><small>노출당 거래액</small></div></div><div class="pP03-pl">노출당 거래액 32% 향상<small>같은 트래픽에서</small></div><div class="ar"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9H14M10 5L14 9L10 13" fill="none" stroke="#7F95B2" stroke-width="1.6"/></svg></div><div class="pP03-rs"><span class="pP03-tg">실측</span>노출당 거래액 약 60% 개선<small>2021.12부터 복수 엔진 경쟁</small></div><div class="bl"><a href="#s15">B-05</a><a href="#s16">B-06</a></div></div>
+  <div class="pP03-rw pP03-ug"><i class="ln p k1"></i><i class="ln p k2"></i><i class="ln e rt k3"></i><div class="nm"><b>AI 추천광고 플랫폼</b><span class="ow">AI 추천·광고 플랫폼 개발실</span><div class="l2"><span class="tm">+ 트래픽 수익화</span><small>광고 수익</small></div></div><div class="pP03-pl">트래픽 일부를 광고 수익으로<small>추천 지면에 광고를 함께 송출</small></div><div class="ar"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9H14M10 5L14 9L10 13" fill="none" stroke="#7F95B2" stroke-width="1.6"/></svg></div><div class="pP03-rs"><span class="pP03-tg">실측</span>출시 7개월 약 14억 원 광고 매출<small>2022년 1분기 정식 출시</small></div><div class="bl"><a href="#s12">B-02</a><a href="#s13">B-03</a><a href="#s14">B-04</a></div></div>
+  <div class="pP03-rw pP03-up"><i class="ln p k1"></i><i class="ln e lf k2"></i><div class="nm"><b>자동화·개인화 CRM</b><span class="ow">그로스 BI·CRM실</span><div class="l2"><span class="tm">× 전환율</span><small>기존 고객의 거래</small></div></div><div class="pP03-pl">거래액의 약 20%를 CRM으로<small>수동 CRM을 자동 CRM으로</small></div><div class="ar"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9H14M10 5L14 9L10 13" fill="none" stroke="#7F95B2" stroke-width="1.6"/></svg></div><div class="pP03-rs"><span class="pP03-tg">운영</span>자동 개인화 발송 운영</div><div class="bl"><a href="#s18">B-08</a></div></div>
+  <div class="pP03-rw pP03-up"><i class="ln e lf k1"></i><div class="nm"><b>유입기여분석 · BI</b><span class="ow">그로스 BI·CRM실</span><div class="l2"><span class="tm">유입수</span><small>유입 효율</small></div></div><div class="pP03-pl">같은 광고비로 광고 ROAS 1.5배<small>새는 광고비를 찾아 끈다</small></div><div class="ar"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9H14M10 5L14 9L10 13" fill="none" stroke="#7F95B2" stroke-width="1.6"/></svg></div><div class="pP03-rs"><span class="pP03-tg">운영</span>2021.11–2022.07 개발 · 운영</div><div class="bl"><a href="#s18">B-08</a></div></div>
+  <div class="pP03-rw pP03-ug base"><div class="nm"><b>데이터인프라</b><span class="ow">AI 추천·광고 플랫폼 개발실</span><div class="l2"><span class="tm">네 항 공통</span><small>네 항 모두를 재는 공통 바닥</small></div></div><div class="pP03-pl so">구성 · 같은 행동 이벤트를 공유<small>광고 · 추천 · 그로스가 함께 씀</small></div><div class="ar"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9H14M10 5L14 9L10 13" fill="none" stroke="#7F95B2" stroke-width="1.6"/></svg></div><div class="pP03-rs"><span class="pP03-tg">규모</span>월 30억 건+ 행동 이벤트<small>Amazon MSK · Glue · EMR</small></div><div class="bl"><a href="#s11">B-01</a><a href="#s17">B-07</a></div></div>
+   </div>
+  </div>
+  <div class="pP03-lg"><span class="pP03-ub"><i class="c"></i>AI·머신러닝 시스템 개발실</span><span class="pP03-ug"><i class="c"></i>AI 추천·광고 플랫폼 개발실</span><span class="pP03-up"><i class="c"></i>그로스 BI·CRM실</span><span class="sep"></span><span><i></i>실선: 실측·운영</span><span><i class="d"></i>점선: 계획</span></div>
  </div>
 </div>
 
@@ -6215,7 +6230,7 @@ row.append(r1,blk,ex,r2,ag);
 <script>
 (function(){
 /* ---------- table of contents (새 목차) ---------- */
-const PARTS=[{"pt": "EXECUTIVE OVERVIEW", "tt": "", "n": "·", "ov": null, "pages": [{"id": "who", "no": "01", "t": "Who We Are", "k": "keep", "d": "어떤 경험과 역량을 가진 팀인가"}, {"id": "core", "no": "02", "t": "Core Engineering Capabilities", "k": "keep", "d": "기존 기술 수행 실적 및 현재 기술개발 영역"}, {"id": "wcd", "no": "03", "t": "What We Can Do", "k": "keep", "d": "그래서 어떤 사업과 기술개발을 수행할 수 있는가"}]}, {"pt": "PART I", "tt": "Engineering Background", "n": "I", "ov": "part1", "pages": [{"id": "s01", "no": "P-01", "t": "Leadership Background", "k": "item", "d": "경영진의 전문성 및 주요 경력"}, {"id": "s02", "no": "P-02", "t": "From Zero to Scale", "k": "item", "d": "대규모 복합 기술사업과 전문 기술조직의 신규 설계·구축 및 총괄"}, {"id": "s02a", "no": "01", "t": "Scale of Engineering", "k": "sub", "d": "규모"}, {"id": "s02b", "no": "02", "t": "Business Problem", "k": "sub", "d": "풀고자 한 문제"}, {"id": "s02c", "no": "03", "t": "Division & Structure", "k": "sub", "d": "설립한 본부 및 구성"}]}, {"pt": "PART II", "tt": "Engineering Evidence", "n": "II", "ov": "part2", "pages": [{"id": "landscape", "no": "", "t": "Engineering Landscape", "k": "grp"}, {"id": "s05", "no": "01", "t": "Scale & Scope", "k": "sub", "d": "하나의 본부 안에서 각 실은 어떤 기술 영역을 맡았는가?"}, {"id": "s06", "no": "02", "t": "Connected System Architecture", "k": "sub", "d": "노출 한 번이 송출·과금·학습을 한 바퀴 도는 구조"}, {"id": "chapter-b", "no": "CHAPTER B", "t": "Engineering Depth", "k": "grp", "d": "고난도 기술 문제와 엔지니어링 해결 경험"}, {"id": "s11", "no": "B-01", "t": "Data Architecture & Scalability", "k": "sub", "d": "월 30억 건의 데이터를 처리하기 위해 기존 아키텍처의 한계를 어떻게 극복했는가?"}, {"id": "s12", "no": "B-02", "t": "System Architecture & Domain Decomposition", "k": "sub", "d": "복잡하게 얽혀 있던 대규모 상용 시스템을 어떻게 독립적으로 확장 가능한 구조로 재설계했는가?"}, {"id": "s13", "no": "B-03", "t": "High-performance System Engineering", "k": "sub", "d": "일 최대 1.5억 건의 상품 노출 환경에서 어떻게 실시간 정확성을 유지하면서 처리 속도를 높였는가?"}, {"id": "s14", "no": "B-04", "t": "Large-scale Financial Transactions & Data Integrity", "k": "sub", "d": "대규모 이벤트가 금전적 거래로 이어지는 환경에서 어떻게 트랜잭션의 정합성을 확보했는가?"}, {"id": "s15", "no": "B-05", "t": "AI Optimization Objectives & Attribution Engineering", "k": "sub", "d": "노출・거래액 어트리뷰션을 어떻게 AI 모델 최적화 지표로 설계·측정했는가?"}, {"id": "s16", "no": "B-06", "t": "Production AI & MAB-driven Multi-model MLOps", "k": "sub", "d": "대규모 상용 환경에서 복수 AI 모델의 동시 서빙부터 성과 기반 동적 트래픽 배분까지 어떻게 구현했는가?"}, {"id": "s17", "no": "B-07", "t": "Enterprise Infrastructure & Security", "k": "sub", "d": "대규모 상용 복합 시스템의 인프라를 어떻게 보안 요건을 충족하면서 재구축·이관했는가?"}, {"id": "s18", "no": "B-08", "t": "Business Intelligence & CRM Engineering", "k": "sub", "d": "흩어진 유입·고객 데이터를 어떻게 거래액 한 기준으로 묶어 광고 성과 판단과 개인화 CRM을 자동화했는가?"}, {"id": "s19", "no": "", "t": "Continued Engineering Track Record", "k": "solo"}]}, {"pt": "PART III", "tt": "Current Engineering", "n": "III", "ov": "part3", "pages": [{"id": "s20", "no": "01", "t": "AgentSO — Platform Overview", "k": "item"}, {"id": "s21", "no": "02", "t": "Agent Platform Architecture", "k": "item"}, {"id": "s22", "no": "03", "t": "Control Plane & Orchestration", "k": "item"}, {"id": "s23", "no": "04", "t": "Agent Harness & Runtime", "k": "item"}, {"id": "s24", "no": "05", "t": "Execution Infrastructure", "k": "item"}]}];
+const PARTS=[{"pt": "EXECUTIVE OVERVIEW", "tt": "", "n": "·", "ov": null, "pages": [{"id": "who", "no": "01", "t": "Who We Are", "k": "keep", "d": "어떤 경험과 역량을 가진 팀인가"}, {"id": "core", "no": "02", "t": "Core Engineering Capabilities", "k": "keep", "d": "기존 기술 수행 실적 및 현재 기술개발 영역"}, {"id": "wcd", "no": "03", "t": "What We Can Do", "k": "keep", "d": "그래서 어떤 사업과 기술개발을 수행할 수 있는가"}]}, {"pt": "PART I", "tt": "Engineering Background", "n": "I", "ov": "part1", "pages": [{"id": "s01", "no": "P-01", "t": "Leadership Background", "k": "item", "d": "경영진의 전문성 및 주요 경력"}, {"id": "s02", "no": "P-02", "t": "From Zero to Scale", "k": "item", "d": "대규모 복합 기술사업과 전문 기술조직의 신규 설계·구축 및 총괄"}, {"id": "s02a", "no": "01", "t": "Scale of Engineering", "k": "sub", "d": "규모"}, {"id": "s02b", "no": "02", "t": "Division & Structure", "k": "sub", "d": "설립한 본부 및 구성"}, {"id": "s02c", "no": "03", "t": "Business Problem", "k": "sub", "d": "풀고자 한 문제"}]}, {"pt": "PART II", "tt": "Engineering Evidence", "n": "II", "ov": "part2", "pages": [{"id": "landscape", "no": "", "t": "Engineering Landscape", "k": "grp"}, {"id": "s05", "no": "01", "t": "Scale & Scope", "k": "sub", "d": "하나의 본부 안에서 각 실은 어떤 기술 영역을 맡았는가?"}, {"id": "s06", "no": "02", "t": "Connected System Architecture", "k": "sub", "d": "노출 한 번이 송출·과금·학습을 한 바퀴 도는 구조"}, {"id": "chapter-b", "no": "CHAPTER B", "t": "Engineering Depth", "k": "grp", "d": "고난도 기술 문제와 엔지니어링 해결 경험"}, {"id": "s11", "no": "B-01", "t": "Data Architecture & Scalability", "k": "sub", "d": "월 30억 건의 데이터를 처리하기 위해 기존 아키텍처의 한계를 어떻게 극복했는가?"}, {"id": "s12", "no": "B-02", "t": "System Architecture & Domain Decomposition", "k": "sub", "d": "복잡하게 얽혀 있던 대규모 상용 시스템을 어떻게 독립적으로 확장 가능한 구조로 재설계했는가?"}, {"id": "s13", "no": "B-03", "t": "High-performance System Engineering", "k": "sub", "d": "일 최대 1.5억 건의 상품 노출 환경에서 어떻게 실시간 정확성을 유지하면서 처리 속도를 높였는가?"}, {"id": "s14", "no": "B-04", "t": "Large-scale Financial Transactions & Data Integrity", "k": "sub", "d": "대규모 이벤트가 금전적 거래로 이어지는 환경에서 어떻게 트랜잭션의 정합성을 확보했는가?"}, {"id": "s15", "no": "B-05", "t": "AI Optimization Objectives & Attribution Engineering", "k": "sub", "d": "노출・거래액 어트리뷰션을 어떻게 AI 모델 최적화 지표로 설계·측정했는가?"}, {"id": "s16", "no": "B-06", "t": "Production AI & MAB-driven Multi-model MLOps", "k": "sub", "d": "대규모 상용 환경에서 복수 AI 모델의 동시 서빙부터 성과 기반 동적 트래픽 배분까지 어떻게 구현했는가?"}, {"id": "s17", "no": "B-07", "t": "Enterprise Infrastructure & Security", "k": "sub", "d": "대규모 상용 복합 시스템의 인프라를 어떻게 보안 요건을 충족하면서 재구축·이관했는가?"}, {"id": "s18", "no": "B-08", "t": "Business Intelligence & CRM Engineering", "k": "sub", "d": "흩어진 유입·고객 데이터를 어떻게 거래액 한 기준으로 묶어 광고 성과 판단과 개인화 CRM을 자동화했는가?"}, {"id": "s19", "no": "", "t": "Continued Engineering Track Record", "k": "solo"}]}, {"pt": "PART III", "tt": "Current Engineering", "n": "III", "ov": "part3", "pages": [{"id": "s20", "no": "01", "t": "AgentSO — Platform Overview", "k": "item"}, {"id": "s21", "no": "02", "t": "Agent Platform Architecture", "k": "item"}, {"id": "s22", "no": "03", "t": "Control Plane & Orchestration", "k": "item"}, {"id": "s23", "no": "04", "t": "Agent Harness & Runtime", "k": "item"}, {"id": "s24", "no": "05", "t": "Execution Infrastructure", "k": "item"}]}];
 const esc=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");
 const NAME={p01:"Cover"},PNO={p01:""},PIDX={p01:0};
 PARTS.forEach((P,i)=>{if(P.ov){NAME[P.ov]=P.tt;PNO[P.ov]=P.pt;PIDX[P.ov]=i;}
