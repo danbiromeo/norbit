@@ -1636,25 +1636,19 @@ main>#p01.cover2{padding:56px 112px 132px}
 #s02 .pP03-sq{display:inline-block;max-width:100%;box-sizing:border-box;margin:12px 0 0;padding:2px 11px;border-radius:999px;background:#FEF3C7;color:#5C4A00;font-size:15px;font-weight:500;line-height:1.35}
 #s02 .pP03-sq b{font-weight:700;color:#9A5B06;margin-right:7px}
 #s02 .pP03-p{font-size:16px;line-height:1.75;color:var(--ink2);max-width:62em;margin:16px 0 0;word-break:keep-all}
-/* 01 규모 — 두 카드 나란히, 작게 */
-#s02 .pP03-sc{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;margin-top:16px;align-items:stretch}
-#s02 .pP03-pn{border:1px solid #E3E7EC;border-radius:10px;padding:13px 18px 13px;min-width:0;background:#fff}
-#s02 .pP03-pn .hd{display:flex;align-items:baseline;justify-content:space-between;gap:4px 10px;flex-wrap:wrap}
-#s02 .pP03-pn .e{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:600}
-#s02 .pP03-pn .lb{font-size:11.5px;color:var(--mute);background:#F2F4F7;border-radius:4px;padding:0 7px;line-height:1.6}
-#s02 .pP03-pn h4{font-size:15px;font-weight:700;margin:3px 0 8px;color:var(--ink)}
-#s02 .pP03-pn .pP03-nums{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 14px}
-#s02 .pP03-pn .pP03-nums b{font-size:clamp(20px,1.6vw,24px);margin-top:3px}
-#s02 .pP03-pn .pP03-nums span.d{font-size:12.5px;margin-top:3px;line-height:1.45}
-#s02 .pP03-pn .pP03-nums em{font-size:11.5px;margin-top:1px;line-height:1.4}
-#s02 .pP03-pn .pP03-tg{font-size:11px;padding:0 6px}
-#s02 .pP03-pn .lds{margin-top:9px;padding-top:9px;border-top:1px dashed #E3E7EC}
-#s02 .pP03-pn .lds .pP03-nums{grid-template-columns:repeat(2,minmax(0,1fr))}
-#s02 .pP03-dots{display:block;width:100%;max-width:330px;height:auto;margin:0 0 8px}
-/* 02 풀고자 한 문제 — 과제 → 결정, 방정식, 제품 다섯 줄 */
-#s02 .pP03-pb{margin-top:16px;border:1px solid #E3E7EC;border-radius:12px;padding:14px 18px 12px;background:#fff}
+/* 01 규모 — 한 줄 띠: 서비스 | 조직 */
+#s02 .pP03-band{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3.4fr);margin-top:14px;border:1px solid #E3E7EC;border-radius:10px;background:#fff;overflow:hidden}
+#s02 .pP03-band .g{display:flex;align-items:stretch;padding:10px 6px 10px 14px;min-width:0}
+#s02 .pP03-band .g+.g{border-left:1px solid #E3E7EC;background:#F7F9FC}
+#s02 .pP03-band .lb{flex:none;align-self:center;font-size:11.5px;font-weight:700;color:var(--accent);padding-right:10px;line-height:1.3}
+#s02 .pP03-band .kv{flex:1 1 0;min-width:0;padding:0 8px;border-left:1px solid #EEF1F4}
+#s02 .pP03-band .kv b{display:block;font-size:clamp(19px,1.55vw,23px);font-weight:700;letter-spacing:-.02em;line-height:1.15;color:var(--ink);white-space:nowrap}
+#s02 .pP03-band .kv b small{font-size:.6em;font-weight:600;margin-left:2px;color:var(--ink2);letter-spacing:0}
+#s02 .pP03-band .kv span{display:block;white-space:nowrap;font-size:11.5px;color:var(--mute);line-height:1.35;margin-top:3px;word-break:keep-all}
+/* 02 풀고자 한 문제 — 과제 → 결정, 방정식 → 연결선 → 제품 다섯 줄(담당 실 색) */
+#s02 .pP03-pb{margin-top:16px;border:1px solid #E3E7EC;border-radius:12px;padding:14px 12px 12px;background:#fff}
 #s02 .pP03-cd{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1.15fr);align-items:stretch}
-#s02 .pP03-cd>div{border-radius:8px;padding:9px 14px;min-width:0}
+#s02 .pP03-cd>div{border-radius:8px;padding:8px 14px;min-width:0}
 #s02 .pP03-cd .ch{background:#F7F8FA;border:1px solid #E3E7EC}
 #s02 .pP03-cd .dc{background:#EEF2F7;border:1px solid #D5DCE5}
 #s02 .pP03-cd .e{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
@@ -1663,31 +1657,55 @@ main>#p01.cover2{padding:56px 112px 132px}
 #s02 .pP03-cd .s strong{color:var(--accent);font-weight:700}
 #s02 .pP03-cd>.ar{display:flex;align-items:center;justify-content:center;padding:0}
 #s02 .pP03-cd>.ar svg{width:16px;height:16px}
-#s02 .pP03-fx{display:flex;flex-wrap:wrap;align-items:center;gap:6px 7px;margin:12px 0 4px;padding-top:12px;border-top:1px dashed #E3E7EC}
-#s02 .pP03-fx .m{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--mute);margin-right:8px;line-height:1.35}
-#s02 .pP03-fx span.t{font-size:14px;font-weight:700;color:var(--ink);border:1px solid #3F5675;border-radius:6px;padding:3px 14px;background:#fff;white-space:nowrap}
+#s02 .pP03-ub{--c:#4A72C4;--t:#EDF2FB}#s02 .pP03-ug{--c:#3E9B6B;--t:#EAF5EF}#s02 .pP03-up{--c:#7F5BBF;--t:#F3EFFA}
+#s02 .pP03-eq{margin-top:12px;padding:10px 30px 0;border-top:1px dashed #E3E7EC}
+#s02 .pP03-eq .m{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--mute);margin:0 0 6px}
+#s02 .pP03-fx{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr);align-items:center}
+#s02 .pP03-fx span.t{justify-self:center;font-size:14px;font-weight:700;color:var(--ink);border:1px solid #3F5675;border-radius:6px;padding:3px 16px;background:#fff;white-space:nowrap;line-height:1.5}
 #s02 .pP03-fx span.t.r{background:#C9D6E5}
 #s02 .pP03-fx span.t.tr{background:#F3F5F8}
-#s02 .pP03-fx em{font-style:normal;color:var(--mute);font-size:14px;font-weight:600}
-#s02 .pP03-rw{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 16px minmax(0,1.15fr) 136px;gap:10px;align-items:center;padding:7px 0;border-top:1px solid #EEF1F4}
-#s02 .pP03-rw.hd{border-top:0;padding:6px 0 3px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--mute);text-transform:uppercase}
+#s02 .pP03-fx em{font-style:normal;color:var(--mute);font-size:14px;font-weight:600;text-align:center}
+#s02 .pP03-cn{position:relative;height:30px}
+#s02 .pP03-cn i,#s02 .pP03-rw .ln{position:absolute;box-sizing:border-box;border:0 solid #9FB0C5;display:block}
+#s02 .pP03-cn .v{top:0;width:2px;border-left-width:2px}
+#s02 .pP03-cn .h{bottom:0;border-top-width:2px}
+#s02 .pP03-cn .h.lf{border-left-width:2px;border-top-left-radius:6px}
+#s02 .pP03-cn .h.rt{border-right-width:2px;border-top-right-radius:6px}
+#s02 .pP03-rws{position:relative}
+#s02 .pP03-rw{position:relative;display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,1fr) 14px minmax(0,1.3fr) 124px;gap:8px;align-items:center;margin-top:6px;padding:7px 10px 7px 14px;border-radius:8px;background:#F7F9FC;box-shadow:inset 4px 0 0 var(--c,#AEB9C8)}
+#s02 .pP03-rw.hd{background:none;box-shadow:none;margin-top:4px;padding-top:0;padding-bottom:0;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--mute);text-transform:uppercase}
+#s02 .pP03-rw.base{margin-top:12px}
+#s02 .pP03-rw.base::before{content:"";position:absolute;left:0;right:0;top:-7px;border-top:1px dashed #C9D2DD}
+#s02 .pP03-rw .ln.p{top:-6px;bottom:0;width:2px;border-left-width:2px}
+#s02 .pP03-rw .ln.e{top:-6px;height:calc(50% + 7px);border-bottom-width:2px}
+#s02 .pP03-rw .ln.e.lf{width:26px;border-left-width:2px;border-bottom-left-radius:6px}
+#s02 .pP03-rw .ln.e.rt{left:100%;width:28px;border-right-width:2px;border-bottom-right-radius:6px}
+#s02 .pP03-rw .ln.e.lf::after,#s02 .pP03-rw .ln.e.rt::after{content:"";position:absolute;bottom:-5px;border:4px solid transparent}
+#s02 .pP03-rw .ln.e.lf::after{right:-1px;border-left:6px solid #9FB0C5;border-right:0}
+#s02 .pP03-rw .ln.e.rt::after{left:-1px;border-right:6px solid #9FB0C5;border-left:0}
+#s02 .pP03-rw .k1{left:-26px}#s02 .pP03-rw .k2{left:-14px}#s02 .pP03-rw .ln.p.k3{left:calc(100% + 26px)}#s02 .pP03-rw .ln.p.k4{left:calc(100% + 14px)}
+#s02 .pP03-rw .ln.e.k2{width:14px}#s02 .pP03-rw .ln.e.k4{width:16px}
 #s02 .pP03-rw .nm{min-width:0}
 #s02 .pP03-rw .nm b{font-size:14px;font-weight:700;color:var(--ink);margin-right:6px}
-#s02 .pP03-rw .tm{display:inline-block;font-size:11.5px;font-weight:600;color:var(--accent);background:#EEF2F7;border-radius:4px;padding:0 7px;line-height:1.6;white-space:nowrap;vertical-align:1px}
-#s02 .pP03-rw .nm small{display:block;font-size:11.5px;color:var(--mute);margin-top:1px;word-break:keep-all}
-#s02 .pP03-pl,#s02 .pP03-rs{border-radius:6px;padding:4px 10px;font-size:12.5px;line-height:1.45;min-width:0;word-break:keep-all}
+#s02 .pP03-rw .tm{display:inline-block;font-size:11.5px;font-weight:600;color:var(--accent);background:#fff;border:1px solid #D5DCE5;border-radius:4px;padding:0 7px;line-height:1.55;white-space:nowrap;vertical-align:1px}
+#s02 .pP03-rw .nm small{font-size:11.5px;color:var(--mute);margin-left:5px;word-break:keep-all}
+#s02 .pP03-rw .l2{margin-top:3px}
+#s02 .pP03-rw .ow{display:inline-block;vertical-align:1px;font-size:11px;font-weight:700;color:var(--c);background:var(--t);border:1px solid var(--c);border-radius:4px;padding:0 7px;line-height:1.55;white-space:nowrap}
+#s02 .pP03-pl,#s02 .pP03-rs{border-radius:6px;padding:4px 9px;font-size:12.5px;line-height:1.45;min-width:0;word-break:keep-all;background:#fff}
 #s02 .pP03-pl{border:1px dashed #AEB9C8;color:var(--ink2)}
 #s02 .pP03-rs{border:1px solid #3F5675;color:var(--ink);font-weight:600}
 #s02 .pP03-pl.so{border-style:solid;border-color:#AEB9C8}
 #s02 .pP03-pl small,#s02 .pP03-rs small{display:block;font-weight:400;color:var(--mute);font-size:11.5px;margin-top:1px}
 #s02 .pP03-rs .pP03-tg{font-size:11px;padding:0 6px;margin-right:6px;font-weight:600}
-#s02 .pP03-rw .ar svg{width:16px;height:16px;display:block}
+#s02 .pP03-rw .ar svg{width:14px;height:14px;display:block}
 #s02 .pP03-rw .bl{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}
-#s02 .pP03-rw .bl a{font-family:var(--mono);font-size:11px;font-weight:700;color:#4C6F9C;border:1px solid #C9D6E5;border-radius:4px;padding:0 5px;line-height:1.6;text-decoration:none;white-space:nowrap}
-#s02 .pP03-lg{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;font-size:11.5px;color:var(--mute)}
+#s02 .pP03-rw .bl a{font-family:var(--mono);font-size:11px;font-weight:700;color:#4C6F9C;border:1px solid #C9D6E5;border-radius:4px;padding:0 5px;line-height:1.6;text-decoration:none;white-space:nowrap;background:#fff}
+#s02 .pP03-lg{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px;font-size:11.5px;color:var(--mute)}
 #s02 .pP03-lg span{display:inline-flex;align-items:center;gap:6px}
 #s02 .pP03-lg i{display:inline-block;width:18px;height:10px;border-radius:3px;border:1px solid #3F5675}
 #s02 .pP03-lg i.d{border:1px dashed #AEB9C8}
+#s02 .pP03-lg i.c{width:12px;border:0;background:var(--c)}
+#s02 .pP03-lg .sep{width:1px;height:12px;background:#D5DCE5}
 /* 조직도 — sets/TRIO_2/org.html(사용자 승인 디자인) 이식, .p02org- 접두어로 격리 */
 #s02 .p02org{margin-top:18px;position:relative;scroll-margin-top:calc(var(--top,56px) + 12px);word-break:keep-all;color:var(--ink2);
  --o-ink:#1B2534;--o-ink2:#2F3B4C;--o-mute:#5E6B7D;--o-line:#E3E7EC;--o-line2:#D5DCE5;--o-wire:#AEB9C8;
@@ -1767,10 +1785,10 @@ main>#p01.cover2{padding:56px 112px 132px}
 #s02 .pP03-sq{margin-top:8px}
 #s02 .pP03-nt{font-size:12.5px;color:var(--mute);line-height:1.55;margin:8px 0 0;word-break:keep-all}
 #s02 .pP03-p{font-size:15px;line-height:1.65;margin:12px 0 0}
-@media (max-width:1100px){#s02 .pP03-sc{grid-template-columns:minmax(0,1fr)}#s02 .p02org-units{grid-template-columns:minmax(0,1fr);gap:18px}#s02 .p02org-hbar,#s02 .p02org-u::before{display:none}#s02 .p02org-uc{min-height:0}}
-@media (max-width:860px){#s02 .pP03-cd{grid-template-columns:minmax(0,1fr)}#s02 .pP03-cd>.ar{padding:4px 0}#s02 .pP03-cd>.ar svg{transform:rotate(90deg)}#s02 .pP03-rw{grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr);row-gap:6px}#s02 .pP03-rw .nm,#s02 .pP03-rw .bl{grid-column:1/-1}#s02 .pP03-rw .bl{justify-content:flex-start}#s02 .pP03-rw.hd{display:none}}
-@media (max-width:720px){#s02 .p02org-leaders{flex-direction:column;align-items:stretch;gap:10px}#s02 .p02org-leaders .ln{display:none}#s02 .p02org-ld{width:auto}#s02 .p02org-ld+.p02org-ld{margin-left:0}#s02 .p02org-root{padding:18px 16px 16px}#s02 .p02org-root .big{font-size:52px}#s02 .p02org-direct .dots{display:none}#s02 .p02org-found #s02 .p02org-tag{margin-left:0}#s02 .pP03-pn .pP03-nums{grid-template-columns:repeat(2,minmax(0,1fr))}#s02 .pP03-rw{grid-template-columns:minmax(0,1fr)}#s02 .pP03-rw .ar{display:none}}
-@media (max-width:560px){#s02 .p02org-comp .bar i{font-size:10px}#s02 .pP03-fx span.t{padding:2px 9px;font-size:13px}#s02 .pP03-fx .m{flex-basis:100%}}
+@media (max-width:1100px){#s02 .pP03-band{grid-template-columns:minmax(0,1fr)}#s02 .pP03-band .g+.g{border-left:0;border-top:1px solid #E3E7EC}#s02 .p02org-units{grid-template-columns:minmax(0,1fr);gap:18px}#s02 .p02org-hbar,#s02 .p02org-u::before{display:none}#s02 .p02org-uc{min-height:0}}
+@media (max-width:860px){#s02 .pP03-cd{grid-template-columns:minmax(0,1fr)}#s02 .pP03-cd>.ar{padding:4px 0}#s02 .pP03-cd>.ar svg{transform:rotate(90deg)}#s02 .pP03-eq{padding:10px 0 0}#s02 .pP03-cn,#s02 .pP03-rw .ln{display:none}#s02 .pP03-fx{display:flex;flex-wrap:wrap;gap:6px 7px;align-items:center}#s02 .pP03-rw{grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr);row-gap:6px}#s02 .pP03-rw .nm,#s02 .pP03-rw .bl{grid-column:1/-1}#s02 .pP03-rw .bl{justify-content:flex-start}#s02 .pP03-rw.hd{display:none}}
+@media (max-width:720px){#s02 .p02org-leaders{flex-direction:column;align-items:stretch;gap:10px}#s02 .p02org-leaders .ln{display:none}#s02 .p02org-ld{width:auto}#s02 .p02org-ld+.p02org-ld{margin-left:0}#s02 .p02org-root{padding:18px 16px 16px}#s02 .p02org-root .big{font-size:52px}#s02 .p02org-direct .dots{display:none}#s02 .p02org-found #s02 .p02org-tag{margin-left:0}#s02 .pP03-band .g{flex-wrap:wrap;row-gap:10px;padding:10px 8px}#s02 .pP03-band .lb{flex-basis:100%;padding:0 0 0 6px}#s02 .pP03-band .kv{flex:1 0 30%}#s02 .pP03-band .kv:nth-child(5){border-left:0}#s02 .pP03-band .kv span{white-space:normal}#s02 .pP03-rw{grid-template-columns:minmax(0,1fr)}#s02 .pP03-rw .ar{display:none}}
+@media (max-width:560px){#s02 .p02org-comp .bar i{font-size:10px}#s02 .pP03-fx span.t{padding:2px 9px;font-size:13px}}
 /* ===== PART II 축소 지도 공용 부품 (part2/fragments/minimap.html) ===== */
 .lm-mini{width:240px;max-width:100%;line-height:0}
 .lm-mini .lm-svg{display:block;width:100%;height:auto}
@@ -2652,49 +2670,46 @@ main>#p01.cover2{padding:56px 112px 132px}
   <nav class="pP03-nav" aria-label="PART I 흐름"><b>PART I 흐름</b><ol><li class=""><a href="#s01">P-01 · Leadership Background</a></li><li class="on"><a href="#s02">P-02 · From Zero to Scale</a></li></ol><div class="nx">다음 → PART II Engineering Landscape · Depth</div></nav>
  </div>
 
- <div class="pP03-sh" id="s02a"><div class="en"><i>01</i>Scale of Engineering</div><h3>대규모 상용 서비스 위에, 1명에서 48명의 전문 기술조직을 구축</h3></div><p class="pP03-sq"><b>Q.</b>어떤 규모의 상용 서비스 환경에서 어떤 규모의 전문 기술조직을 구축했는가?</p>
- <div class="pP03-sc">
-  <div class="pP03-pn">
-   <div class="hd"><div class="e">Commercial Service Scale</div><span class="lb">당시 회사 전체</span></div><h4>당시 회사의 상용 서비스 규모</h4>
-   <div class="pP03-nums">
-    <div><b>1,900<small>만</small></b><span class="d">누적 다운로드</span><em>앱스플라이어 기준</em></div>
-    <div><b>500<small>만</small></b><span class="d">MAU</span><em>월간 활성 사용자</em></div>
-    <div><b>5,000<small>억 원</small></b><span class="d">연간 거래액</span></div>
-   </div>
-   <div class="lds"><div class="pP03-nums">
-    <div><span class="pP03-tg">시스템이 받은 부하</span><b>30<small>억 건+ / 월</small></b><span class="d">사용자 행동 이벤트</span><em>서비스 전체 · 일평균 약 250GB</em></div>
-    <div><span class="pP03-tg">특정 경로 처리량</span><b>1.5<small>억 건 / 일</small></b><span class="d">최대 상품 노출</span><em>추천·광고 송출 경로</em></div>
-   </div></div>
+ <div class="pP03-sh" id="s02a"><div class="en"><i>01</i>Scale of Engineering</div><h3>대규모 상용 서비스 위에, 1명에서 48명의 전문 기술조직을 구축</h3></div>
+ <div class="pP03-band">
+  <div class="g"><span class="lb">서비스</span>
+   <div class="kv"><b>1,900<small>만</small></b><span>누적 다운로드</span></div>
+   <div class="kv"><b>500<small>만</small></b><span>MAU</span></div>
+   <div class="kv"><b>5,000<small>억 원</small></b><span>연간 거래액</span></div>
+   <div class="kv"><b>30<small>억 건+</small></b><span>월 행동 이벤트</span></div>
+   <div class="kv"><b>1.5<small>억 건</small></b><span>하루 최대 상품 노출</span></div>
   </div>
-  <div class="pP03-pn">
-   <div class="hd"><div class="e">Engineering Organization Scale</div></div><h4>본부가 처음부터 구축한 전문 기술조직</h4>
-   <svg class="pP03-dots" viewBox="0 0 330 62" role="img" aria-label="1명에서 48명으로: 개발 33명, 비개발 15명"><circle cx="8" cy="31" r="5.5" fill="#2F4B6C"/><text x="8" y="53" text-anchor="middle" style="font-size:10px;fill:#6E7988;font-family:var(--sans)">1명</text><path d="M20 31H40" stroke="#7F95B2" stroke-width="1.5" fill="none"/><path d="M36 27L41 31L36 35" stroke="#7F95B2" stroke-width="1.5" fill="none"/><circle cx="56" cy="7" r="5.5" fill="#2F4B6C"/><circle cx="79" cy="7" r="5.5" fill="#2F4B6C"/><circle cx="102" cy="7" r="5.5" fill="#2F4B6C"/><circle cx="125" cy="7" r="5.5" fill="#2F4B6C"/><circle cx="148" cy="7" r="5.5" fill="#2F4B6C"/><circle cx="171" cy="7" r="5.5" fill="#2F4B6C"/><circle cx="194" cy="7" r="5.5" fill="#2F4B6C"/><circle cx="217" cy="7" r="5.5" fill="#2F4B6C"/><circle cx="240" cy="7" r="5.5" fill="#2F4B6C"/><circle cx="263" cy="7" r="5.5" fill="#2F4B6C"/><circle cx="286" cy="7" r="5.5" fill="#2F4B6C"/><circle cx="309" cy="7" r="5.5" fill="#2F4B6C"/><circle cx="56" cy="23" r="5.5" fill="#2F4B6C"/><circle cx="79" cy="23" r="5.5" fill="#2F4B6C"/><circle cx="102" cy="23" r="5.5" fill="#2F4B6C"/><circle cx="125" cy="23" r="5.5" fill="#2F4B6C"/><circle cx="148" cy="23" r="5.5" fill="#2F4B6C"/><circle cx="171" cy="23" r="5.5" fill="#2F4B6C"/><circle cx="194" cy="23" r="5.5" fill="#2F4B6C"/><circle cx="217" cy="23" r="5.5" fill="#2F4B6C"/><circle cx="240" cy="23" r="5.5" fill="#2F4B6C"/><circle cx="263" cy="23" r="5.5" fill="#2F4B6C"/><circle cx="286" cy="23" r="5.5" fill="#2F4B6C"/><circle cx="309" cy="23" r="5.5" fill="#2F4B6C"/><circle cx="56" cy="39" r="5.5" fill="#2F4B6C"/><circle cx="79" cy="39" r="5.5" fill="#2F4B6C"/><circle cx="102" cy="39" r="5.5" fill="#2F4B6C"/><circle cx="125" cy="39" r="5.5" fill="#2F4B6C"/><circle cx="148" cy="39" r="5.5" fill="#2F4B6C"/><circle cx="171" cy="39" r="5.5" fill="#2F4B6C"/><circle cx="194" cy="39" r="5.5" fill="#2F4B6C"/><circle cx="217" cy="39" r="5.5" fill="#2F4B6C"/><circle cx="240" cy="39" r="5.5" fill="#2F4B6C"/><circle cx="263" cy="39" r="5.5" fill="#C9D6E5"/><circle cx="286" cy="39" r="5.5" fill="#C9D6E5"/><circle cx="309" cy="39" r="5.5" fill="#C9D6E5"/><circle cx="56" cy="55" r="5.5" fill="#C9D6E5"/><circle cx="79" cy="55" r="5.5" fill="#C9D6E5"/><circle cx="102" cy="55" r="5.5" fill="#C9D6E5"/><circle cx="125" cy="55" r="5.5" fill="#C9D6E5"/><circle cx="148" cy="55" r="5.5" fill="#C9D6E5"/><circle cx="171" cy="55" r="5.5" fill="#C9D6E5"/><circle cx="194" cy="55" r="5.5" fill="#C9D6E5"/><circle cx="217" cy="55" r="5.5" fill="#C9D6E5"/><circle cx="240" cy="55" r="5.5" fill="#C9D6E5"/><circle cx="263" cy="55" r="5.5" fill="#C9D6E5"/><circle cx="286" cy="55" r="5.5" fill="#C9D6E5"/><circle cx="309" cy="55" r="5.5" fill="#C9D6E5"/></svg>
-   <div class="pP03-nums">
-    <div><span class="pP03-tg ac">신규 구축</span><b>1 → 48<small>명</small></b><span class="d">데이터·AI 기술본부</span><em>2021.03 본부 신설부터</em></div>
-    <div><span class="pP03-tg ac">개발 전문인력</span><b>33<small>명</small></b><span class="d">클라이언트·백엔드·ML·DE·DS</span><em>대부분 백엔드·데이터·SRE·MLOps</em></div>
-    <div><span class="pP03-tg ac">비개발 인력</span><b>15<small>명</small></b><span class="d">PM·기획·데이터 분석·마케팅</span><em>3실 · 본부 직속</em></div>
-   </div>
+  <div class="g"><span class="lb">조직</span>
+   <div class="kv"><b>1 → 48<small>명</small></b><span>2021.03 본부 신설</span></div>
+   <div class="kv"><b>33<small>명</small></b><span>개발</span></div>
+   <div class="kv"><b>15<small>명</small></b><span>비개발</span></div>
   </div>
  </div>
 
- <div class="pP03-sh" id="s02b"><div class="en"><i>02</i>Business Problem &amp; Technology Solutions</div><h3>풀고자 한 문제</h3></div><p class="pP03-sq"><b>Q.</b>기업의 사업적 문제를 어떻게 분석하고, 이를 해결하기 위한 기술사업과 시스템을 설계했는가?</p>
+ <div class="pP03-sh" id="s02b"><div class="en"><i>02</i>Business Problem &amp; Technology Solutions</div><h3>풀고자 한 문제</h3></div>
  <div class="pP03-pb">
   <div class="pP03-cd">
    <div class="ch"><div class="e">Business Challenge · 2021</div><b>돈을 더 써도 거래액을 지킬 수 없는 구조</b><div class="s">광고비를 더 써서는 거래액을 지킬 수 없었다 · 유입 정보와 내부 거래 데이터 미연결</div></div>
    <div class="ar"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9H14M10 5L14 9L10 13" fill="none" stroke="#7F95B2" stroke-width="1.6"/></svg></div>
    <div class="dc"><div class="e">Strategic Decision</div><b>지출 대신 기술로 효율·수익성을 높인다</b><div class="s"><strong>“변동비 추가 없이 거래액을 만드는 시스템”</strong> · 모든 제품의 성과를 ‘거래액’ 한 기준으로 측정</div></div>
   </div>
-  <div class="pP03-fx"><span class="m">2022 전략<br>2021.12</span><span class="t">유입수</span><em>×</em><span class="t">전환율</span><em>×</em><span class="t">객단가</span><em>=</em><span class="t r">거래액</span><em>+</em><span class="t tr">트래픽 수익화</span></div>
-  <div class="pP03-rw hd"><span>제품 · 올리는 항</span><span>2022 계획</span><span></span><span>결과</span><span style="text-align:right">상세</span></div>
-  <div class="pP03-rw"><div class="nm"><b>AI 개인화 추천</b><span class="tm">× 객단가</span><small>노출당 거래액</small></div><div class="pP03-pl">노출당 거래액 32% 향상<small>같은 트래픽에서</small></div><div class="ar"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9H14M10 5L14 9L10 13" fill="none" stroke="#7F95B2" stroke-width="1.6"/></svg></div><div class="pP03-rs"><span class="pP03-tg">실측</span>노출당 거래액 약 60% 개선<small>2021.12부터 복수 엔진 경쟁</small></div><div class="bl"><a href="#s15">B-05</a><a href="#s16">B-06</a></div></div>
-  <div class="pP03-rw"><div class="nm"><b>AI 추천광고 플랫폼</b><span class="tm">+ 트래픽 수익화</span><small>광고 수익</small></div><div class="pP03-pl">트래픽 일부를 광고 수익으로<small>추천 지면에 광고를 함께 송출</small></div><div class="ar"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9H14M10 5L14 9L10 13" fill="none" stroke="#7F95B2" stroke-width="1.6"/></svg></div><div class="pP03-rs"><span class="pP03-tg">실측</span>출시 7개월 약 14억 원 광고 매출<small>2022년 1분기 정식 출시</small></div><div class="bl"><a href="#s12">B-02</a><a href="#s13">B-03</a><a href="#s14">B-04</a></div></div>
-  <div class="pP03-rw"><div class="nm"><b>자동화·개인화 CRM</b><span class="tm">× 전환율</span><small>기존 고객의 거래</small></div><div class="pP03-pl">거래액의 약 20%를 CRM으로<small>수동 CRM을 자동 CRM으로</small></div><div class="ar"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9H14M10 5L14 9L10 13" fill="none" stroke="#7F95B2" stroke-width="1.6"/></svg></div><div class="pP03-rs"><span class="pP03-tg">운영</span>자동 개인화 발송 운영</div><div class="bl"><a href="#s18">B-08</a></div></div>
-  <div class="pP03-rw"><div class="nm"><b>유입기여분석 · BI</b><span class="tm">유입수</span><small>유입 효율</small></div><div class="pP03-pl">같은 광고비로 광고 ROAS 1.5배<small>새는 광고비를 찾아 끈다</small></div><div class="ar"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9H14M10 5L14 9L10 13" fill="none" stroke="#7F95B2" stroke-width="1.6"/></svg></div><div class="pP03-rs"><span class="pP03-tg">운영</span>2021.11–2022.07 개발 · 운영</div><div class="bl"><a href="#s18">B-08</a></div></div>
-  <div class="pP03-rw"><div class="nm"><b>데이터인프라</b><span class="tm">네 항 공통</span><small>네 항 모두를 재는 공통 바닥</small></div><div class="pP03-pl so">구성 · 같은 행동 이벤트를 공유<small>광고 · 추천 · 그로스가 함께 씀</small></div><div class="ar"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9H14M10 5L14 9L10 13" fill="none" stroke="#7F95B2" stroke-width="1.6"/></svg></div><div class="pP03-rs"><span class="pP03-tg">규모</span>월 30억 건+ 행동 이벤트<small>Amazon MSK · Glue · EMR</small></div><div class="bl"><a href="#s11">B-01</a><a href="#s17">B-07</a></div></div>
-  <div class="pP03-lg"><span><i></i>실선: 실측·운영</span><span><i class="d"></i>점선: 2022 계획</span></div>
+  <div class="pP03-eq">
+   <p class="m">2022 전략 · 2021.12 — 각 항을 올리는 제품과 담당 실</p>
+   <div class="pP03-fx"><span class="t">유입수</span><em>×</em><span class="t">전환율</span><em>×</em><span class="t">객단가</span><em>=</em><span class="t r">거래액</span><em>+</em><span class="t tr">트래픽 수익화</span></div>
+   <div class="pP03-cn" aria-hidden="true"><i class="v" style="left:calc(calc(1 * (100% - 88px) / 10 + 0px) - 1px);height:9px"></i><i class="h lf" style="left:-26px;top:8px;width:calc(calc(1 * (100% - 88px) / 10 + 0px) + 26px)"></i><i class="v" style="left:calc(calc(3 * (100% - 88px) / 10 + 22px) - 1px);height:21px"></i><i class="h lf" style="left:-14px;top:20px;width:calc(calc(3 * (100% - 88px) / 10 + 22px) + 14px)"></i><i class="v" style="left:calc(calc(9 * (100% - 88px) / 10 + 88px) - 1px);height:9px"></i><i class="h rt" style="left:calc(calc(9 * (100% - 88px) / 10 + 88px) - 1px);top:8px;right:-28px"></i><i class="v" style="left:calc(calc(5 * (100% - 88px) / 10 + 44px) - 1px);height:21px"></i><i class="h rt" style="left:calc(calc(5 * (100% - 88px) / 10 + 44px) - 1px);top:20px;right:-16px"></i></div>
+   <div class="pP03-rws">
+  <div class="pP03-rw hd"><i class="ln p k1"></i><i class="ln p k2"></i><i class="ln p k3"></i><i class="ln p k4"></i><span>제품 · 올리는 항 · 담당 실</span><span>2022 계획</span><span></span><span>결과</span><span style="text-align:right">상세</span></div>
+  <div class="pP03-rw pP03-ub"><i class="ln p k1"></i><i class="ln p k2"></i><i class="ln p k3"></i><i class="ln e rt k4"></i><div class="nm"><b>AI 개인화 추천</b><span class="ow">AI·머신러닝 시스템 개발실</span><div class="l2"><span class="tm">× 객단가</span><small>노출당 거래액</small></div></div><div class="pP03-pl">노출당 거래액 32% 향상<small>같은 트래픽에서</small></div><div class="ar"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9H14M10 5L14 9L10 13" fill="none" stroke="#7F95B2" stroke-width="1.6"/></svg></div><div class="pP03-rs"><span class="pP03-tg">실측</span>노출당 거래액 약 60% 개선<small>2021.12부터 복수 엔진 경쟁</small></div><div class="bl"><a href="#s15">B-05</a><a href="#s16">B-06</a></div></div>
+  <div class="pP03-rw pP03-ug"><i class="ln p k1"></i><i class="ln p k2"></i><i class="ln e rt k3"></i><div class="nm"><b>AI 추천광고 플랫폼</b><span class="ow">AI 추천·광고 플랫폼 개발실</span><div class="l2"><span class="tm">+ 트래픽 수익화</span><small>광고 수익</small></div></div><div class="pP03-pl">트래픽 일부를 광고 수익으로<small>추천 지면에 광고를 함께 송출</small></div><div class="ar"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9H14M10 5L14 9L10 13" fill="none" stroke="#7F95B2" stroke-width="1.6"/></svg></div><div class="pP03-rs"><span class="pP03-tg">실측</span>출시 7개월 약 14억 원 광고 매출<small>2022년 1분기 정식 출시</small></div><div class="bl"><a href="#s12">B-02</a><a href="#s13">B-03</a><a href="#s14">B-04</a></div></div>
+  <div class="pP03-rw pP03-up"><i class="ln p k1"></i><i class="ln e lf k2"></i><div class="nm"><b>자동화·개인화 CRM</b><span class="ow">그로스 BI·CRM실</span><div class="l2"><span class="tm">× 전환율</span><small>기존 고객의 거래</small></div></div><div class="pP03-pl">거래액의 약 20%를 CRM으로<small>수동 CRM을 자동 CRM으로</small></div><div class="ar"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9H14M10 5L14 9L10 13" fill="none" stroke="#7F95B2" stroke-width="1.6"/></svg></div><div class="pP03-rs"><span class="pP03-tg">운영</span>자동 개인화 발송 운영</div><div class="bl"><a href="#s18">B-08</a></div></div>
+  <div class="pP03-rw pP03-up"><i class="ln e lf k1"></i><div class="nm"><b>유입기여분석 · BI</b><span class="ow">그로스 BI·CRM실</span><div class="l2"><span class="tm">유입수</span><small>유입 효율</small></div></div><div class="pP03-pl">같은 광고비로 광고 ROAS 1.5배<small>새는 광고비를 찾아 끈다</small></div><div class="ar"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9H14M10 5L14 9L10 13" fill="none" stroke="#7F95B2" stroke-width="1.6"/></svg></div><div class="pP03-rs"><span class="pP03-tg">운영</span>2021.11–2022.07 개발 · 운영</div><div class="bl"><a href="#s18">B-08</a></div></div>
+  <div class="pP03-rw pP03-ug base"><div class="nm"><b>데이터인프라</b><span class="ow">AI 추천·광고 플랫폼 개발실</span><div class="l2"><span class="tm">네 항 공통</span><small>네 항 모두를 재는 공통 바닥</small></div></div><div class="pP03-pl so">구성 · 같은 행동 이벤트를 공유<small>광고 · 추천 · 그로스가 함께 씀</small></div><div class="ar"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9H14M10 5L14 9L10 13" fill="none" stroke="#7F95B2" stroke-width="1.6"/></svg></div><div class="pP03-rs"><span class="pP03-tg">규모</span>월 30억 건+ 행동 이벤트<small>Amazon MSK · Glue · EMR</small></div><div class="bl"><a href="#s11">B-01</a><a href="#s17">B-07</a></div></div>
+   </div>
+  </div>
+  <div class="pP03-lg"><span class="pP03-ub"><i class="c"></i>AI·머신러닝 시스템 개발실</span><span class="pP03-ug"><i class="c"></i>AI 추천·광고 플랫폼 개발실</span><span class="pP03-up"><i class="c"></i>그로스 BI·CRM실</span><span class="sep"></span><span><i></i>실선: 실측·운영</span><span><i class="d"></i>점선: 2022 계획</span></div>
  </div>
 
- <div class="pP03-sh" id="s02c"><div class="en"><i>03</i>Division &amp; Structure</div><h3>설립한 본부 및 구성</h3></div><p class="pP03-sq"><b>Q.</b>어떤 기술 영역을 포괄하는 전문 기술조직을 구축하고 총괄했는가?</p>
+ <div class="pP03-sh" id="s02c"><div class="en"><i>03</i>Division &amp; Structure</div><h3>설립한 본부 및 구성</h3></div>
  <div class="p02org" aria-label="데이터·AI 기술본부 조직도">
   <div class="p02org-root">
    <div class="en">Data &amp; AI Technology Division</div>
