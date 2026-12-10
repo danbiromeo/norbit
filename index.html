@@ -4477,7 +4477,7 @@ main>#p01.cover2{padding:56px 112px 132px}
   <div class="pB04-map">
    <div><span class="pB04-b">전파 1</span> 정제 오류 → 정산<p>이전 구조 · 중복 제거와 광고 정산이 한 처리 단위</p><span class="to"><span class="pB04-f">격리 1</span> 정제 · 정산을 서로 다른 토픽과 Consumer Group으로 분리</span></div>
    <div><span class="pB04-b">전파 2</span> 피크 때 수집기 불안정<p>이전 구조 · 완료 조건이 정산까지라 수집기가 기다림</p><span class="to"><span class="pB04-f">격리 2</span> 수집기는 RAW_DATA에 Producing만</span></div>
-   <div><span class="pB04-b">전파 3</span> 순차 단일 경로<p>이전 구조 · Lambda가 SQS 메시지를 순차로 가져감</p><span class="to"><span class="pB04-f">격리 3</span> 버그 수정 뒤 새 Consumer Group으로 그 단계부터 다시 소비 · 다시 처리할 때 중복 차감 방지(멱등)는 설계</span></div>
+   <div><span class="pB04-b">전파 3</span> 순차 단일 경로<p>이전 구조 · Lambda가 SQS 메시지를 순차로 가져감</p><span class="to"><span class="pB04-f">격리 3</span> 버그 수정 뒤 새 Consumer Group으로 그 단계부터 다시 소비</span></div>
    <div><span class="pB04-b">전파 4</span> 결과가 정산 뒤 한 곳<p>이전 구조 · 저장은 MySQL · S3 정산 결과뿐</p><span class="to"><span class="pB04-f">격리 4</span> 원본 S3 · 정제 결과 S3 · 정산 결과 MySQL · S3</span></div>
   </div>
   <div class="pB04-svgw"><svg class="pB04-svg" viewBox="0 0 1120 1836" role="img" aria-label="과금 이벤트 상태도와 같은 자리 오류 주입 전후 비교 · 전파 지점과 격리 위치" xmlns="http://www.w3.org/2000/svg"><defs><marker id="pB04-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#7F95B2"/></marker><marker id="pB04-arra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2F4B6C"/></marker></defs>
@@ -4826,7 +4826,7 @@ main>#p01.cover2{padding:56px 112px 132px}
    <div><span class="tg">운영 규모</span><b>2<small>개 그룹</small></b><span>정제 · 정산 Consumer Group</span><em>서로 독립 소비 · 오류 난 단계의 그룹만 새로 띄워 다시 처리</em></div>
    <div><span class="tg">운영 규모</span><b>3<small>곳</small></b><span>단계별 결과 저장</span><em>원본 S3 · 정제 결과 S3 · 정산 결과 MySQL · S3 · 재계산의 출발점</em></div>
    <div><span class="tg">측정 성과</span><b>약 14<small>억 원</small></b><span>광고 매출 · 출시 후 7개월</span><em>비즈센터 · 노출 기준(CPM) 과금 · 노출 로그가 차감 근거인 거래</em></div>
-   <div><span class="tg dz">설계</span><b>1<small>회</small></b><span>재처리해도 반영되는 차감 횟수</span><em>운영 설계 예시의 멱등 원칙 · 재처리 경로와 짝을 이루는 조건</em></div>
+   <div><span class="tg dz">설계 요구량</span><b>1<small>회</small></b><span>재처리해도 반영되는 차감 횟수</span><em>운영 설계 예시의 멱등 원칙 · 재처리 경로와 짝을 이루는 조건</em></div>
   </div>
  </div>
  <div class="pB04-cap"><div class="e"><i class="n">06</i>Demonstrated Capability · 증명하는 역량</div><p>실제 돈이 오가는 대규모 분산 시스템을 정확하고 안정적으로 구축할 수 있다.</p></div>
