@@ -96,86 +96,99 @@ h2.hc{font-size:19px;line-height:1.4;font-weight:750;margin:0 0 10px;letter-spac
 </style>
 <body>
 <style>
-html{--nav-w:188px;--nav-gap:16px;--nav-bar-h:48px;--nav-fg:#74777a;--nav-ink:#191c20;--nav-tile:#f4f4f4;--nav-line:#e7e7e7;scroll-behavior:smooth}
+html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-section[id],h3[id]{scroll-margin-top:var(--nav-gap)}
-.nav-rail{position:fixed;z-index:50;top:0;left:0;bottom:0;width:var(--nav-w);overflow-y:auto;background:white;border-right:1px solid var(--nav-line);padding:20px 12px;font:13px/1.35 system-ui,-apple-system,"Malgun Gothic",sans-serif}
-.nav-head{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--nav-fg);margin:0 8px 10px}
-.nav-list,.nav-sub{list-style:none;margin:0;padding:0}
-.nav-list>li{margin:0 0 2px}
-.nav-link{display:flex;align-items:baseline;gap:8px;padding:7px 8px;border-radius:10px;color:var(--nav-fg);text-decoration:none;border:1px solid transparent}
-.nav-link:hover{background:var(--nav-tile)}
-.nav-link:focus-visible{outline:2px solid #9a9da0;outline-offset:1px}
-.nav-no{flex:none;min-width:22px;font-size:15px;font-weight:750;color:var(--nav-ink);font-variant-numeric:tabular-nums}
-.nav-t{min-width:0}
-.nav-link.nav-on{background:var(--nav-tile);border-color:var(--nav-line);color:var(--nav-ink)}
-.nav-sub{margin:0 0 4px 30px;display:none}
-.nav-list>li.nav-open>.nav-sub{display:block}
-.nav-sub .nav-link{padding:3px 8px;font-size:12px}
-.nav-sub .nav-no{min-width:0;font-size:12px;font-weight:650;color:var(--nav-fg)}
-.nav-sub .nav-link.nav-on .nav-no{color:var(--nav-ink)}
-.nav-bk{margin-top:14px!important;padding-top:10px;border-top:1px solid var(--nav-line)}
-.nav-bk .nav-no{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--nav-fg)}
-.nav-bki{margin-left:10px!important}
-.nav-bki .nav-no{font-size:13px}
-@media(max-width:899px){.nav-bk{margin:0 0 0 6px!important;padding:0 0 0 8px;border-top:0;border-left:1px solid var(--nav-line)}.nav-bki{margin-left:0!important}}
-@media(min-width:900px){body{padding-left:var(--nav-w)}}
+[id]{scroll-margin-top:var(--toc-gap,16px)}
+.toc-mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+@media print{[data-toc],.tc-bar,.tc-panel,.tc-scrim{display:none!important}body{padding:0!important}html{scroll-behavior:auto}}
+</style><style>
+html{--tb-w:284px;--tb-navy:#1d2a3c;--tb-line:#2f3d52;--toc-gap:16px}
+.tb{position:fixed;z-index:50;top:0;left:0;bottom:0;width:var(--tb-w);display:flex;flex-direction:column;background:var(--tb-navy);color:#c3ccd7;font:13px/1.4 system-ui,-apple-system,"Malgun Gothic",sans-serif}
+@media(min-width:900px){body{padding-left:var(--tb-w)}}
+.tb a{text-decoration:none;color:inherit}
+.tb-head{flex:none;padding:22px 20px 16px;border-bottom:1px solid var(--tb-line)}
+.tb-eb{display:block;font-size:10px;font-weight:700;letter-spacing:.2em;color:#8fa8c8}
+.tb-title{display:block;margin-top:4px;font-size:20px;font-weight:750;color:#fff;letter-spacing:-.01em}
+.tb-cur{margin-top:14px;font-size:11px;color:#8a97a8}
+.tb-cur b{display:block;margin-top:2px;font-size:12.5px;font-weight:600;color:#e3e9f1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-bar{margin-top:10px;height:2px;background:#2c3a4f;border-radius:2px;overflow:hidden}
+.tb-bar i{display:block;height:100%;width:calc(var(--toc-p,0)*100%);background:#7fa3cf;transition:width .12s linear}
+.tb-nav{flex:1;overflow-y:auto;overscroll-behavior:contain}
+.tb-part{border-bottom:1px solid var(--tb-line)}
+.tb-ph{width:100%;display:grid;grid-template-columns:1fr 12px;align-items:center;gap:8px;padding:14px 20px;background:none;border:0;cursor:pointer;color:inherit;text-align:left;font:inherit}
+.tb-ph:hover{background:#243349}
+.tb-ph em{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.16em;color:#7f8b9b}
+.tb-ph b{display:block;margin-top:2px;font-size:13.5px;font-weight:600;color:#dce3ec}
+.tb-chev{width:7px;height:7px;border-right:1.5px solid #7f8b9b;border-bottom:1.5px solid #7f8b9b;transform:rotate(-45deg);transition:transform .2s}
+.tb-part.open .tb-chev{transform:rotate(45deg) translate(-2px,-2px)}
+.tb-items{display:none;list-style:none;margin:0;padding:0 12px 12px}
+.tb-part.open .tb-items{display:block}
+.tb-row{display:grid;grid-template-columns:30px 1fr;gap:6px;padding:9px 10px;margin:1px 0;border-radius:8px}
+.tb-row:hover{background:#25344a}
+.tb-no{font-size:12px;font-weight:600;color:#6f8099;padding-top:1px}
+.tb-tx b{display:block;font-size:13px;font-weight:600;color:#dce3ec;line-height:1.3}
+.tb-tx em{display:block;font-style:normal;font-size:11px;color:#8693a5;margin-top:2px;word-break:keep-all}
+.tb-row.is-ch{background:#33445a}
+.tb-row.is-ch .tb-no{color:#a9c2e3}.tb-row.is-ch .tb-tx b{color:#fff}.tb-row.is-ch .tb-tx em{color:#b6c3d4}
+.tb-sub{display:none;list-style:none;margin:2px 0 6px 46px;padding:0}
+.tb-items>li.is-ch .tb-sub{display:block}
+.tb-sub a{display:grid;grid-template-columns:38px 1fr;padding:5px 8px;border-radius:6px;font-size:12px;color:#aab6c5}
+.tb-sub a span{font-size:10.5px;color:#6f8099}
+.tb-sub a:hover{background:#25344a;color:#fff}
+.tb-sub a.is-on{color:#fff;font-weight:600;background:#2a3a51}.tb-sub a.is-on span{color:#a9c2e3}
+.tb-lead{display:block;padding:2px 10px 8px;font-size:11px;color:#7f8b9b}
+.tb-lead.is-on{color:#a9c2e3}
+.tb-foot{flex:none;padding:12px 20px;border-top:1px solid var(--tb-line);font-size:11px;color:#7f8b9b}
+.tb-foot a{color:#a9c2e3}
 @media(max-width:899px){
-  html{--nav-gap:calc(var(--nav-bar-h) + 10px)}
-  .nav-rail{position:sticky;bottom:auto;width:auto;height:var(--nav-bar-h);border-right:0;border-bottom:1px solid var(--nav-line);padding:0 8px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-  .nav-rail::-webkit-scrollbar{display:none}
-  .nav-head,.nav-t,.nav-sub{display:none!important}
-  .nav-list{display:flex;align-items:center;gap:4px;height:100%;white-space:nowrap}
-  .nav-list>li{margin:0}
-  .nav-link{padding:6px 10px}
-  .nav-no{min-width:0;font-size:14px}
-  .nav-cover .nav-no{font-size:13px}
+  .tb{position:sticky;bottom:auto;width:auto;height:auto;max-height:none}
+  .tb-nav,.tb-foot{display:none}.tb-head{padding:10px 14px}.tb-cur{margin-top:4px}
 }
-@media print{
-  .nav-rail{display:none!important}
-  body{padding-left:0!important}
-  html{scroll-behavior:auto}
-}
-</style>
-<nav class="nav-rail" aria-label="챕터 목차">
-  <div class="nav-head">Contents</div>
-  <ol class="nav-list">
-    <li class="nav-cover"><a class="nav-link" href="#cover"><span class="nav-no">표지</span></a></li>
-    <li><a class="nav-link" href="#ch01"><span class="nav-no">01</span><span class="nav-t">Enterprise AI Integration</span></a></li>
-    <li><a class="nav-link" href="#ch02"><span class="nav-no">02</span><span class="nav-t">Our Capabilities</span></a></li>
-    <li><a class="nav-link" href="#ch03"><span class="nav-no">03</span><span class="nav-t">Business Direction</span></a></li>
-    <li><a class="nav-link" href="#ch04"><span class="nav-no">04</span><span class="nav-t">Growth &amp; Partnership</span></a>
-      <ol class="nav-sub"><li><a class="nav-link" href="#ch04-1"><span class="nav-no">04-1</span></a></li><li><a class="nav-link" href="#ch04-2"><span class="nav-no">04-2</span></a></li></ol></li>
-    <li class="nav-bk"><a class="nav-link" href="#backup"><span class="nav-no">백업</span></a></li>
-    <li class="nav-bki"><a class="nav-link" href="#bk1"><span class="nav-no">B1</span><span class="nav-t">Domain-specific AI</span></a>
-      <ol class="nav-sub"><li><a class="nav-link" href="#bk1-1"><span class="nav-no">B1-1</span></a></li><li><a class="nav-link" href="#bk1-2"><span class="nav-no">B1-2</span></a></li></ol></li>
-    <li class="nav-bki"><a class="nav-link" href="#bk2"><span class="nav-no">B2</span><span class="nav-t">Direction &amp; Scaling AX</span></a>
-      <ol class="nav-sub"><li><a class="nav-link" href="#bk2-1"><span class="nav-no">B2-1</span></a></li><li><a class="nav-link" href="#scaling"><span class="nav-no">B2-2</span></a></li></ol></li>
-  </ol>
-</nav>
-<script>
-document.addEventListener('DOMContentLoaded',function(){
-  var rail=document.querySelector('.nav-rail');if(!rail)return;
-  var links=[].slice.call(rail.querySelectorAll('a.nav-link'));
-  var items=links.map(function(a){return{a:a,el:document.getElementById(a.getAttribute('href').slice(1)),li:a.closest('.nav-list>li')}}).filter(function(x){return x.el});
-  var cur=null;
+</style><nav class="tb" data-toc aria-label="문서 목차"><div class="tb-head"><a href="#cover" data-spy data-ch="cover"><span class="tb-eb">NORBIT · AgentSO</span><span class="tb-title">Enterprise AX</span></a><div class="tb-cur">지금 보는 곳<b id="tbCur">표지</b></div><div class="tb-bar" aria-hidden="true"><i></i></div></div><div class="tb-nav"><div class="tb-part open" id="tbMain"><button class="tb-ph" type="button" aria-expanded="true"><span><em>PART 1</em><b>본편</b></span><i class="tb-chev"></i></button><ol class="tb-items"><li data-group="ch01"><a class="tb-row" href="#ch01" data-spy data-ch="ch01"><span class="tb-no toc-mono">01</span><span class="tb-tx"><b>Enterprise AI Integration</b><em>기업의 공통 업무부터 산업별 전문업무까지</em></span></a></li><li data-group="ch02"><a class="tb-row" href="#ch02" data-spy data-ch="ch02"><span class="tb-no toc-mono">02</span><span class="tb-tx"><b>Our Capabilities</b><em>공통 AX 기술 역량 · 산업별 전문 기술 역량 확장</em></span></a></li><li data-group="ch03"><a class="tb-row" href="#ch03" data-spy data-ch="ch03"><span class="tb-no toc-mono">03</span><span class="tb-tx"><b>Business Direction</b><em>우리가 할 수 있는 것 · 우리가 지향하는 것</em></span></a></li><li data-group="ch04"><a class="tb-row" href="#ch04" data-spy data-ch="ch04"><span class="tb-no toc-mono">04</span><span class="tb-tx"><b>Growth &amp; Partnership</b><em>사업 확장성 × 기술 경쟁력</em></span></a><ol class="tb-sub"><li><a href="#ch04-1" data-spy data-ch="ch04" data-label="Two Dimensions of Growth"><span class="toc-mono">04-1</span>Two Dimensions of Growth</a></li><li><a href="#ch04-2" data-spy data-ch="ch04" data-label="Strategic Partnership"><span class="toc-mono">04-2</span>Strategic Partnership</a></li></ol></li></ol></div><div class="tb-part" id="tbBk"><button class="tb-ph" type="button" aria-expanded="false"><span><em>PART 2</em><b>참고 자료</b></span><i class="tb-chev"></i></button><ol class="tb-items"><li><a class="tb-lead" href="#backup" data-spy data-ch="backup">백업</a></li><li data-group="bk1"><a class="tb-row" href="#bk1" data-spy data-ch="bk1"><span class="tb-no toc-mono">B1</span><span class="tb-tx"><b>Domain-specific AI Engineering</b><em>도메인 특화 AI 모델 개발</em></span></a><ol class="tb-sub"><li><a href="#bk1-1" data-spy data-ch="bk1" data-label="도메인 특화 AI 적용 예시"><span class="toc-mono">B1-1</span>도메인 특화 AI 적용 예시</a></li><li><a href="#bk1-2" data-spy data-ch="bk1" data-label="Behind the Agent"><span class="toc-mono">B1-2</span>Behind the Agent</a></li></ol></li><li data-group="bk2"><a class="tb-row" href="#bk2" data-spy data-ch="bk2"><span class="tb-no toc-mono">B2</span><span class="tb-tx"><b>Business Direction &amp; Scaling AX</b><em>범용 AX 사업으로 확장</em></span></a><ol class="tb-sub"><li><a href="#bk2-1" data-spy data-ch="bk2" data-label="Deep AX Project vs Platform-driven AX"><span class="toc-mono">B2-1</span>Deep AX Project vs Platform-driven AX</a></li><li><a href="#scaling" data-spy data-ch="bk2" data-label="Scaling AX"><span class="toc-mono">B2-2</span>Scaling AX</a></li></ol></li></ol></div></div><div class="tb-foot"><span data-toc-pct class="toc-mono">0%</span> 읽음</div></nav><script>
+(function(){
+var CH={cover:{no:'',t:'표지',g:''},backup:{no:'',t:'참고 자료',g:'참고 자료'}};
+CH['ch01']={no:'01',t:'Enterprise AI Integration',g:'본편'};
+CH['ch02']={no:'02',t:'Our Capabilities',g:'본편'};
+CH['ch03']={no:'03',t:'Business Direction',g:'본편'};
+CH['ch04']={no:'04',t:'Growth & Partnership',g:'본편'};
+CH['bk1']={no:'B1',t:'Domain-specific AI Engineering',g:'참고 자료'};
+CH['bk2']={no:'B2',t:'Business Direction & Scaling AX',g:'참고 자료'};
+
+function init(){
+  var links=[].slice.call(document.querySelectorAll('a[data-spy]'));
+  var seen={},items=[];
+  links.forEach(function(a){var id=a.getAttribute('href').slice(1),el=document.getElementById(id);if(el&&!seen[id]){seen[id]=1;items.push({id:id,el:el,ch:a.getAttribute('data-ch'),label:a.getAttribute('data-label')||''})}});
+  items.sort(function(a,b){return a.el.compareDocumentPosition(b.el)&4?-1:1});
+  var cur=null,root=document.documentElement;
   function update(){
-    var line=window.innerHeight*0.3,best=items[0];
+    var gap=parseFloat(getComputedStyle(root).getPropertyValue('--toc-gap'))||16,line=gap+48,best=items[0];
     items.forEach(function(x){if(x.el.getBoundingClientRect().top<=line)best=x});
-    if((window.innerHeight+window.scrollY)>=document.documentElement.scrollHeight-2)best=items[items.length-1];
+    if(innerHeight+scrollY>=root.scrollHeight-2)best=items[items.length-1];
+    var max=root.scrollHeight-innerHeight,p=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
+    root.style.setProperty('--toc-p',p.toFixed(4));
+    document.querySelectorAll('[data-toc-pct]').forEach(function(n){n.textContent=Math.round(p*100)+'%'});
     if(best===cur)return;cur=best;
-    links.forEach(function(a){a.classList.remove('nav-on')});
-    rail.querySelectorAll('.nav-open').forEach(function(li){li.classList.remove('nav-open')});
-    best.a.classList.add('nav-on');
-    if(best.li){best.li.classList.add('nav-open');best.li.querySelector('a.nav-link').classList.add('nav-on')}
-    var top=best.li?best.li.querySelector('a.nav-link'):best.a;
-    if(rail.scrollWidth>rail.clientWidth)rail.scrollLeft=top.offsetLeft-rail.clientWidth/2+top.offsetWidth/2;
+    links.forEach(function(a){var id=a.getAttribute('href').slice(1);a.classList.toggle('is-on',id===best.id);a.classList.toggle('is-ch',a.getAttribute('data-ch')===best.ch);if(a.classList.contains('is-on'))a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+    document.querySelectorAll('[data-group]').forEach(function(g){g.classList.toggle('is-ch',g.getAttribute('data-group')===best.ch)});
+    document.dispatchEvent(new CustomEvent('tocchange',{detail:{id:best.id,ch:best.ch,info:CH[best.ch]||{},label:best.label}}));
   }
   var tick=false;function req(){if(!tick){tick=true;requestAnimationFrame(function(){tick=false;update()})}}
-  if('IntersectionObserver' in window){var io=new IntersectionObserver(req,{threshold:[0,.25,.5,.75,1]});items.forEach(function(x){io.observe(x.el)})}
-  window.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',req);
-  update();
+  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
+  window.__tocUpdate=update;update();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script><script>
+(function(){
+var parts=[].slice.call(document.querySelectorAll('.tb-part'));
+parts.forEach(function(p){p.querySelector('.tb-ph').addEventListener('click',function(){var o=!p.classList.contains('open');p.classList.toggle('open',o);this.setAttribute('aria-expanded',o)})});
+document.addEventListener('tocchange',function(e){
+  var d=e.detail,cur=document.getElementById('tbCur');
+  cur.textContent=d.ch==='cover'?'표지':((d.info.no?d.info.no+' · ':'')+d.info.t+(d.label?' › '+d.label:''));
+  var bk=d.ch==='backup'||/^bk/.test(d.ch);var p=document.getElementById(bk?'tbBk':'tbMain');
+  if(!p.classList.contains('open')){p.classList.add('open');p.querySelector('.tb-ph').setAttribute('aria-expanded','true')}
 });
+})();
 </script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 4a3 3 0 0 1 0 6m2 3a5 5 0 0 1 4 5v2"/></symbol>
@@ -686,7 +699,6 @@ document.addEventListener('DOMContentLoaded',function(){
 <section id="backup" class="ch bk-div">
   <div class="sec-t">Backup</div>
   <h2 class="hc">백업</h2>
-  <p class="muted" style="margin:0">본 발표 이후 참고용 자료입니다.</p>
 </section>
 
 <section id="bk1" class="ch">
