@@ -1594,16 +1594,17 @@ main>#p01.cover2{padding:56px 112px 132px}
 #s02 .pP03-pn .lds .pP03-nums{grid-template-columns:repeat(2,minmax(0,1fr))}
 #s02 .pP03-dots{display:block;width:100%;max-width:330px;height:auto;margin:0 0 8px}
 #s02 .pP03-pb{margin-top:16px;border:1px solid #E3E7EC;border-radius:12px;padding:14px 12px 12px;background:#fff}
-#s02 .pP03-cd{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1.15fr);align-items:stretch}
-#s02 .pP03-cd>div{border-radius:8px;padding:8px 14px;min-width:0}
-#s02 .pP03-cd .ch{background:#F7F8FA;border:1px solid #E3E7EC}
-#s02 .pP03-cd .dc{background:#EEF2F7;border:1px solid #D5DCE5}
-#s02 .pP03-cd .e{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
-#s02 .pP03-cd b{display:block;font-size:15px;font-weight:700;color:var(--ink);margin-top:2px;line-height:1.4;word-break:keep-all}
-#s02 .pP03-cd .s{font-size:12.5px;color:var(--ink2);margin-top:2px;line-height:1.5;word-break:keep-all}
-#s02 .pP03-cd .s strong{color:var(--accent);font-weight:700}
-#s02 .pP03-cd>.ar{display:flex;align-items:center;justify-content:center;padding:0}
-#s02 .pP03-cd>.ar svg{width:16px;height:16px}
+#s02 .pP03-cd{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:8px;align-items:stretch}
+#s02 .pP03-cd>div{min-width:0}
+#s02 .pP03-cd .gl{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:4px;border-radius:8px;padding:7px 18px;background:#EEF2F7;border:1px solid #C9D6E5;box-shadow:inset 5px 0 0 #3F5675}
+#s02 .pP03-cd .gl .k{font-size:11.5px;font-weight:700;letter-spacing:.04em;color:var(--accent);background:#fff;border:1px solid #C9D6E5;border-radius:4px;padding:0 7px;line-height:1.6}
+#s02 .pP03-cd .gl b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.25;color:var(--ink);word-break:keep-all}
+#s02 .pP03-cd .gl b span{display:inline-block;background:#C9D6E5;border:1px solid #3F5675;border-radius:6px;padding:0 9px;margin:0 1px;line-height:1.2}
+#s02 .pP03-cd .sd{display:flex;flex-direction:column;gap:2px}
+#s02 .pP03-cd .sd>div{flex:1;border-radius:7px;padding:2px 12px;background:#F7F8FA;border:1px solid #E3E7EC}
+#s02 .pP03-cd .sd b{display:block;font-size:13px;font-weight:700;color:var(--ink);line-height:1.35;word-break:keep-all}
+#s02 .pP03-cd .sd .e{font-size:11px;font-weight:700;color:var(--mute);letter-spacing:.02em;margin-right:7px}
+#s02 .pP03-cd .sd .s{font-size:11.5px;color:var(--ink2);line-height:1.35;word-break:keep-all}
 #s02 .pP03-ub{--c:#4A72C4;--t:#EDF2FB}#s02 .pP03-ug{--c:#3E9B6B;--t:#EAF5EF}#s02 .pP03-up{--c:#7F5BBF;--t:#F3EFFA}
 #s02 .pP03-eq{margin-top:12px;padding:10px 30px 0;border-top:1px dashed #E3E7EC}
 #s02 .pP03-eq .m{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--mute);margin:0 0 6px}
@@ -2703,9 +2704,7 @@ main>#p01.cover2{padding:56px 112px 132px}
  <div class="pP03-sh" id="s02c"><div class="en"><i>03</i>Business Problem &amp; Technology Solutions</div><h3>풀고자 한 문제</h3></div>
  <div class="pP03-pb">
   <div class="pP03-cd">
-   <div class="ch"><div class="e">Business Challenge · 2021</div><b>돈을 더 써도 거래액을 지킬 수 없는 구조</b><div class="s">광고비를 더 써서는 거래액을 지킬 수 없었다 · 유입 정보와 내부 거래 데이터 미연결</div></div>
-   <div class="ar"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9H14M10 5L14 9L10 13" fill="none" stroke="#7F95B2" stroke-width="1.6"/></svg></div>
-   <div class="dc"><div class="e">Strategic Decision</div><b>지출 대신 기술로 효율·수익성을 높인다</b><div class="s"><strong>“변동비 추가 없이 거래액을 만드는 시스템”</strong> · 모든 제품의 성과를 ‘거래액’ 한 기준으로 측정</div></div>
+   <div class="gl"><span class="k">본부 목표</span><b>변동비 추가 없이 <span>거래액</span>을 늘린다</b></div><div class="sd"><div><b><span class="e">배경 · 2021</span>돈을 더 써도 거래액을 지킬 수 없는 구조</b><div class="s">유입 정보와 내부 거래 데이터 미연결</div></div><div><b><span class="e">방법</span>지출 대신 기술로 효율·수익성을 높인다</b><div class="s">모든 제품의 성과를 ‘거래액’ 한 기준으로 측정</div></div></div>
   </div>
   <div class="pP03-eq">
    <p class="m">전략 — 각 항을 올리는 제품과 담당 실</p>
