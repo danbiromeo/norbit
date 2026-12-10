@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=1440">
 <meta name="robots" content="noindex,nofollow">
 <title>NORBIT — Engineering Capabilities</title>
 <meta name="description" content="엔지니어링 수행 이력 및 기술역량 · 대규모 기술조직의 신규 구축부터 복합 기술 플랫폼의 설계·개발·상용 운영, 그리고 현재의 에이전트 플랫폼 엔지니어링까지.">
@@ -1320,9 +1320,11 @@ main>#p01.cover2{padding:56px 112px 132px}
 /* ===== 목차 패널 폭 유동(PC): 본문 1340px(1단계 카드 3열 여유)까지는 260px, 화면이 더 넓으면 남는 폭을 패널이 400px까지 가져감 ===== */
 /* 패널·본문 시작점·손잡이 위치가 모두 --side 하나를 따르므로 같이 움직임. 닫힌 상태·좁은 화면(960px 이하)은 그대로 */
 @media (min-width:961px){:root{--side:clamp(260px,calc(100vw - 1340px),400px)}}
+.nb{display:none;position:fixed;top:0;left:0;right:0;z-index:45;align-items:center;gap:28px;padding:22px 30px 22px 44px;background:#EEF2F7;color:var(--ink);border-bottom:2px solid var(--line2);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased}html.nb-on .nb{display:flex}.nb-t{flex:1;min-width:0;font-size:36px;line-height:1.35;font-weight:600;letter-spacing:-.01em;word-break:keep-all;text-wrap:balance}.nb-x{flex:none;display:flex;align-items:center;justify-content:center;width:84px;height:84px;padding:0;border:2px solid var(--line2);border-radius:999px;background:#fff;color:var(--ink2);font-size:52px;line-height:1;font-weight:400;cursor:pointer}html.nb-on{--top:calc(56px + var(--nbh,128px))}html.nb-on .tb{top:var(--nbh,128px);height:56px}
 </style>
 </head>
 <body>
+<div class="nb" id="nb" role="note"><span class="nb-t">PC 화면에 맞춰 구성된 문서 · 확대해서 보거나 PC에서 열기 권장</span><button class="nb-x" id="nbx" type="button" aria-label="안내 닫기">×</button></div><script>(function(){var d=document.documentElement,b=document.getElementById("nb"),k="norbit.pcbar",ph=false,off=false;try{ph=matchMedia("(pointer: coarse)").matches||screen.width<900;}catch(e){}try{off=localStorage.getItem(k)==="0";}catch(e){}if(!ph||off){b.parentNode.removeChild(b);return;}d.classList.add("nb-on");function fit(){if(d.classList.contains("nb-on"))d.style.setProperty("--nbh",b.offsetHeight+"px");}fit();addEventListener("resize",fit);addEventListener("load",fit);document.getElementById("nbx").addEventListener("click",function(){d.classList.remove("nb-on");d.style.removeProperty("--nbh");try{localStorage.setItem(k,"0");}catch(e){}});})();</script>
 <aside class="side" id="side" aria-label="문서 목차"></aside>
 <header class="tb" id="tb"><button class="tb-btn" id="mbtn" aria-controls="side" aria-expanded="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5.5 4h8M5.5 8h8M5.5 12h8"/><circle cx="2.6" cy="4" r=".6" fill="currentColor"/><circle cx="2.6" cy="8" r=".6" fill="currentColor"/><circle cx="2.6" cy="12" r=".6" fill="currentColor"/></svg>목차</button><span class="tb-brand">NORBIT</span><span class="tb-sep"></span><span class="tb-crumb" id="mcur"></span><span class="tb-pct" id="tbpct">0%</span><i class="tb-prog" id="tbprog"></i></header><div class="sd-scrim" id="sdscrim" aria-hidden="true"></div><button class="sd-handle" id="sdh" aria-label="목차 접기"><span class="h-open">&laquo;</span><span class="h-closed">&raquo;</span><span class="h-lb">INDEX</span></button>
 <main>
