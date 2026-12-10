@@ -1869,7 +1869,7 @@ main>#p01.cover2{padding:56px 112px 132px}
 #s05 .l01m-k b{color:var(--c);font-size:13.5px}
 #s05 .l01m-fl{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px;row-gap:3px;align-items:baseline;border-top:1px dashed var(--ln2);margin-top:7px;padding-top:6px}
 #s05 .l01m-fl .l01m-st{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.04em;color:var(--c);text-transform:uppercase;white-space:nowrap}
-#s05 .l01m-fl .l01m-fv{font-size:11.5px;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+#s05 .l01m-fl .l01m-fv{font-size:11.5px;font-weight:600;color:var(--ink)}
 #s05 .l01m-fv i,#s05 .l01m-lf i{font-style:normal;color:var(--c);font-weight:800;margin:0 3px}
 #s05 .l01m-lf{margin-top:5px;font-size:12px;font-weight:600;color:var(--ink);line-height:1.5}
 #s05 .l01m-found{margin-top:10px;background:var(--nv);border-radius:12px;padding:13px 18px 15px;color:var(--ntx)}
@@ -2841,9 +2841,9 @@ main>#p01.cover2{padding:56px 112px 132px}
    <p>수집 경로 3세대: Lambda·Firehose → EKS·Fluent Bit → Collection API → Kafka. 원본은 S3 JSON 보존.</p>
    <div class="l01m-tech"><span>Collection API · Kotlin·Spring</span><span>Amazon EKS</span><span>Fluent Bit</span><span>Amazon MSK</span><span>Amazon S3</span><span>Glue · EMR</span><span>MWAA</span></div>
    <div class="l01m-fl">
-    <span class="l01m-st">Kafka · MSK</span><span class="l01m-fv">RAW_DATA<i>→</i>AD_CLEAN_DATA<i>→</i>SPEND_REQUESTED</span>
-    <span class="l01m-st">DWH</span><span class="l01m-fv">원본<i>→</i>정제<i>→</i>업무 결과</span>
-    <span class="l01m-st">후보 생성 · Glue</span><span class="l01m-fv">Converting<i>→</i>Scoring<i>→</i>Ranking<i>→</i>Patterning</span>
+    <span class="l01m-st">Kafka · MSK</span><span class="l01m-fv">RAW_DATA<wbr><i>→</i>AD_CLEAN_DATA<wbr><i>→</i>SPEND_REQUESTED</span>
+    <span class="l01m-st">DWH</span><span class="l01m-fv">원본<wbr><i>→</i>정제<wbr><i>→</i>업무 결과</span>
+    <span class="l01m-st">후보 생성 · Glue</span><span class="l01m-fv">Converting<wbr><i>→</i>Scoring<wbr><i>→</i>Ranking<wbr><i>→</i>Patterning</span>
    </div>
    <div class="l01m-k"><b>30억 건+</b> 월 이벤트 · <b>약 10TB</b> 월평균 · <b>약 250GB</b> 일평균</div>
   </div>
@@ -2857,7 +2857,7 @@ main>#p01.cover2{padding:56px 112px 132px}
   <div class="l01m-cell l01m-empty" aria-hidden="true"></div>
   <div class="l01m-cell u2"><span class="l01m-u">AI 추천·광고 플랫폼 개발실</span>
    <div class="l01m-ar"><div><div class="l01m-en">Ad Billing Transaction</div><b>노출 단위 과금 · 포인트 차감 · 예산 차단</b></div><div class="l01m-tg"><a class="l01m-tag" href="#s14">B-04</a></div></div>
-   <div class="l01m-lf">이벤트 정제·중복 제거<i>→</i>노출 단위 과금<i>→</i>셀러 포인트 차감<i>→</i>정산<i>→</i>실시간 예산 차단</div>
+   <div class="l01m-lf">이벤트 정제·중복 제거<wbr><i>→</i>노출 단위 과금<wbr><i>→</i>셀러 포인트 차감<wbr><i>→</i>정산<wbr><i>→</i>실시간 예산 차단</div>
    <p>SPEND_REQUESTED → AccountBook 유상·무상 포인트 차감. 일 예산 도달 시 Redis 차단, 다음 요청에서 후보 제외. 단계별 Consumer Group 재처리.</p>
    <div class="l01m-tech"><span>Amazon MSK</span><span>ad-cleansing-worker</span><span>ad-pricing-worker</span><span>Aurora MySQL</span><span>ElastiCache Redis</span><span class="l01m-ds">멱등·대사 설계</span></div>
   </div>
