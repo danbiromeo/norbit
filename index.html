@@ -2820,7 +2820,7 @@ main>#p01.cover2{padding:56px 112px 132px}
    <div class="l01m-ar"><div><div class="l01m-en">Ad Billing Transaction</div><b>노출 단위 과금 · 포인트 차감 · 예산 차단</b></div><div class="l01m-tg"><a class="l01m-tag" href="#s14">B-04</a></div></div>
    <div class="l01m-lf">이벤트 정제·중복 제거<wbr><i>→</i>노출 단위 과금<wbr><i>→</i>셀러 포인트 차감<wbr><i>→</i>정산<wbr><i>→</i>실시간 예산 차단</div>
    <p>SPEND_REQUESTED → AccountBook 유상·무상 포인트 차감. 일 예산 도달 시 Redis 차단, 다음 요청에서 후보 제외. 단계별 Consumer Group 재처리.</p>
-   <div class="l01m-tech"><span>Amazon MSK</span><span>ad-cleansing-worker</span><span>ad-pricing-worker</span><span>Aurora MySQL</span><span>ElastiCache Redis</span><span>멱등 처리</span><span class="l01m-ds">대사 설계</span></div>
+   <div class="l01m-tech"><span>Amazon MSK</span><span>ad-cleansing-worker</span><span>ad-pricing-worker</span><span>Aurora MySQL</span><span>ElastiCache Redis</span><span>멱등 처리</span><span>대사</span></div>
   </div>
   <div class="l01m-cell l01m-empty" aria-hidden="true"></div>
 
@@ -4644,7 +4644,6 @@ main>#p01.cover2{padding:56px 112px 132px}
 <rect x="0" y="1356" width="1120" height="440" rx="10" fill="#fff" stroke="#E3E7EC" stroke-width="1"/>
 <text x="20" y="1386" class="e" text-anchor="start">PROCESSING · STORAGE · FAILURE RULES</text>
 <text x="20" y="1409" class="h" text-anchor="start">단계별 처리 방식 · 결과 저장 · 오류 시 동작</text>
-<text x="20" y="1428" class="s" text-anchor="start">운영한 구조는 실선 칸, 설계로 둔 원칙은 점선 칸</text>
 <text x="162" y="1460" class="tb" text-anchor="start">수집</text>
 <text x="199.9" y="1460" class="e" text-anchor="start">RAW_DATA</text>
 <text x="402" y="1460" class="tb" text-anchor="start">정제</text>
@@ -4693,28 +4692,22 @@ main>#p01.cover2{padding:56px 112px 132px}
 <text x="162" y="1700" class="t" text-anchor="start">멱등</text>
 <text x="162" y="1724" class="s2" text-anchor="start">같은 입력이 다시 들어와도</text>
 <text x="162" y="1742" class="s2" text-anchor="start">과금 결과는 한 번만 반영</text>
-<rect x="390" y="1676" width="230" height="102" rx="6" fill="#fff" stroke="#AEB9C8" stroke-width="1" stroke-dasharray="4 5"/>
+<rect x="390" y="1676" width="230" height="102" rx="6" fill="#fff" stroke="#CBD3DC" stroke-width="1"/>
 <text x="402" y="1700" class="t" text-anchor="start">대사</text>
-<rect x="436" y="1687" width="34" height="18" rx="9" fill="#fff" stroke="#AEB9C8" stroke-width="1" stroke-dasharray="3 3"/>
-<text x="453" y="1700" class="s" text-anchor="middle">설계</text>
 <text x="402" y="1724" class="s2" text-anchor="start">노출 발생 시각과 집계 시각을</text>
 <text x="402" y="1742" class="s2" text-anchor="start">먼저 맞추고, 노출 기록과 차감</text>
 <text x="402" y="1760" class="s2" text-anchor="start">내역을 이어 누락 · 중복을 찾음</text>
-<rect x="630" y="1676" width="230" height="102" rx="6" fill="#fff" stroke="#AEB9C8" stroke-width="1" stroke-dasharray="4 5"/>
+<rect x="630" y="1676" width="230" height="102" rx="6" fill="#fff" stroke="#CBD3DC" stroke-width="1"/>
 <text x="642" y="1700" class="t" text-anchor="start">격리 후 재처리</text>
-<rect x="736" y="1687" width="34" height="18" rx="9" fill="#fff" stroke="#AEB9C8" stroke-width="1" stroke-dasharray="3 3"/>
-<text x="753" y="1700" class="s" text-anchor="middle">설계</text>
 <text x="642" y="1724" class="s2" text-anchor="start">캠페인 식별자가 빠진 건만 따로</text>
 <text x="642" y="1742" class="s2" text-anchor="start">보관하고 확인 뒤 그 건만 재처리,</text>
 <text x="642" y="1760" class="s2" text-anchor="start">정상 집계는 계속</text>
-<rect x="870" y="1676" width="230" height="102" rx="6" fill="#fff" stroke="#AEB9C8" stroke-width="1" stroke-dasharray="4 5"/>
+<rect x="870" y="1676" width="230" height="102" rx="6" fill="#fff" stroke="#CBD3DC" stroke-width="1"/>
 <text x="882" y="1700" class="t" text-anchor="start">안전 차단</text>
-<rect x="946" y="1687" width="34" height="18" rx="9" fill="#fff" stroke="#AEB9C8" stroke-width="1" stroke-dasharray="3 3"/>
-<text x="963" y="1700" class="s" text-anchor="middle">설계</text>
 <text x="882" y="1724" class="s2" text-anchor="start">과금 · 결제처럼 오류 비용이 큰</text>
 <text x="882" y="1742" class="s2" text-anchor="start">경로는 기본값으로 진행하지 않고</text>
 <text x="882" y="1760" class="s2" text-anchor="start">실행을 멈춤</text></svg></div>
-  <div class="pB04-leg"><span><svg viewBox="0 0 34 10" aria-hidden="true"><line x1="1" y1="5" x2="33" y2="5" stroke="#7F95B2" stroke-width="1.6" stroke-dasharray="5 6"/></svg>토픽 생산 · 소비(비동기)</span><span><svg viewBox="0 0 34 10" aria-hidden="true"><line x1="1" y1="5" x2="33" y2="5" stroke="#7F95B2" stroke-width="1.6"/></svg>한 처리 단위 안의 호출 · 저장</span><span><svg viewBox="0 0 34 10" aria-hidden="true"><line x1="1" y1="5" x2="33" y2="5" stroke="#2F4B6C" stroke-width="1.6"/></svg>재처리 · 상태 되돌림</span><span><svg viewBox="0 0 34 10" aria-hidden="true"><line x1="2" y1="5" x2="33" y2="5" stroke="#7F95B2" stroke-width="1.6" stroke-dasharray="1.5 4" stroke-linecap="round"/></svg>설정값 참조</span><span><svg viewBox="0 0 34 14" aria-hidden="true"><rect x="1" y="1" width="32" height="12" rx="3" fill="none" stroke="#2F4B6C" stroke-width="1.4" stroke-dasharray="4 3"/></svg>오류 영향 범위</span><span><svg viewBox="0 0 34 14" aria-hidden="true"><circle cx="17" cy="7" r="6" fill="#2F4B6C"/><path d="M14,4 L20,10 M20,4 L14,10" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>오류를 넣은 자리</span><span><svg viewBox="0 0 34 10" aria-hidden="true"><rect x="1" y="1" width="32" height="8" rx="2" fill="#F3F5F8" stroke="#CBD3DC"/></svg>이전 구조</span><span><svg viewBox="0 0 34 14" aria-hidden="true"><rect x="1" y="1" width="32" height="12" rx="2" fill="#F7F9FB" stroke="#3F5675"/><line x1="7" y1="1" x2="7" y2="13" stroke="#3F5675"/></svg>데이터 저장소</span><span><svg viewBox="0 0 34 10" aria-hidden="true"><rect x="1" y="1" width="32" height="8" rx="2" fill="#fff" stroke="#AEB9C8" stroke-dasharray="4 5"/></svg>설계 원칙</span><span><svg viewBox="0 0 34 14" aria-hidden="true"><rect x="1" y="1" width="32" height="12" rx="6" fill="#2F4B6C"/></svg>전파 · 오류가 번진 지점</span><span><svg viewBox="0 0 34 14" aria-hidden="true"><rect x="1.5" y="1.5" width="31" height="11" rx="5.5" fill="#fff" stroke="#2F4B6C" stroke-width="1.4"/></svg>격리 · 그 전파를 가둔 구조 변경</span></div>
+  <div class="pB04-leg"><span><svg viewBox="0 0 34 10" aria-hidden="true"><line x1="1" y1="5" x2="33" y2="5" stroke="#7F95B2" stroke-width="1.6" stroke-dasharray="5 6"/></svg>토픽 생산 · 소비(비동기)</span><span><svg viewBox="0 0 34 10" aria-hidden="true"><line x1="1" y1="5" x2="33" y2="5" stroke="#7F95B2" stroke-width="1.6"/></svg>한 처리 단위 안의 호출 · 저장</span><span><svg viewBox="0 0 34 10" aria-hidden="true"><line x1="1" y1="5" x2="33" y2="5" stroke="#2F4B6C" stroke-width="1.6"/></svg>재처리 · 상태 되돌림</span><span><svg viewBox="0 0 34 10" aria-hidden="true"><line x1="2" y1="5" x2="33" y2="5" stroke="#7F95B2" stroke-width="1.6" stroke-dasharray="1.5 4" stroke-linecap="round"/></svg>설정값 참조</span><span><svg viewBox="0 0 34 14" aria-hidden="true"><rect x="1" y="1" width="32" height="12" rx="3" fill="none" stroke="#2F4B6C" stroke-width="1.4" stroke-dasharray="4 3"/></svg>오류 영향 범위</span><span><svg viewBox="0 0 34 14" aria-hidden="true"><circle cx="17" cy="7" r="6" fill="#2F4B6C"/><path d="M14,4 L20,10 M20,4 L14,10" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>오류를 넣은 자리</span><span><svg viewBox="0 0 34 10" aria-hidden="true"><rect x="1" y="1" width="32" height="8" rx="2" fill="#F3F5F8" stroke="#CBD3DC"/></svg>이전 구조</span><span><svg viewBox="0 0 34 14" aria-hidden="true"><rect x="1" y="1" width="32" height="12" rx="2" fill="#F7F9FB" stroke="#3F5675"/><line x1="7" y1="1" x2="7" y2="13" stroke="#3F5675"/></svg>데이터 저장소</span><span><svg viewBox="0 0 34 14" aria-hidden="true"><rect x="1" y="1" width="32" height="12" rx="6" fill="#2F4B6C"/></svg>전파 · 오류가 번진 지점</span><span><svg viewBox="0 0 34 14" aria-hidden="true"><rect x="1.5" y="1.5" width="31" height="11" rx="5.5" fill="#fff" stroke="#2F4B6C" stroke-width="1.4"/></svg>격리 · 그 전파를 가둔 구조 변경</span></div>
  </figure>
  <div class="pB04-res">
   <div class="pB04-k"><i class="n">05</i>성과</div>
