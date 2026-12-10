@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>NORBIT | AgentSO — Enterprise AX</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:white;color:#191c20;font:11px/1.6 system-ui,-apple-system,"Malgun Gothic",sans-serif}main{max-width:560px;margin:auto;padding:20px 22px}h1{font-size:25px}h2{font-size:19px;margin:20px 0 4px}h3{font-size:15px;margin:14px 0 6px}p{margin:4px 0 12px}.diagram,.node{border:1px solid #e7e7e7;border-radius:9px;padding:8px}.node{text-align:center;padding:10px}.diagram{margin:12px 0}.muted{color:#74777a}.arrow{text-align:center;color:#65686b;font-size:14px;padding:4px 0;line-height:1.3}.grid{display:grid;gap:3px;grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}.tile{background:#f4f4f4;border-radius:6px;text-align:center;padding:6px 4px}.brand{font-size:29px;font-weight:750;line-height:1.2;margin:3px 0 9px}.node strong{font-size:12px}.ico{display:block;width:15px;height:15px;margin:0 auto 5px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.company{padding:6px 2px;font-size:10px}.company .ico{width:12px;height:12px}.chat{max-width:84%;padding:7px 9px;border-radius:8px;margin:5px 0;background:#f4f4f4}.chat.user{margin-left:auto;background:#ececec}.chat.ai{border:1px solid #e7e7e7;background:white}.script{border-left:2px solid #ddd;padding:6px 10px;margin:12px 0}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ddd;padding:6px;text-align:left;vertical-align:top}th{background:#f5f5f5}.depth{text-align:left}.depth h3{margin:0}.depth ul{padding-left:12px;margin:6px 0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:6px}@media(max-width:650px){main{padding:12px}.pair{grid-template-columns:1fr}.grid{grid-template-columns:repeat(var(--n,3),minmax(0,1fr));font-size:9px}}@media print{main{max-width:none;padding:0}.node,.tile,.chat,tr{break-inside:avoid}h2,h3{break-after:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+section.ch{padding-top:4px;margin-top:28px;border-top:1px solid #e7e7e7}
+.eyebrow{font-size:9px;letter-spacing:.08em;color:#74777a;font-weight:650;text-transform:uppercase}
+.sub{font-size:13px;font-weight:650;margin:0 0 3px}
+.tag{display:inline-block;border:1px solid #d9d9d9;border-radius:999px;padding:1px 6px;font-size:9px;color:#55585b;background:white;margin:2px 3px 2px 0}
+.tag.solid{background:#f4f4f4;border-color:#e7e7e7}
+.lv{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.08em;color:#55585b;border:1px solid #d9d9d9;border-radius:4px;padding:1px 5px;margin-bottom:3px}
+.node .en{display:block;font-size:13px;font-weight:700;margin:1px 0}
+.node .ko{display:block;color:#55585b;margin-bottom:6px}
+.label{font-size:9px;font-weight:700;letter-spacing:.06em;color:#74777a;text-transform:uppercase;margin:8px 0 4px}
+.check{list-style:none;padding-left:0!important;margin:0}
+.check li{position:relative;padding:2px 0 2px 15px}
+.check li::before{content:"";position:absolute;left:2px;top:5.5px;width:9px;height:9px;border-radius:50%;border:1px solid #9a9da0;background:no-repeat center/6px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5l2.5 2.5L10 3.5' fill='none' stroke='%2355585b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.depth .head{display:flex;gap:8px;align-items:flex-start}
+.depth .head .ico{margin:2px 0 0;flex:none;width:17px;height:17px}
+.depth .cols{display:grid;grid-template-columns:1.1fr 1fr;gap:10px;margin-top:4px}
+.tile .ico{width:12px;height:12px;margin:0 auto 3px}
+.tile.l{text-align:left;padding:7px 8px}
+.quote{font-size:10px;color:#33363a}
+.quote .who{display:block;font-size:9px;font-weight:700;letter-spacing:.06em;color:#74777a;margin-bottom:1px}
+.step{margin:11px 0 4px;display:flex;align-items:center;gap:5px;font-weight:700}
+.step .no{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:14px;padding:0 3px;border:1px solid #d9d9d9;border-radius:4px;font-size:9px;line-height:1;color:#55585b}
+.chat .sp{display:flex;align-items:center;gap:3px;font-size:9px;font-weight:700;color:#55585b;margin-bottom:2px}
+.chat .sp .ico{width:9px;height:9px;margin:0}
+.chat.user .sp{justify-content:flex-end}
+.convo{border:1px solid #e7e7e7;border-radius:9px;padding:4px 10px 9px;margin:12px 0}
+.note{font-size:9.5px;color:#55585b;border:1px dashed #cfcfcf;border-radius:6px;padding:5px 8px;margin:8px 0;background:white}
+.layer{font-size:9px;font-weight:700;letter-spacing:.08em;color:#55585b;margin-bottom:1px}
+.fork{position:relative;height:22px;margin:1px 0}
+.fork::before{content:"";position:absolute;left:50%;top:0;height:9px;border-left:1px solid #9a9da0}
+.fork::after{content:"";position:absolute;left:25%;right:25%;top:9px;border-top:1px solid #9a9da0}
+.fork span{position:absolute;top:9px;height:13px;border-left:1px solid #9a9da0}
+.fork span::after{content:"";position:absolute;left:-3.5px;bottom:-1px;border:3px solid transparent;border-top:4px solid #9a9da0;border-bottom:0}
+.fork span:nth-child(1){left:25%}.fork span:nth-child(2){left:75%}
+.fork.up::before{top:13px}.fork.up::after{top:13px}
+.fork.up span{top:0}
+.fork.up span::after{bottom:auto;top:-1px;border-top:0;border-bottom:4px solid #9a9da0}
+.pair .arrow{padding:2px 0}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.cards3 .node{text-align:left}
+.cards3 .node .ico{margin:0 0 5px}
+.cards3 .tile{text-align:left;margin-top:3px;padding:5px 6px}
+.compare .node{text-align:left}
+.compare .stack .tile{margin:3px 0;text-align:left;padding:5px 7px}
+.bld{display:flex;justify-content:center;gap:5px;margin:4px 0}
+.bld .ico{margin:0;width:19px;height:19px}
+.compare ul{margin:3px 0 0;padding-left:12px}
+.cover{min-height:33vh;display:flex;flex-direction:column;justify-content:center;border:1px solid #e7e7e7;border-radius:9px;padding:28px 24px;margin-top:4px}
+.cover h1{font-size:34px;margin:0 0 2px;line-height:1.15}
+.cover .ax{font-size:20px;font-weight:700;margin:0}
+.cover .tagline{font-size:13px;color:#55585b;margin:3px 0 16px}
+.cover .flow{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:9.5px;color:#55585b}
+.cover .flow .tile{padding:4px 7px}
+.toc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin-top:14px}
+.toc .tile{text-align:left;font-size:9px;padding:5px 6px}
+.toc b{display:block;font-size:9px;color:#74777a}
+ul,ol{padding-left:16px}
+
+.sec-t{font-size:10px;font-weight:700;letter-spacing:.04em;color:#74777a;margin:2px 0 3px}
+h2.hc{font-size:19px;line-height:1.4;font-weight:750;margin:0 0 10px;letter-spacing:-.01em;word-break:keep-all}
+#scaling .sec-t{margin-top:20px}
+@media(max-width:650px){h2.hc{font-size:16px}}
+.brand[style*="font-size:36px"]{font-size:21px!important}
+.brand[style*="font-size:34px"]{font-size:20px!important}
+.brand[style*="margin:0 0 4px"]{margin:0 0 2px!important}
+.brand[style*="margin:0 0 12px"]{margin:0 0 6px!important}
+[style*="margin-top:12px"]{margin-top:6px!important}
+[style*="margin-top:10px"]{margin-top:5px!important}
+.grid[style*="gap:12px"]{gap:6px!important}
+
+@media(max-width:650px){
+  .cover{padding:18px 12px}.cover h1{font-size:26px}.cover .ax{font-size:16px}
+  .depth .cols,.cards3{grid-template-columns:1fr}
+  .grid[style*="--n:4"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .toc{grid-template-columns:repeat(2,minmax(0,1fr))}
+  h2{font-size:17px}.brand{font-size:24px}
+  .chat{max-width:94%}
+  table{font-size:10px}td,th{padding:4px}
+}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{font-size:8.5pt}
+  section.ch{break-before:page;border-top:0;margin-top:0}
+  .cover{min-height:auto;break-after:page}
+  .script,.note,.convo .step,.depth{break-inside:avoid}
+  .diagram{break-inside:auto}
+}
+</style>
+<body>
+<style>
+html{--nav-w:188px;--nav-gap:16px;--nav-bar-h:48px;--nav-fg:#74777a;--nav-ink:#191c20;--nav-tile:#f4f4f4;--nav-line:#e7e7e7;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+section[id],h3[id]{scroll-margin-top:var(--nav-gap)}
+.nav-rail{position:fixed;z-index:50;top:0;left:0;bottom:0;width:var(--nav-w);overflow-y:auto;background:white;border-right:1px solid var(--nav-line);padding:20px 12px;font:13px/1.35 system-ui,-apple-system,"Malgun Gothic",sans-serif}
+.nav-head{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--nav-fg);margin:0 8px 10px}
+.nav-list,.nav-sub{list-style:none;margin:0;padding:0}
+.nav-list>li{margin:0 0 2px}
+.nav-link{display:flex;align-items:baseline;gap:8px;padding:7px 8px;border-radius:10px;color:var(--nav-fg);text-decoration:none;border:1px solid transparent}
+.nav-link:hover{background:var(--nav-tile)}
+.nav-link:focus-visible{outline:2px solid #9a9da0;outline-offset:1px}
+.nav-no{flex:none;min-width:22px;font-size:15px;font-weight:750;color:var(--nav-ink);font-variant-numeric:tabular-nums}
+.nav-t{min-width:0}
+.nav-link.nav-on{background:var(--nav-tile);border-color:var(--nav-line);color:var(--nav-ink)}
+.nav-sub{margin:0 0 4px 30px;display:none}
+.nav-list>li.nav-open>.nav-sub{display:block}
+.nav-sub .nav-link{padding:3px 8px;font-size:12px}
+.nav-sub .nav-no{min-width:0;font-size:12px;font-weight:650;color:var(--nav-fg)}
+.nav-sub .nav-link.nav-on .nav-no{color:var(--nav-ink)}
+.nav-bk{margin-top:14px!important;padding-top:10px;border-top:1px solid var(--nav-line)}
+.nav-bk .nav-no{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--nav-fg)}
+.nav-bki{margin-left:10px!important}
+.nav-bki .nav-no{font-size:13px}
+@media(max-width:899px){.nav-bk{margin:0 0 0 6px!important;padding:0 0 0 8px;border-top:0;border-left:1px solid var(--nav-line)}.nav-bki{margin-left:0!important}}
+@media(min-width:900px){body{padding-left:var(--nav-w)}}
+@media(max-width:899px){
+  html{--nav-gap:calc(var(--nav-bar-h) + 10px)}
+  .nav-rail{position:sticky;bottom:auto;width:auto;height:var(--nav-bar-h);border-right:0;border-bottom:1px solid var(--nav-line);padding:0 8px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .nav-rail::-webkit-scrollbar{display:none}
+  .nav-head,.nav-t,.nav-sub{display:none!important}
+  .nav-list{display:flex;align-items:center;gap:4px;height:100%;white-space:nowrap}
+  .nav-list>li{margin:0}
+  .nav-link{padding:6px 10px}
+  .nav-no{min-width:0;font-size:14px}
+  .nav-cover .nav-no{font-size:13px}
+}
+@media print{
+  .nav-rail{display:none!important}
+  body{padding-left:0!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<nav class="nav-rail" aria-label="챕터 목차">
+  <div class="nav-head">Contents</div>
+  <ol class="nav-list">
+    <li class="nav-cover"><a class="nav-link" href="#cover"><span class="nav-no">표지</span></a></li>
+    <li><a class="nav-link" href="#ch01"><span class="nav-no">01</span><span class="nav-t">Enterprise AI Integration</span></a></li>
+    <li><a class="nav-link" href="#ch02"><span class="nav-no">02</span><span class="nav-t">Our Capabilities</span></a></li>
+    <li><a class="nav-link" href="#ch03"><span class="nav-no">03</span><span class="nav-t">Business Direction</span></a></li>
+    <li><a class="nav-link" href="#ch04"><span class="nav-no">04</span><span class="nav-t">Growth &amp; Partnership</span></a>
+      <ol class="nav-sub"><li><a class="nav-link" href="#ch04-1"><span class="nav-no">04-1</span></a></li><li><a class="nav-link" href="#ch04-2"><span class="nav-no">04-2</span></a></li></ol></li>
+    <li class="nav-bk"><a class="nav-link" href="#backup"><span class="nav-no">백업</span></a></li>
+    <li class="nav-bki"><a class="nav-link" href="#bk1"><span class="nav-no">B1</span><span class="nav-t">Domain-specific AI</span></a>
+      <ol class="nav-sub"><li><a class="nav-link" href="#bk1-1"><span class="nav-no">B1-1</span></a></li><li><a class="nav-link" href="#bk1-2"><span class="nav-no">B1-2</span></a></li></ol></li>
+    <li class="nav-bki"><a class="nav-link" href="#bk2"><span class="nav-no">B2</span><span class="nav-t">Direction &amp; Scaling AX</span></a>
+      <ol class="nav-sub"><li><a class="nav-link" href="#bk2-1"><span class="nav-no">B2-1</span></a></li><li><a class="nav-link" href="#scaling"><span class="nav-no">B2-2</span></a></li></ol></li>
+  </ol>
+</nav>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var rail=document.querySelector('.nav-rail');if(!rail)return;
+  var links=[].slice.call(rail.querySelectorAll('a.nav-link'));
+  var items=links.map(function(a){return{a:a,el:document.getElementById(a.getAttribute('href').slice(1)),li:a.closest('.nav-list>li')}}).filter(function(x){return x.el});
+  var cur=null;
+  function update(){
+    var line=window.innerHeight*0.3,best=items[0];
+    items.forEach(function(x){if(x.el.getBoundingClientRect().top<=line)best=x});
+    if((window.innerHeight+window.scrollY)>=document.documentElement.scrollHeight-2)best=items[items.length-1];
+    if(best===cur)return;cur=best;
+    links.forEach(function(a){a.classList.remove('nav-on')});
+    rail.querySelectorAll('.nav-open').forEach(function(li){li.classList.remove('nav-open')});
+    best.a.classList.add('nav-on');
+    if(best.li){best.li.classList.add('nav-open');best.li.querySelector('a.nav-link').classList.add('nav-on')}
+    var top=best.li?best.li.querySelector('a.nav-link'):best.a;
+    if(rail.scrollWidth>rail.clientWidth)rail.scrollLeft=top.offsetLeft-rail.clientWidth/2+top.offsetWidth/2;
+  }
+  var tick=false;function req(){if(!tick){tick=true;requestAnimationFrame(function(){tick=false;update()})}}
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(req,{threshold:[0,.25,.5,.75,1]});items.forEach(function(x){io.observe(x.el)})}
+  window.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',req);
+  update();
+});
+</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 4a3 3 0 0 1 0 6m2 3a5 5 0 0 1 4 5v2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 16h6M2 12v3M22 12v3"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M8 16v-5M13 16V8M18 16v-8"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16a3 3 0 0 1 6 0M15 10h3M15 14h3"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-logic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M6.5 10v4a3 3 0 0 0 3 3H14M17.5 14v-4a3 3 0 0 0-3-3H10"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-brain" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6.8l3.3 4M7 17.2l3.3-4M14 11l3.3-4M14 13l3.3 4"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h8"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9L2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2l10 5-10 5L2 7z"/><path d="M2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M15 8h4a1 1 0 0 1 1 1v12M9 21v-4"/></symbol>
+</svg>
+
+<main>
+
+<section id="cover" class="cover">
+  <div class="eyebrow">NORBIT · AgentSO</div>
+  <h1>NORBIT | AgentSO</h1>
+  <p class="ax">Enterprise AX</p>
+  <p class="tagline">From Information Integration to Intelligent Operations</p>
+  <div class="flow">
+    <span class="tile">Information Integration</span><span>→</span>
+    <span class="tile">Business Logic Integration</span><span>→</span>
+    <span class="tile">Operational Integration</span><span>→</span>
+    <span class="tile">AI Intelligence Engineering</span>
+  </div>
+  <div class="toc">
+    <div class="tile"><b>01</b>Enterprise AI Integration</div>
+    <div class="tile"><b>02</b>Our Capabilities</div>
+    <div class="tile"><b>03</b>Business Direction</div>
+    <div class="tile"><b>04</b>Growth &amp; Partnership</div>
+    <div class="tile"><b>백업 B1</b>Domain-specific AI Engineering</div>
+    <div class="tile"><b>백업 B2</b>Business Direction &amp; Scaling AX</div>
+  </div>
+</section>
+
+<section id="ch01" class="ch">
+  <div class="sec-t">01. Enterprise AI Integration</div>
+  <h2 class="hc">기업의 AX는 커뮤니케이션·지식, 기업 경영관리, 도메인 전문업무의 세 가지 영역으로 확장됩니다.</h2>
+  <style>
+  .eaa{--b:#2b4fd2;--bd:#e3e3e6;border:1px solid #ececee;border-radius:12px;padding:14px 12px 12px;margin:12px 0;position:relative}
+  .eaa svg.i{display:block;width:13px;height:13px;margin:0 auto 4px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .eaa-h{font-size:24px;font-weight:750;line-height:1.15;margin:0 0 2px;letter-spacing:-.01em}
+  .eaa-hs{color:#74777a;font-size:10px;margin:0 0 6px}
+  .eaa-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:6px;align-items:start}
+  .eaa-p{border:1px solid var(--bd);border-radius:6px;text-align:center;padding:9px 4px 8px;font-size:10.5px}
+  .eaa-ar{text-align:center;color:#55585b;font-size:12px;line-height:1;padding:6px 0}
+  .eaa-if{grid-column:1/4;border:1px dashed #b9bbbe;border-radius:7px;padding:10px 6px 6px;text-align:center}
+  .eaa-if .t{font-size:16px;font-weight:650;line-height:1.3}
+  .eaa-if .s{font-size:9.5px;color:#74777a;margin:3px 0 7px}
+  .eaa-ws{background:#f4f4f5;border:1px solid #ececee;border-radius:6px;padding:8px 4px 7px;margin-top:6px}
+  .eaa-ws .ag{font-size:20px;font-weight:750;line-height:1.15}.eaa-ws .w{font-size:10.5px;color:#55585b}.eaa-ws .d{font-size:9.5px;color:#55585b;margin-top:1px}
+  .eaa-ai{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .eaa-ai>div{border:1px solid #e3e3e6;border-radius:6px;padding:9px 4px}
+  .eaa-ai .n{font-size:10.5px;font-weight:600}.eaa-ai .d{font-size:9.5px;color:#55585b}
+  .eaa-col{border:1px solid #ececee;border-radius:7px;padding:10px 6px 6px;text-align:center}
+  .eaa-col .n{font-size:10.5px;font-weight:600;white-space:nowrap}.eaa-col .d{font-size:8.5px;color:#74777a;margin-bottom:8px;white-space:nowrap;letter-spacing:-.01em}
+  .eaa-it{background:#f4f4f5;border-radius:5px;padding:6px 3px;margin-top:5px}
+  .eaa-it b{display:block;font-size:10.5px;font-weight:600}.eaa-it span{font-size:9.5px;color:#55585b}
+  .eaa .on{border:1.5px solid var(--b)!important}
+  .eaa-dom .eaa-it{background:white;border:1px solid #cfd6f3}
+  .eaa-hero{background:var(--b);color:white;border-radius:6px;padding:9px 4px 8px;margin-top:2px}
+  .eaa-hero b{font-size:11px;font-weight:600}
+  .eaa-dd{position:relative;margin-top:2px;text-align:left}
+  .eaa-trig{all:unset;box-sizing:border-box;position:relative;overflow:hidden;display:block;width:100%;cursor:pointer;background:var(--b);color:white;border-radius:6px;padding:6px 22px 7px 8px;-webkit-tap-highlight-color:transparent}
+  .eaa-trig::before{content:"";position:absolute;inset:0;background:white;opacity:0;transition:opacity .15s}
+  .eaa-trig:hover::before{opacity:.08}.eaa-trig:focus-visible::before{opacity:.12}
+  .eaa-trig:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+  .eaa-trig .lab{display:block;font-size:9px;opacity:.85;margin-bottom:2px}
+  .eaa-trig .cur{display:flex;align-items:center;gap:4px}
+  .eaa-trig .cur .i{width:13px;height:13px;margin:0}
+  .eaa-trig .cur b{font-size:11px;font-weight:650}
+  .eaa-trig .chev{position:absolute;right:9px;top:50%;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+  .eaa-trig[aria-expanded="true"] .chev{transform:translateY(-20%) rotate(-135deg)}
+  .eaa-rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.35);transform:scale(0);animation:eaa-rip .5s ease-out forwards;pointer-events:none}
+  @keyframes eaa-rip{to{transform:scale(2.6);opacity:0}}
+  .eaa-menu{position:absolute;z-index:30;left:0;right:0;top:calc(100% + 3px);margin:0;padding:4px;list-style:none;background:white;border:1px solid #ececee;border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.12),0 2px 6px 2px rgba(0,0,0,.08);transform-origin:top;animation:eaa-in .14s ease-out}
+  @keyframes eaa-in{from{opacity:0;transform:scaleY(.92)}to{opacity:1;transform:none}}
+  .eaa-menu[hidden]{display:none}
+  .eaa-menu li[role="option"]{position:relative;display:flex;align-items:center;gap:5px;padding:6px 6px;border-radius:4px;font-size:10.5px;cursor:pointer;color:#191c20;outline:none}
+  .eaa-menu li[role="option"] .i{width:12px;height:12px;margin:0;color:#55585b}
+  .eaa-menu li[role="option"]:hover{background:rgba(43,79,210,.06)}
+  .eaa-menu li[role="option"]:focus-visible,.eaa-menu li[role="option"]:focus{background:rgba(43,79,210,.10)}
+  .eaa-menu li[aria-selected="true"]{background:#e4e9fb;font-weight:650}
+  .eaa-menu li[aria-selected="true"] .i{color:var(--b)}
+  .eaa-menu .ck{margin-left:auto;color:var(--b);visibility:hidden}
+  .eaa-menu li[aria-selected="true"] .ck{visibility:visible}
+  .eaa-menu .etc{font-size:9.5px;color:#74777a;padding:5px 6px 3px;border-top:1px solid #f0f0f2;margin-top:3px;cursor:default}
+  @media(prefers-reduced-motion:reduce){.eaa-menu,.eaa-rip,.eaa-trig .chev{animation:none;transition:none}}
+  @media print{.eaa-menu{display:none!important}.eaa-trig .chev{display:none}}
+  .eaa-flow{grid-column:1/-1;margin-top:8px;position:relative;padding-bottom:14px}
+  .eaa-flow svg{display:block;width:100%;height:auto}
+  .eaa-flow .l,.eaa-flow .r{position:absolute;bottom:0;font-size:9.5px;color:#74777a}
+  .eaa-flow .l{left:0}.eaa-flow .r{right:0}
+  </style>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="e-users" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="8" r="2.5"/><path d="M2.5 19a5.5 5.5 0 0 1 11 0M14 13.6a4.5 4.5 0 0 1 7.5 3.4"/></symbol>
+    <symbol id="e-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+    <symbol id="e-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></symbol>
+    <symbol id="e-bot" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="11" rx="3"/><path d="M12 4v3M9 12h.01M15 12h.01"/></symbol>
+    <symbol id="e-chat" viewBox="0 0 24 24"><path d="M3 5h12v8H8l-4 3V5zM15 9h6v9l-3-2h-6v-3"/></symbol>
+    <symbol id="e-bld" viewBox="0 0 24 24"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M15 8h4a1 1 0 0 1 1 1v12M9 21v-4"/></symbol>
+    <symbol id="e-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5l2 2.6 3.2-.6.6 3.2 2.6 2-1.6 2.3 1.6 2.3-2.6 2-.6 3.2-3.2-.6-2 2.6-2-2.6-3.2.6-.6-3.2-2.6-2 1.6-2.3-1.6-2.3 2.6-2 .6-3.2 3.2.6z"/></symbol>
+    <symbol id="e-mfg" viewBox="0 0 24 24"><path d="M3 21V9l5 3V9l5 3V4h4l1 17zM3 21h18M7 17h2M12 17h2"/></symbol>
+    <symbol id="e-sec" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="e-med" viewBox="0 0 24 24"><path d="M20.8 8.6a5 5 0 0 0-8.8-3.2 5 5 0 0 0-8.8 3.2c0 5.4 8.8 11.4 8.8 11.4s8.8-6 8.8-11.4z"/><path d="M4 12h4l2-3 3 5 2-2h5"/></symbol>
+    <symbol id="e-fin" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5M4 9h16M5 9v9M9.5 9v9M14.5 9v9M19 9v9M3 21h18M3 18h18"/></symbol>
+  </svg>
+  <div class="eaa" id="eaa">
+    <div class="eaa-h">Enterprise AI Architecture</div>
+    <div class="eaa-hs">기업의 공통 업무부터 산업별 전문업무까지</div>
+    <div class="eaa-g">
+      <div class="eaa-p"><svg class="i"><use href="#e-users"/></svg>경영진</div>
+      <div class="eaa-p"><svg class="i"><use href="#e-brief"/></svg>경영관리 실무자</div>
+      <div class="eaa-p"><svg class="i"><use href="#e-monitor"/></svg>전문업무 담당자</div>
+      <div class="eaa-ar">⇅</div><div class="eaa-ar">⇅</div><div class="eaa-ar">⇅</div>
+      <div class="eaa-if">
+        <div class="t">자연어 기반 통합 업무 인터페이스</div>
+        <div class="s">Unified AI Interface · 필요에 따라 통합 구성</div>
+        <div class="eaa-ai">
+          <div><svg class="i"><use href="#e-bot"/></svg><div class="n">Communication AI</div><div class="d">정보 검색·맥락 이해·협업</div></div>
+          <div><svg class="i"><use href="#e-bot"/></svg><div class="n">Management AI</div><div class="d">MIS / BI의 AI 확장<br>경영 분석 및 업무 수행</div></div>
+          <div class="on" style="color:var(--b)"><svg class="i"><use href="#e-bot"/></svg><div class="n" style="color:#191c20">Domain-specific AI</div><div class="d">전문 업무 분석·판단·실행<br>산업별 맞춤형 AI</div></div>
+        </div>
+        <div class="eaa-ws"><div class="ag">AgentSO</div><span class="w">Agentic Workspace</span><div class="d">사람과 AI Agent의 소통·협업·업무 실행</div></div>
+      </div>
+      <div class="eaa-ar">⇅</div><div class="eaa-ar">⇅</div><div class="eaa-ar">⇅</div>
+      <div class="eaa-col"><svg class="i"><use href="#e-chat"/></svg><div class="n">커뮤니케이션·지식 시스템</div><div class="d">Communication &amp; Knowledge</div>
+        <div class="eaa-it"><b>이메일</b><span>대내외 커뮤니케이션</span></div>
+        <div class="eaa-it"><b>메신저</b><span>업무 협업</span></div>
+        <div class="eaa-it"><b>사내 문서</b><span>계약·보고·업무 자료</span></div>
+        <div class="eaa-it"><b>사내 위키</b><span>기업 지식</span></div>
+        <div class="eaa-it"><b>회의록</b><span>논의·결정 이력</span></div>
+      </div>
+      <div class="eaa-col"><svg class="i"><use href="#e-bld"/></svg><div class="n">기업 경영관리 시스템</div><div class="d">Management Systems</div>
+        <div class="eaa-it"><b>ERP</b><span>회계·구매·재고·원가</span></div>
+        <div class="eaa-it"><b>CRM</b><span>고객·영업·마케팅</span></div>
+        <div class="eaa-it"><b>SCM</b><span>공급망·조달·물류</span></div>
+        <div class="eaa-it"><b>HRM</b><span>인사·급여·근태</span></div>
+        <div class="eaa-it"><b>WMS</b><span>창고·입출고·재고</span></div>
+      </div>
+      <div class="eaa-col eaa-dom on"><svg class="i"><use href="#e-gear"/></svg><div class="n">도메인 전문업무 시스템</div><div class="d">Domain Systems &amp; Products</div>
+        <div class="eaa-dd">
+          <button type="button" class="eaa-trig" id="eaa-trig" aria-haspopup="listbox" aria-expanded="false" aria-controls="eaa-menu"><span class="lab">산업 선택</span><span class="cur"><svg class="i" id="eaa-hico"><use href="#e-mfg"/></svg><b id="eaa-hname">제조산업</b></span><span class="chev" aria-hidden="true"></span></button>
+          <ul class="eaa-menu" id="eaa-menu" role="listbox" aria-label="산업 선택" aria-labelledby="eaa-trig" hidden>
+            <li role="option" data-ind="mfg" tabindex="-1"><svg class="i"><use href="#e-mfg"/></svg><span>제조산업</span><span class="ck" aria-hidden="true">✓</span></li>
+            <li role="option" data-ind="sec" tabindex="-1"><svg class="i"><use href="#e-sec"/></svg><span>보안산업</span><span class="ck" aria-hidden="true">✓</span></li>
+            <li role="option" data-ind="med" tabindex="-1"><svg class="i"><use href="#e-med"/></svg><span>의료산업</span><span class="ck" aria-hidden="true">✓</span></li>
+            <li role="option" data-ind="fin" tabindex="-1"><svg class="i"><use href="#e-fin"/></svg><span>금융산업</span><span class="ck" aria-hidden="true">✓</span></li>
+            <li class="etc" role="presentation">기타 산업 ...</li>
+          </ul>
+        </div>
+        <div id="eaa-items"></div>
+      </div>
+      <div class="eaa-flow">
+        <svg class="ax-arrow" viewBox="0 0 600 30" aria-hidden="true"><defs><linearGradient id="eaa-lg" gradientUnits="userSpaceOnUse" x1="90" x2="510" y1="0" y2="0"><stop offset="0" stop-color="#d1d5db"/><stop offset=".5" stop-color="#8fa4d0"/><stop offset="1" stop-color="#304dd5"/></linearGradient></defs><path d="M90 12 H490 V5 L510 15 L490 25 V18 H90 Z" fill="url(#eaa-lg)"/></svg>
+        <span class="l">범용성 · 공통성</span><span class="r">산업 특수성 · 전문성</span>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var D={
+      mfg:{n:"제조산업",i:"e-mfg",it:[["MES","생산 실행·공정 관리"],["설비관리","설비 보전·가동 관리"],["품질관리","검사·불량·품질 이력"],["제조 전문 프로덕트","기업별 특화 제조 솔루션"]]},
+      sec:{n:"보안산업",i:"e-sec",it:[["출입관제","출입 권한·이벤트 관리"],["영상관제","CCTV·영상 모니터링"],["보안탐지","침입·이상 행위 탐지"],["보안 전문 프로덕트","기업별 특화 보안 솔루션"]]},
+      med:{n:"의료산업",i:"e-med",it:[["EMR","전자의무기록"],["PACS","의료영상 저장·조회"],["진단지원","임상 판단·진단 보조"],["의료 전문 프로덕트","기업별 특화 의료 솔루션"]]},
+      fin:{n:"금융산업",i:"e-fin",it:[["금융거래 시스템","계좌·결제·거래 처리"],["여신심사 시스템","신용평가·대출심사"],["이상거래 탐지","금융사기·위험 탐지"],["금융 전문 프로덕트","기업별 특화 금융 솔루션"]]}
+    };
+    var root=document.getElementById("eaa"),trig=document.getElementById("eaa-trig"),menu=document.getElementById("eaa-menu"),opts=[].slice.call(menu.querySelectorAll('[role="option"]')),cur="mfg";
+    function esc(s){return s.replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+    function set(k){
+      var d=D[k];cur=k;
+      document.getElementById("eaa-hname").textContent=d.n;
+      document.querySelector("#eaa-hico use").setAttribute("href","#"+d.i);
+      document.getElementById("eaa-items").innerHTML=d.it.map(function(x){return '<div class="eaa-it"><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>'}).join("");
+      opts.forEach(function(o){o.setAttribute("aria-selected",o.dataset.ind===k)});
+    }
+    function open(focusSel){menu.hidden=false;trig.setAttribute("aria-expanded","true");var t=opts.filter(function(o){return o.dataset.ind===cur})[0]||opts[0];if(focusSel)t.focus();}
+    function close(back){menu.hidden=true;trig.setAttribute("aria-expanded","false");if(back)trig.focus();}
+    function pick(o){set(o.dataset.ind);close(true);}
+    trig.addEventListener("pointerdown",function(e){var r=trig.getBoundingClientRect(),z=Math.max(r.width,r.height),sp=document.createElement("span");sp.className="eaa-rip";sp.style.width=sp.style.height=z+"px";sp.style.left=(e.clientX-r.left-z/2)+"px";sp.style.top=(e.clientY-r.top-z/2)+"px";trig.appendChild(sp);setTimeout(function(){sp.remove()},550);});
+    trig.addEventListener("click",function(){menu.hidden?open(false):close(false)});
+    trig.addEventListener("keydown",function(e){if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();open(true)}else if(e.key==="Escape"){close(true)}});
+    menu.addEventListener("keydown",function(e){var i=opts.indexOf(document.activeElement);
+      if(e.key==="ArrowDown"){e.preventDefault();opts[(i+1)%opts.length].focus()}
+      else if(e.key==="ArrowUp"){e.preventDefault();opts[(i-1+opts.length)%opts.length].focus()}
+      else if(e.key==="Home"){e.preventDefault();opts[0].focus()}
+      else if(e.key==="End"){e.preventDefault();opts[opts.length-1].focus()}
+      else if(e.key==="Enter"||e.key===" "){e.preventDefault();if(i>=0)pick(opts[i])}
+      else if(e.key==="Escape"){e.preventDefault();close(true)}
+      else if(e.key==="Tab"){close(false)}});
+    opts.forEach(function(o){o.addEventListener("click",function(){pick(o)})});
+    document.addEventListener("pointerdown",function(e){if(!menu.hidden&&!e.target.closest(".eaa-dd"))close(false)});
+    set("mfg");
+  })();
+  </script>
+</section>
+
+<section id="ch02" class="ch">
+  <div class="sec-t">02. Our Capabilities</div>
+  <h2 class="hc">Norbit는 범용 기업 AX에 필요한 기술 역량을 기반으로, 산업별 전문업무 및 프로덕트의 AX까지 수행할 수 있습니다.</h2>
+  <style>
+  .cap{--b:#304dd5;--g:#f4f4f5;--bd:#e3e3e6;border:1px solid #ececee;border-radius:10px;padding:12px;margin:12px 0}
+  .cap svg.ci{display:block;width:14px;height:14px;margin:0 auto 5px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .cap-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .cap-top>div{border:1px solid var(--bd);border-radius:6px;text-align:center;padding:10px 4px 9px}
+  .cap-top .on{border:1.5px solid var(--b)}
+  .cap .n{font-size:10.5px;font-weight:650}.cap .d{font-size:9.5px;color:#74777a}
+  .cap-row2{display:grid;grid-template-columns:2fr 1fr;gap:6px;margin-top:6px}
+  .cap-gen{background:var(--g);border-radius:6px;text-align:center;padding:10px 8px 8px;display:flex;flex-direction:column}
+  .cap-div{border-top:1px solid rgba(0,0,0,.08);margin:8px 0 6px}.cap-proj .cap-div{border-color:rgba(255,255,255,.3);margin-top:auto}
+  .cap-gen .cap-div{margin-top:auto}
+  .cap-foot{font-size:10.5px;font-weight:600;padding:2px 0}.cap-proj .cap-foot{font-weight:500}
+  .cap-proj{display:flex!important;flex-direction:column!important;align-items:stretch!important}
+  .cap-foot .cap-chev{width:6px;height:6px;margin-left:5px;vertical-align:2px}
+  .cap[data-open="true"] .cap-foot .cap-chev{vertical-align:-1px;margin-top:0}
+  .cap-gen .n{font-weight:600}
+  .cap-proj{all:unset;box-sizing:border-box;cursor:pointer;background:var(--b);color:white;border-radius:6px;text-align:center;padding:9px 4px 7px;font-size:10.5px;line-height:1.55}
+  .cap-proj .d{color:#dfe5ff}
+  .cap-proj:focus-visible,.cap-dom:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+  .cap-chev{display:inline-block;width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);transition:transform .25s;margin-top:2px}
+  .cap[data-open="true"] .cap-chev{transform:rotate(-135deg);margin-top:6px}
+  .cap-stair{margin-top:8px}
+  .cap-stair svg{display:block;width:100%;height:auto}
+  .cap-lab{display:flex;justify-content:space-between;font-size:9.5px;color:#74777a;margin:0 0 6px}
+  .cap-fs{border:1px solid var(--b);border-radius:8px;padding:12px 8px 8px}
+  .cap-fs-t{text-align:center;font-size:19px;font-weight:750;letter-spacing:-.01em;margin:0 0 8px}
+  .cap-mid{display:grid;grid-template-columns:2fr 1fr;gap:6px;align-items:stretch}
+  .cap-uni{background:var(--g);border-radius:6px;padding:8px}
+  .cap-h{font-size:10.5px;font-weight:650;margin:0 0 6px}
+  .cap-uni .cap-tiles{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+  .cap-tile{background:#f9f9fa;border:1px solid #eaeaec;border-radius:4px;text-align:center;font-size:10px;padding:5px 3px}
+  .cap-dom{cursor:pointer;border:1px solid var(--b);border-radius:6px;padding:8px}
+  .cap-dom .cap-h{color:var(--b)}
+  .cap-dom .cap-tile{background:var(--g);border:0;margin-top:4px;padding:6px 3px;font-weight:500}
+  .cap-more{text-align:center;color:var(--b);font-size:9.5px;margin-top:6px}
+  .cap-more .cap-chev{width:6px;height:6px;margin-left:4px;vertical-align:2px}
+  .cap[data-open="true"] .cap-more .cap-chev{vertical-align:-1px;margin-top:0}
+  .cap-det{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+  .cap[data-open="true"] .cap-det{grid-template-rows:1fr}
+  .cap-det>div{overflow:hidden;min-height:0}
+  .cap-fork{position:relative;height:34px}
+  .cap-fork i{position:absolute;border-color:var(--b);border-style:solid;border-width:0}
+  .cap-fork .v0{left:calc((100% - 6px)*5/6 + 6px);top:0;height:9px;border-left-width:1.2px}
+  .cap-fork .h{left:calc((100% - 6px)/4);right:calc(100% - ((100% - 6px)*5/6 + 6px));top:9px;border-top-width:1.2px}
+  .cap-fork .a{top:9px;height:22px;border-left-width:1.2px}
+  .cap-fork .a::after{content:"";position:absolute;left:-4.1px;bottom:-1px;width:5px;height:5px;border-right:1.2px solid var(--b);border-bottom:1.2px solid var(--b);transform:rotate(45deg)}
+  .cap-fork .a1{left:calc((100% - 6px)/4)}.cap-fork .a2{left:calc((100% - 6px)*3/4 + 6px)}
+  .cap-2{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding-bottom:2px}
+  .cap-2>div{border:1px solid var(--b);border-radius:6px;text-align:center;padding:9px 8px}
+  .cap-2 .ci{color:var(--b)}
+  .cap-2 .d{margin-bottom:5px}
+  .cap-2 .cap-tile,.cap-bot .cap-tile{background:var(--g);border:0;margin-top:3px;padding:5px 3px}
+  .cap-hr{border-top:1px solid #ececee;margin:10px 0}
+  .cap-bot>div{border:1px solid #ececee;border-radius:6px;text-align:center;padding:9px 6px}
+  .cap-bot .big{font-size:20px;font-weight:750;line-height:1.2;margin:2px 0 4px}
+  .cap-bot .d{margin-bottom:6px}
+  .cap-dom{background:var(--b);border-color:var(--b);color:white}
+  .cap-dom .cap-h,.cap-dom .cap-more{color:white}
+  .cap-dom .cap-tile{background:#4d66df;color:white}
+  .cap-dom:focus-visible{outline-color:#203fae}
+  .cap-2>div{background:#eaf0ff;border-color:#304dd5}
+  .cap-2 .ci{color:#304dd5}
+  .cap-2 .n{color:#203fae}
+  .cap-2 .d{color:#53658c}
+  .cap-2 .cap-tile{background:white;color:#25334e}
+  @media(prefers-reduced-motion:reduce){.cap-det,.cap-chev{transition:none}}
+  @media(max-width:650px){.cap .n{font-size:9.5px}.cap-bot .big{font-size:15px}.cap-fs-t{font-size:15px}}
+  </style>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="cap-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 10"/></symbol>
+    <symbol id="cap-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="cap-chat" viewBox="0 0 24 24"><path d="M3 5h12v8H8l-4 3V5zM15 9h6v9l-3-2h-6v-3"/></symbol>
+    <symbol id="cap-mgmt" viewBox="0 0 24 24"><path d="M4 20v-3M8 20v-6M12 20v-5M16 20v-8M20 20V9M4 13l5-5 4 3 7-7M16 4h4v4"/></symbol>
+    <symbol id="cap-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5l2 2.6 3.2-.6.6 3.2 2.6 2-1.6 2.3 1.6 2.3-2.6 2-.6 3.2-3.2-.6-2 2.6-2-2.6-3.2.6-.6-3.2-2.6-2 1.6-2.3-1.6-2.3 2.6-2 .6-3.2 3.2.6z"/></symbol>
+    <symbol id="cap-users" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="8" r="2.5"/><path d="M2.5 19a5.5 5.5 0 0 1 11 0M14 13.6a4.5 4.5 0 0 1 7.5 3.4"/></symbol>
+    <symbol id="cap-bot" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="11" rx="3"/><path d="M12 4v3M9 12h.01M15 12h.01"/></symbol>
+    <symbol id="cap-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="cap-brain" viewBox="0 0 24 24"><path d="M9 3a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 1 5 3 3 0 0 0 4 4V3zM9 8H7M9 13H6M13 6h3l2-2M13 12h5M13 18h3l2 2M13 3v18"/></symbol>
+  </svg>
+  <div class="cap" id="cap" data-open="false">
+    <div class="cap-3 cap-top">
+      <div><svg class="ci"><use href="#cap-chat"/></svg><div class="n">Communication AX</div><div class="d">정보 검색·맥락 이해·협업</div></div>
+      <div><svg class="ci"><use href="#cap-mgmt"/></svg><div class="n">Management AX</div><div class="d">경영 분석 및 업무 수행</div></div>
+      <div class="on"><svg class="ci"><use href="#cap-gear"/></svg><div class="n">Domain / Product AX</div><div class="d">전문 업무 분석·판단·실행</div></div>
+    </div>
+    <div class="cap-row2">
+      <div class="cap-gen"><svg class="ci"><use href="#cap-check"/></svg><div class="n">기존 기술 역량으로 대응 가능</div><div class="d">정보 연동 · 에이전트 · 업무 로직 · 시스템 연동</div><div class="cap-div"></div><div class="cap-foot">협력 가능 사업 영역</div></div>
+      <button type="button" class="cap-proj cap-tg" aria-expanded="false" aria-controls="cap-det"><svg class="ci"><use href="#cap-pin"/></svg><div class="n">현재 수행 중인 영역</div><div class="d">보안・출입관제 도메인<br>AX 프로젝트</div><div class="cap-div"></div><div class="cap-foot">Current Project <span class="cap-chev" aria-hidden="true"></span></div></button>
+    </div>
+    <div class="cap-stair"><svg class="ax-arrow" viewBox="0 0 600 30" aria-hidden="true"><defs><linearGradient id="cap-lg" gradientUnits="userSpaceOnUse" x1="90" x2="510" y1="0" y2="0"><stop offset="0" stop-color="#d1d5db"/><stop offset=".5" stop-color="#8fa4d0"/><stop offset="1" stop-color="#304dd5"/></linearGradient></defs><path d="M90 12 H490 V5 L510 15 L490 25 V18 H90 Z" fill="url(#cap-lg)"/></svg></div>
+    <div class="cap-lab"><span>공통 AX 기술 역량</span><span>산업별 전문 기술 역량 확장</span></div>
+
+    <div class="cap-fs">
+      <div class="cap-fs-t">Norbit · Full-stack AX Engineering</div>
+      <div class="cap-mid">
+        <div class="cap-uni"><div class="cap-h">범용 AX 구현 역량</div>
+          <div class="cap-tiles"><div class="cap-tile">정보·데이터 연동</div><div class="cap-tile">LLM 기반 Agent 개발</div><div class="cap-tile">사업 및 업무 분석</div><div class="cap-tile">업무 로직 구현</div><div class="cap-tile">시스템·API 연동</div><div class="cap-tile">업무 분석 및 실행</div></div>
+        </div>
+        <div class="cap-dom cap-tg" role="button" tabindex="0" aria-expanded="false" aria-controls="cap-det">
+          <div class="cap-h">+ 도메인 특화 역량</div>
+          <div class="cap-tile">Domain-specific Agent</div>
+          <div class="cap-tile">Domain-specific AI Model</div>
+          <div class="cap-more"><span class="cap-mt">상세 역량 펼치기</span><span class="cap-chev" aria-hidden="true"></span></div>
+        </div>
+      </div>
+      <div class="cap-det" id="cap-det" role="region" aria-label="도메인 특화 상세 역량"><div>
+        <div class="cap-fork" aria-hidden="true"><i class="v0"></i><i class="h"></i><i class="a a1"></i><i class="a a2"></i></div>
+        <div class="cap-2">
+          <div><svg class="ci"><use href="#cap-bot"/></svg><div class="n">Domain-specific Agent</div><div class="d">전문 업무 분석·판단·실행</div>
+            <div class="cap-tile">도메인 지식 및 업무 로직</div><div class="cap-tile">업무 방법론 고안</div><div class="cap-tile">새로운 업무 기능 생성</div><div class="cap-tile">기존 시스템 및 백엔드 개발</div><div class="cap-tile">전문업무 수행 및 개선 제안</div></div>
+          <div><svg class="ci"><use href="#cap-brain"/></svg><div class="n">Domain-specific AI Model</div><div class="d">AI Model Engineering</div>
+            <div class="cap-tile">도메인 데이터 및 패턴 분석</div><div class="cap-tile">딥러닝·Transformer 모델 개발</div><div class="cap-tile">도메인 특화 알고리즘</div><div class="cap-tile">모델 학습 및 검증</div><div class="cap-tile">AI 추론 시스템</div></div>
+        </div>
+      </div></div>
+      <div class="cap-hr"></div>
+      <div class="cap-3 cap-bot">
+        <div><svg class="ci"><use href="#cap-users"/></svg><div class="big">FDE</div><div class="d">업무 분석·AX 설계</div>
+          <div class="cap-tile">사업 및 업무 분석</div><div class="cap-tile">AX 기회 발굴</div><div class="cap-tile">업무 방법론 고안</div><div class="cap-tile">AI 업무 경험 설계</div></div>
+        <div><svg class="ci"><use href="#cap-bot"/></svg><div class="big">AgentSO</div><div class="d">Agentic Workspace</div>
+          <div class="cap-tile">에이전트 오케스트레이션</div><div class="cap-tile">업무 분석 및 실행</div><div class="cap-tile">새로운 업무 기능 생성</div><div class="cap-tile">지속적인 AX</div></div>
+        <div><svg class="ci"><use href="#cap-code"/></svg><div class="big">Engineering</div><div class="d">시스템·AI 기술 개발</div>
+          <div class="cap-tile">Deep Integration</div><div class="cap-tile">기존 시스템 및 백엔드 개발</div><div class="cap-tile">딥러닝 모델 개발</div><div class="cap-tile">도메인 특화 알고리즘</div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var c=document.getElementById("cap"),t=c.querySelectorAll(".cap-tg"),mt=c.querySelector(".cap-mt");
+    function set(o){c.dataset.open=o;t.forEach(function(x){x.setAttribute("aria-expanded",o)});mt.textContent=o?"접기":"상세 역량 펼치기";}
+    function tog(){set(c.dataset.open!=="true")}
+    t.forEach(function(x){x.addEventListener("click",tog);
+      if(x.tagName!=="BUTTON")x.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();tog()}})});
+  })();
+  </script>
+</section>
+
+<section id="ch03" class="ch">
+  <div class="sec-t">03. Business Direction</div>
+  <h2 class="hc">현재는 기술적 깊이가 높은 AX 프로젝트를 수행하고 있으며, 이를 기반으로 다양한 기업과 다양한 범위의 AX 사업을 병행하고자 합니다.</h2>
+  <style>
+  .bd{--b:#304dd5;--lb:#eaf0ff;--g:#f4f4f5;--bd:#e3e3e6;border:1px solid #ececee;border-radius:10px;padding:10px 12px 14px;margin:12px 0}
+  .bd-g{display:grid;grid-template-columns:1fr 1fr;column-gap:9px;row-gap:0;align-items:stretch}
+  .bd-t{text-align:left;font-size:15.5px;font-weight:700;color:#191c20;letter-spacing:-.01em;padding:0 0 6px}
+  .bd-h{border-radius:6px;text-align:center;padding:9px 6px 8px}
+  .bd-h b{display:block;font-size:17px;font-weight:750;letter-spacing:-.01em;line-height:1.25}
+  .bd-h span{display:block;font-size:9px;margin-top:4px}
+  .bd-h.deep{background:var(--b);color:white}.bd-h.deep span{color:#e3e8ff}
+  .bd-h.plat{background:var(--g);color:#191c20}.bd-h.plat span{color:#74777a}
+  .bd-s{text-align:center;font-size:10px;color:#191c20;padding:10px 0 0}
+  .bd-ar{text-align:center;color:#74777a;font-size:10px;line-height:1;padding:14px 0 12px}
+  .bd-r{display:flex;align-items:center;justify-content:center;text-align:center;min-height:33px;border:1px solid var(--bd);border-radius:5px;background:white;font-size:10.5px;padding:5px 4px;margin-bottom:8px}
+  .bd-g>.bd-r:nth-last-of-type(-n+2){margin-bottom:0}
+  .bd-r.dom{background:var(--lb);border-color:#c9d5fa;color:var(--b)}
+  .bd-res{border-radius:7px;padding:10px 9px 12px}
+  .bd-res .n{font-size:17px;font-weight:750;letter-spacing:-.01em;text-align:center;padding-bottom:9px;margin-bottom:9px;border-bottom:1px solid rgba(0,0,0,.08)}
+  .bd-res.deep{background:var(--lb)}.bd-res.deep .n{color:#203fae;border-color:#c9d5fa}
+  .bd-res.plat{background:var(--g)}.bd-res.plat .n{color:#191c20}
+  .bd-res ul{list-style:none;margin:0;padding:0 0 0 2px}
+  .bd-res li{position:relative;padding:3px 0 3px 15px;font-size:10.5px;color:#25334e}
+  .bd-res.plat li{color:#191c20}
+  .bd-res li::before{content:"";position:absolute;left:1px;top:7px;width:6px;height:3px;border-left:1.3px solid currentColor;border-bottom:1.3px solid currentColor;transform:rotate(-45deg)}
+  .bd-res.deep li::before{color:var(--b)}.bd-res.plat li::before{color:#74777a}
+  .bd-hr{border-top:1px solid #e7e7e9;margin:14px 0 12px}
+  .bd-c{text-align:center}
+  .bd-c b{display:block;font-size:17px;font-weight:750;letter-spacing:-.01em}
+  .bd-c span{display:block;font-size:9.5px;color:#74777a;margin-top:3px}
+  @media(max-width:650px){.bd-g{column-gap:6px}.bd-t{font-size:13px}.bd-h b,.bd-res .n,.bd-c b{font-size:14px}.bd-r,.bd-res li{font-size:9.5px}}
+  </style>
+  <div class="bd">
+    <div class="bd-g">
+      <div class="bd-t">우리가 할 수 있는 것</div>
+      <div class="bd-t">우리가 지향하는 것</div>
+      <div class="bd-h deep"><b>End-to-End Deep AX</b><span>현재 수행 중인 사업</span></div>
+      <div class="bd-h plat"><b>Platform-driven AX</b><span>확장하고자 하는 사업</span></div>
+      <div class="bd-s">보안·출입관제 도메인 AX</div>
+      <div class="bd-s">AgentSO 중심의 기업 AX</div>
+      <div class="bd-ar" aria-hidden="true">↓</div>
+      <div class="bd-ar" aria-hidden="true">↓</div>
+      <div class="bd-r">FDE · AX 방향 설계</div>
+      <div class="bd-r">FDE · AX 방향 설계</div>
+      <div class="bd-r">AgentSO 플랫폼</div>
+      <div class="bd-r">AgentSO 플랫폼</div>
+      <div class="bd-r">업무 로직 및 시스템 연동</div>
+      <div class="bd-r">기업별 맞춤형 연동</div>
+      <div class="bd-r dom">전문 시스템 및 백엔드 개발</div>
+      <div class="bd-r">공통 기술 및 업무 자산 축적</div>
+      <div class="bd-r dom">딥러닝 및 특화 AI 모델 개발</div>
+      <div class="bd-r">라이선스 및 반복 매출</div>
+      <div class="bd-ar" aria-hidden="true">↓</div>
+      <div class="bd-ar" aria-hidden="true">↓</div>
+      <div class="bd-res deep"><div class="n">복잡한 산업 시스템의 AX</div>
+        <ul><li>높은 기술적 깊이</li><li>상당한 개발 리소스 투입</li><li>특정 기업 및 산업에 집중</li></ul></div>
+      <div class="bd-res plat"><div class="n">다양한 기업으로 AX 확장</div>
+        <ul><li>다양한 기업 및 산업으로 확장</li><li>개발 리소스의 효율적 활용</li><li>공통 플랫폼 자산 축적 및 반복 매출</li></ul></div>
+    </div>
+    <div class="bd-hr"></div>
+    <div class="bd-c"><b>기술적 역량의 한계가 아니라 사업적 방향의 선택</b><span>다양한 범위와 기술적 깊이의 AX 사업 포트폴리오 구성</span></div>
+  </div>
+</section>
+
+<section id="ch04" class="ch">
+  <div class="sec-t">04. Growth &amp; Partnership</div>
+  <h2 class="hc">사업의 확장과 기술의 심화를 통해 장기적인 기업가치를 높일 수 있습니다.</h2>
+  <style>
+  .gp-card{--b:#304dd5;--bl:#4a6fd0;--pu:#7a66b8;border:1px solid #e7e7e9;border-radius:12px;padding:12px 14px 14px;margin:8px 0 14px;background:white}
+  .gp-sec{font-size:13px;font-weight:750;letter-spacing:-.01em;margin:14px 0 2px}
+  .gp-sec span{font-size:9.5px;font-weight:500;color:#74777a;margin-left:5px}
+  .gp-chart{display:block;width:100%;height:auto}
+  .gp-chart text{font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif}
+  .gp-cap{text-align:center;font-size:9.5px;color:#8a8d91;margin-top:2px}
+  .gp-hr{border-top:1px solid #ececee;margin:12px 0}
+  .gp-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .gp-2 .k{font-size:9.5px;font-weight:650;letter-spacing:.02em;text-transform:uppercase}
+  .gp-2 .k.h{color:var(--bl)}.gp-2 .k.v{color:var(--pu)}
+  .gp-2 .n{font-size:14px;font-weight:750;margin:2px 0 4px}
+  .gp-2 p{margin:0;font-size:10.5px;line-height:1.75}
+  .gp-ev{text-align:center}
+  .gp-ev .k{font-size:10.5px;color:#55585b;letter-spacing:.02em}
+  .gp-ev .n{font-size:17px;font-weight:750;margin:2px 0 3px}
+  .gp-ev .d{font-size:10px;color:#74777a}
+  .gp-sp-t{text-align:center;font-size:19px;font-weight:750;letter-spacing:-.01em}
+  .gp-sp-s{text-align:center;font-size:10px;color:#55585b;margin:2px 0 10px}
+  .gp-sp-ar{display:block;width:100%;height:auto}
+  .gp-3s{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px;padding-left:2px}
+  .gp-3s .no{font-size:10.5px;color:#55585b}
+  .gp-3s .n{font-size:13.5px;font-weight:750;margin:2px 0 3px;line-height:1.3}
+  .gp-3s p{margin:0;font-size:10.5px;line-height:1.7}
+  .gp-3s p.m{color:#74777a}
+  .gp-sp-foot{text-align:center;font-size:12px;font-weight:700}
+  @media(max-width:650px){.gp-2{grid-template-columns:1fr}.gp-3s{grid-template-columns:1fr}.gp-sp-t{font-size:16px}}
+  </style>
+
+  <div class="gp-sec" id="ch04-1">Two Dimensions of Growth<span>성장 개념도</span></div>
+  <div class="gp-card">
+    <svg class="gp-chart" viewBox="0 0 480 322" role="img" aria-label="성장 개념도: 가로축 사업의 확장성, 세로축 기술의 깊이. Agent Engineering에서 NORBIT VISION AX Technology Company로 향하는 성장 방향">
+      <defs>
+        <linearGradient id="gp-vg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f4ff"/><stop offset="1" stop-color="#e3e9fb"/></linearGradient>
+        <marker id="gp-ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#4a6fd0"/></marker>
+        <marker id="gp-axh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L9 5L0 9Z" fill="#55585b"/></marker>
+      </defs>
+      <g stroke="#e2e3e6" stroke-width="1" stroke-dasharray="4 4">
+        <path d="M128 30V295M236 30V295M348 30V295M20 110H470M20 170H470M20 231H470"/>
+      </g>
+      <path d="M20 295V26" stroke="#55585b" stroke-width="1.3" marker-end="url(#gp-axh)"/>
+      <path d="M20 295H474" stroke="#55585b" stroke-width="1.3" marker-end="url(#gp-axh)"/>
+      <text x="12" y="16" font-size="11" font-weight="650" fill="#191c20">기술의 깊이 · Technological Depth</text>
+      <text x="472" y="316" font-size="11" font-weight="650" fill="#191c20" text-anchor="end">사업의 확장성 · Business Scale</text>
+      <rect x="238" y="34" width="224" height="128" rx="9" fill="url(#gp-vg)" stroke="#a9b9e8" stroke-width="1.2" stroke-dasharray="5 4"/>
+      <text x="350" y="60" font-size="10.5" font-weight="650" fill="#4a6fd0" text-anchor="middle" letter-spacing=".5">NORBIT · VISION</text>
+      <text x="350" y="83" font-size="15" font-weight="750" fill="#191c20" text-anchor="middle">AX Technology</text>
+      <text x="350" y="101" font-size="15" font-weight="750" fill="#191c20" text-anchor="middle">Company</text>
+      <text x="36" y="80" font-size="13" font-weight="700" fill="#191c20">Deep AX</text>
+      <text x="36" y="97" font-size="10" fill="#74777a">고난도 전문 기술 개발</text>
+      <path d="M124 113H230" stroke="#7a66b8" stroke-width="1.6" stroke-dasharray="5 4"/>
+      <circle cx="124" cy="113" r="5.5" fill="#7a66b8"/>
+      <path d="M358 162V247" stroke="#4a6fd0" stroke-width="1.6" stroke-dasharray="5 4"/>
+      <circle cx="358" cy="247" r="5.5" fill="#4a6fd0"/>
+      <text x="358" y="271" font-size="12" font-weight="700" fill="#191c20" text-anchor="middle">Platform-driven AX</text>
+      <text x="358" y="286" font-size="10" fill="#74777a" text-anchor="middle">다수 기업으로 사업 확장</text>
+      <path d="M101 255Q230 220 314 108" fill="none" stroke="#dfe6f8" stroke-width="13" stroke-linecap="round"/>
+      <path d="M101 255Q230 220 314 108" fill="none" stroke="#4a6fd0" stroke-width="3" stroke-linecap="round" marker-end="url(#gp-ah)"/>
+      <circle cx="101" cy="255" r="5" fill="#9aa3b2"/>
+      <text x="36" y="279" font-size="11.5" fill="#191c20">Agent Engineering</text>
+      <text x="350" y="126" font-size="10.5" fill="#33363a" text-anchor="middle" stroke="#eaeefc" stroke-width="3" paint-order="stroke">사업 확장성 + 기술 경쟁력</text>
+      <text x="350" y="143" font-size="10.5" fill="#33363a" text-anchor="middle" stroke="#eaeefc" stroke-width="3" paint-order="stroke">독자적인 기술 자산</text>
+    </svg>
+    <div class="gp-cap">Beyond Agent Engineering</div>
+    <div class="gp-hr"></div>
+    <div class="gp-2">
+      <div><div class="k h">Horizontal Growth</div><div class="n">사업의 확장</div><p>다양한 기업 및 산업으로 확장<br>플랫폼 기반 반복 매출<br>공통 기술 및 업무 자산 축적</p></div>
+      <div><div class="k v">Vertical Growth</div><div class="n">기술의 심화</div><p>산업별 고난도 기술 문제 해결<br>독자적인 기술 및 알고리즘 개발<br>전문 솔루션 및 프로덕트 개발</p></div>
+    </div>
+    <div class="gp-hr"></div>
+    <div class="gp-ev"><div class="k">ENTERPRISE VALUE</div><div class="n">사업 확장성 × 기술 경쟁력</div><div class="d">반복 매출 · 기술적 진입장벽 · 독자 기술 자산</div></div>
+  </div>
+
+  <div class="gp-sec" id="ch04-2">Strategic Partnership</div>
+  <div class="gp-card">
+    <div class="gp-sp-t">Scope of Partnership</div>
+    <div class="gp-sp-s">기업 AX부터 기술 공동 사업화까지</div>
+    <svg class="gp-sp-ar" viewBox="0 0 480 40" aria-hidden="true"><defs><linearGradient id="gp-pg" x1="0" x2="1"><stop offset="0" stop-color="#aec4ea"/><stop offset=".5" stop-color="#8d8fd0"/><stop offset="1" stop-color="#6a55a8"/></linearGradient></defs><path d="M0 14H448V2L480 20L448 38V26H0Z" fill="url(#gp-pg)"/><circle cx="67" cy="20" r="4.5" fill="white"/><circle cx="235" cy="20" r="4.5" fill="white"/><circle cx="403" cy="20" r="4.5" fill="white"/></svg>
+    <div class="gp-3s">
+      <div><div class="no">01</div><div class="n">Enterprise AX</div><p>기업 AX 사업 협력</p><p class="m">고객 발굴 및 공동 사업 수행</p></div>
+      <div><div class="no">02</div><div class="n">Product AX</div><p>기존 솔루션의 AI 고도화</p><p class="m">신규 기능 및 프로덕트 개발</p></div>
+      <div><div class="no">03</div><div class="n">Deep Tech</div><p>전문 기술 공동 개발</p><p class="m">특화 AI 모델 및 알고리즘 사업화</p></div>
+    </div>
+    <div class="gp-hr"></div>
+    <div class="gp-sp-foot">현재의 사업적 협력에서 미래의 기술적 협력까지.</div>
+  </div>
+</section>
+
+<section id="backup" class="ch bk-div">
+  <div class="sec-t">Backup</div>
+  <h2 class="hc">백업</h2>
+  <p class="muted" style="margin:0">본 발표 이후 참고용 자료입니다.</p>
+</section>
+
+<section id="bk1" class="ch">
+  <div class="sec-t">B1. Domain-specific AI Engineering</div>
+  <h2 class="hc">나아가 범용 LLM만으로 해결하기 어려운 전문적인 탐지와 판단을 위해 도메인 특화 AI 모델 개발까지 추진하고 있습니다.</h2>
+  <span class="tag solid">DEPTH 4</span><span class="tag">출입관제 AX 프로젝트 전체 목표 범위</span>
+
+  <h3 id="bk1-1">B1-1. 도메인 특화 AI 적용 예시</h3>
+  <div class="grid" style="--n:2;gap:12px">
+    <div class="node"><svg class="ico"><use href="#i-route"/></svg><strong>비정상 이동 패턴</strong></div>
+    <div class="node"><svg class="ico"><use href="#i-clock"/></svg><strong>비정상 시간대 출입</strong></div>
+    <div class="node"><svg class="ico"><use href="#i-card"/></svg><strong>비정상 카드 사용 패턴</strong></div>
+    <div class="node"><svg class="ico"><use href="#i-alert"/></svg><strong>복합 이벤트 이상 탐지</strong></div>
+  </div>
+  <div class="note">※ 적용 예시이지 확정된 전체 유형 아님.</div>
+
+  <h3 id="bk1-2">B1-2. Behind the Agent</h3>
+  <div class="diagram">
+    <div class="pair">
+      <div class="node"><svg class="ico"><use href="#i-users"/></svg><strong>중앙관제 담당자</strong></div>
+      <div class="node"><svg class="ico"><use href="#i-shield"/></svg><strong>현장 보안 담당자</strong></div>
+    </div>
+    <div class="fork up"><span></span><span></span></div>
+    <div class="node"><div class="brand" style="font-size:36px;margin:0 0 12px">AgentSO</div>
+      <div class="grid" style="--n:4"><div class="tile">상황 분석</div><div class="tile">원인 설명</div><div class="tile">업무 수행</div><div class="tile">개선 제안</div></div></div>
+    <div class="fork"><span></span><span></span></div>
+    <div class="pair">
+      <div class="node"><svg class="ico"><use href="#i-code"/></svg><div class="layer">DEPTH 2–3</div><strong>System Engineering</strong>
+        <div class="grid" style="--n:2;margin-top:12px"><div class="tile">업무 로직</div><div class="tile">관제 정책</div><div class="tile">백엔드 API</div><div class="tile">실행 제어</div></div></div>
+      <div class="node"><svg class="ico"><use href="#i-brain"/></svg><div class="layer">DEPTH 4</div><strong>AI Model Engineering</strong>
+        <div class="grid" style="--n:1;margin-top:12px"><div class="tile">Transformer</div><div class="tile">이벤트 시퀀스 및 행동 패턴 분석</div><div class="tile">딥러닝 이상 탐지</div><div class="tile">모델 학습 및 검증</div><div class="tile">AI 추론 시스템</div></div></div>
+    </div>
+    <div class="pair"><div class="arrow">⇅</div><div class="arrow">⇅</div></div>
+    <div class="node"><svg class="ico"><use href="#i-db"/></svg><strong>기존 출입관제 시스템</strong></div>
+  </div>
+
+  <table>
+    <tr><th>구분</th><th>역할</th></tr>
+    <tr><td><b>도메인 특화 AI</b></td><td>패턴 학습 · 이상 탐지 · 전문적 판단</td></tr>
+    <tr><td><b>AgentSO</b></td><td>탐지 결과 해석 · 원인 설명 · 업무 실행 및 개선 제안</td></tr>
+  </table>
+</section>
+
+<section id="bk2" class="ch">
+  <div class="sec-t">B2. Business Direction &amp; Scaling AX</div>
+  <h2 class="hc">이러한 기술적 역량을 바탕으로 특정 기업의 깊이 있는 AX뿐 아니라, 다수의 기업을 대상으로 하는 범용 AX 사업으로 확장하고자 합니다.</h2>
+
+  <h3 id="bk2-1">B2-1. Deep AX Project vs Platform-driven AX</h3>
+  <div class="pair compare">
+    <div class="node">
+      <span class="tag">현재 사례</span>
+      <span class="en">Deep AX Project</span><span class="ko">보안·출입관제 도메인 사례</span>
+      <div class="stack"><div class="tile">FDE</div><div class="tile">AgentSO</div><div class="tile">시스템 개발</div><div class="tile">딥러닝 개발</div></div>
+      <div class="arrow">↓</div>
+      <div class="bld"><svg class="ico"><use href="#i-building"/></svg></div>
+      <ul class="check"><li>높은 기술적 깊이</li><li>집중적인 개발 리소스</li><li>특정 기업·산업 중심</li></ul>
+    </div>
+    <div class="node">
+      <span class="tag">지향하는 사업 방향</span>
+      <span class="en">Platform-driven AX</span><span class="ko">AgentSO 중심 사업 방향</span>
+      <div class="stack"><div class="tile">FDE</div><div class="tile">AgentSO</div><div class="tile">기업별 맞춤형 연동</div></div>
+      <div class="arrow">↓</div>
+      <div class="bld"><svg class="ico"><use href="#i-building"/></svg><svg class="ico"><use href="#i-building"/></svg><svg class="ico"><use href="#i-building"/></svg><svg class="ico"><use href="#i-building"/></svg></div>
+      <ul class="check"><li>다양한 기업·산업</li><li>범용 플랫폼 발전</li><li>공통 기술 자산 축적 및 반복 매출</li></ul>
+    </div>
+  </div>
+
+  <section id="scaling"><div class="sec-t">B2-2. Scaling AX</div><h2 class="hc">개별 기업의 AX 과정에서 축적되는 기술과 업무 지식을 AgentSO의 공통 자산으로 전환하여, 더 많은 기업의 AX를 효율적으로 구현하고자 합니다.</h2><div class="diagram"><div class="node"><svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 4a3 3 0 0 1 0 6m2 3a5 5 0 0 1 4 5v2"/></svg><strong>FDE 조직</strong><div class="muted" style="margin-top:10px">고객 사업 이해 · AX 방향 설계 · 기업별 업무 정의</div></div><div class="arrow">⇅</div><div class="node"><div class="brand">AgentSO</div><p>Universal AX Platform</p><div class="grid" style="--n:3"><div class="tile">공통 에이전트 기능</div><div class="tile">시스템 연동 모듈</div><div class="tile">업무 기능 라이브러리</div><div class="tile">산업별 업무 지식</div><div class="tile">권한 및 실행 관리</div><div class="tile">구축·운영 자동화</div></div></div><div class="arrow">⇅</div><div class="node"><strong>기업별 맞춤형 AX</strong><div class="muted">업무 로직 · 데이터 · 시스템 연동</div></div><div class="arrow">⇅</div><div class="grid" style="--n:5"><div class="tile company"><svg class="ico" viewBox="0 0 24 24"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M15 8h4a1 1 0 0 1 1 1v12M9 21v-4"/></svg>기업 1</div><div class="tile company"><svg class="ico" viewBox="0 0 24 24"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M15 8h4a1 1 0 0 1 1 1v12M9 21v-4"/></svg>기업 2</div><div class="tile company"><svg class="ico" viewBox="0 0 24 24"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M15 8h4a1 1 0 0 1 1 1v12M9 21v-4"/></svg>기업 3</div><div class="tile company"><svg class="ico" viewBox="0 0 24 24"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M15 8h4a1 1 0 0 1 1 1v12M9 21v-4"/></svg>기업 4</div><div class="tile company"><svg class="ico" viewBox="0 0 24 24"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M15 8h4a1 1 0 0 1 1 1v12M9 21v-4"/></svg>기업 5</div><div class="tile company"><svg class="ico" viewBox="0 0 24 24"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M15 8h4a1 1 0 0 1 1 1v12M9 21v-4"/></svg>기업 6</div><div class="tile company"><svg class="ico" viewBox="0 0 24 24"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M15 8h4a1 1 0 0 1 1 1v12M9 21v-4"/></svg>기업 7</div><div class="tile company"><svg class="ico" viewBox="0 0 24 24"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M15 8h4a1 1 0 0 1 1 1v12M9 21v-4"/></svg>기업 8</div><div class="tile company"><svg class="ico" viewBox="0 0 24 24"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M15 8h4a1 1 0 0 1 1 1v12M9 21v-4"/></svg>기업 9</div><div class="tile company"><svg class="ico" viewBox="0 0 24 24"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M15 8h4a1 1 0 0 1 1 1v12M9 21v-4"/></svg>기업 10</div><div class="tile company"><svg class="ico" viewBox="0 0 24 24"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M15 8h4a1 1 0 0 1 1 1v12M9 21v-4"/></svg>기업 11</div><div class="tile company"><svg class="ico" viewBox="0 0 24 24"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M15 8h4a1 1 0 0 1 1 1v12M9 21v-4"/></svg>기업 12</div><div class="tile company"><svg class="ico" viewBox="0 0 24 24"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M15 8h4a1 1 0 0 1 1 1v12M9 21v-4"/></svg>기업 13</div><div class="tile company"><svg class="ico" viewBox="0 0 24 24"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M15 8h4a1 1 0 0 1 1 1v12M9 21v-4"/></svg>기업 14</div><div class="tile company"><svg class="ico" viewBox="0 0 24 24"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M15 8h4a1 1 0 0 1 1 1v12M9 21v-4"/></svg>기업 15</div><div class="tile company"><svg class="ico" viewBox="0 0 24 24"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M15 8h4a1 1 0 0 1 1 1v12M9 21v-4"/></svg>기업 16</div><div class="tile company"><svg class="ico" viewBox="0 0 24 24"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M15 8h4a1 1 0 0 1 1 1v12M9 21v-4"/></svg>기업 17</div><div class="tile company"><svg class="ico" viewBox="0 0 24 24"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M15 8h4a1 1 0 0 1 1 1v12M9 21v-4"/></svg>기업 18</div><div class="tile company"><svg class="ico" viewBox="0 0 24 24"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M15 8h4a1 1 0 0 1 1 1v12M9 21v-4"/></svg>기업 19</div><div class="tile company"><svg class="ico" viewBox="0 0 24 24"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M15 8h4a1 1 0 0 1 1 1v12M9 21v-4"/></svg>기업 20</div></div><div class="arrow">↓</div><div class="node">기업별 AX 수행 경험 축적<div class="arrow">↓</div>재사용 가능한 공통 기술 및 업무 자산 확보<div class="arrow">↓</div>AgentSO 플랫폼의 지속적인 범용화 및 고도화<div class="arrow">↻</div><span class="muted">다음 기업의 AX 구축에 재활용</span></div></div></section>
+</section>
+
+</main>
+</body>
+</html>
