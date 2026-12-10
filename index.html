@@ -4477,7 +4477,7 @@ main>#p01.cover2{padding:56px 112px 132px}
   <div class="pB04-map">
    <div><span class="pB04-b">전파 1</span> 정제 오류 → 정산<p>이전 구조 · 중복 제거와 광고 정산이 한 처리 단위</p><span class="to"><span class="pB04-f">격리 1</span> 정제 · 정산을 서로 다른 토픽과 Consumer Group으로 분리</span></div>
    <div><span class="pB04-b">전파 2</span> 피크 때 수집기 불안정<p>이전 구조 · 완료 조건이 정산까지라 수집기가 기다림</p><span class="to"><span class="pB04-f">격리 2</span> 수집기는 RAW_DATA에 Producing만</span></div>
-   <div><span class="pB04-b">전파 3</span> 순차 단일 경로<p>이전 구조 · Lambda가 SQS 메시지를 순차로 가져감</p><span class="to"><span class="pB04-f">격리 3</span> 버그 수정 뒤 새 Consumer Group으로 그 단계부터 다시 소비</span></div>
+   <div><span class="pB04-b">전파 3</span> 순차 단일 경로<p>이전 구조 · Lambda가 SQS 메시지를 순차로 가져감</p><span class="to"><span class="pB04-f">격리 3</span> 버그 수정 뒤 새 Consumer Group으로 그 단계부터 다시 소비<span class="pB04-idem" style="display:block;margin-top:5px;font-size:12.5px;color:var(--ink2)">다시 처리해도 같은 이벤트는 한 번만 차감되도록 멱등 처리</span></span></div>
    <div><span class="pB04-b">전파 4</span> 결과가 정산 뒤 한 곳<p>이전 구조 · 저장은 MySQL · S3 정산 결과뿐</p><span class="to"><span class="pB04-f">격리 4</span> 원본 S3 · 정제 결과 S3 · 정산 결과 MySQL · S3</span></div>
   </div>
   <div class="pB04-svgw"><svg class="pB04-svg" viewBox="0 0 1120 1836" role="img" aria-label="과금 이벤트 상태도와 같은 자리 오류 주입 전후 비교 · 전파 지점과 격리 위치" xmlns="http://www.w3.org/2000/svg"><defs><marker id="pB04-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#7F95B2"/></marker><marker id="pB04-arra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2F4B6C"/></marker></defs>
