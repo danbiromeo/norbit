@@ -661,11 +661,11 @@ document.addEventListener('tocchange',function(e){
 .sc-src i{font-style:normal;color:#b0b3b6;margin:0 4px}
 .sc-lead{font-size:11px;color:#33363a;margin:0 0 10px}
 .sc-mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
-.sc-ex{display:inline-block;font-size:9px;font-weight:700;color:var(--g2);border:1px dashed #b9bcbf;border-radius:3px;padding:0 3px;margin-left:3px;line-height:1.35;vertical-align:1px;white-space:nowrap}
+.sc-ex{display:inline-block;font-size:9px;font-weight:700;color:var(--g2);border:1px solid #d6d8da;border-radius:3px;padding:0 3px;margin-left:3px;line-height:1.35;vertical-align:1px;white-space:nowrap}
 .sc-st{display:inline-block;font-size:9px;font-weight:700;border-radius:999px;padding:0 6px;line-height:1.65;white-space:nowrap;vertical-align:1px}
 .sc-st.sc-imp{background:var(--ink);color:#fff;border:1px solid var(--ink)}
-.sc-st.sc-des{border:1px dashed #8a8d90;color:var(--g1);background:#fff}
-.sc-st.sc-pln{border:1px dotted #8a8d90;color:var(--g2);background:#fff}
+.sc-st.sc-des{border:1px solid #8a8d90;color:var(--g1);background:#fff}
+.sc-st.sc-pln{border:1px solid #e6e7e9;color:var(--g1);background:#eeeff1}
 .sc-lbl{font-size:9px;font-weight:700;letter-spacing:.06em;color:var(--g2);margin:14px 0 5px}
 .sc svg.sc-i{width:12px;height:12px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 
@@ -682,7 +682,7 @@ document.addEventListener('tocchange',function(e){
 .sc-ar.sc-on .sc-ai b{color:#fff}
 .sc-ar .sc-has{font-size:9px;color:var(--g1);margin-top:5px;line-height:1.4}
 .sc-ar .sc-has em{display:block;font-style:normal;color:var(--g2);font-weight:700}
-.sc-ar .sc-say{font-size:9.5px;margin-top:5px;padding-top:5px;border-top:1px dashed #dcdcdf;color:var(--ink);line-height:1.4}
+.sc-ar .sc-say{font-size:9.5px;margin-top:5px;padding-top:5px;border-top:1px solid #ececee;color:var(--ink);line-height:1.4}
 .sc-ar .sc-say small{display:block;font-size:9px;color:var(--g2);font-weight:700}
 .sc-ar .sc-pin{position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:var(--b);color:#fff;font-size:9px;font-weight:700;border-radius:999px;padding:0 7px;line-height:1.6;white-space:nowrap}
 .sc-axis{position:relative;margin:8px 2px 0;height:16px}
@@ -715,8 +715,9 @@ document.addEventListener('tocchange',function(e){
 .sc-rs .sc-w{display:block;color:var(--g1);font-weight:700;margin-bottom:3px}
 .sc-road-h{display:grid;grid-template-columns:1fr 2fr 1fr 1fr;gap:0;margin-bottom:3px}
 .sc-road-h span{font-size:9px;font-weight:700;color:var(--g1);border-top:2px solid var(--ink);padding-top:2px;text-align:center;margin-right:3px}
-.sc-legend{margin-top:8px;font-size:9.5px;color:var(--g1);line-height:1.6;border:1px dashed #cfcfcf;border-radius:6px;padding:5px 8px}
+.sc-legend{margin-top:8px;font-size:9.5px;color:var(--g1);line-height:1.6;border:1px solid #e3e3e6;border-radius:6px;padding:5px 8px}
 .sc-legend .sc-st{margin-right:3px}
+.sc-gxk{display:inline-block;width:24px;height:11px;margin-right:5px;vertical-align:-1px;border-radius:3px;border:1.5px dashed #7fa3cf;box-sizing:border-box}
 .sc-legend>div+div{margin-top:2px}
 .sc-next{display:block;text-align:right;margin-top:10px;font-size:10px;color:var(--g1);text-decoration:none}
 .sc-next b{color:var(--b);margin-left:4px}
@@ -762,7 +763,7 @@ document.addEventListener('tocchange',function(e){
 .sc-hbar span{margin-left:auto}
 .sc-hud .sc-ex{color:var(--hm);border-color:#4a5d78}
 .sc-scene{padding:12px 11px 4px;position:relative}
-.sc-scene+.sc-scene{border-top:1px dashed rgba(127,163,207,.3)}
+.sc-scene+.sc-scene{border-top:1px solid rgba(127,163,207,.22)}
 .sc-sh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-bottom:8px}
 .sc-sh .sc-sn{font-size:9px;font-weight:800;letter-spacing:.1em;color:var(--hm)}
 .sc-sh .sc-stt{font-size:12.5px;font-weight:800;color:#fff;letter-spacing:-.01em}
@@ -776,7 +777,7 @@ document.addEventListener('tocchange',function(e){
 .sc-verbs span.sc-v{color:var(--hd);background:var(--hc)}
 .sc-hud .sc-st.sc-imp{background:#fff;color:var(--hd);border-color:#fff}
 .sc-hud .sc-st.sc-des{background:transparent;color:var(--hc);border-color:var(--hc)}
-.sc-hud .sc-st.sc-pln{background:transparent;color:var(--hm);border-color:var(--hm)}
+.sc-hud .sc-st.sc-pln{background:rgba(179,193,212,.16);color:var(--ht);border-color:rgba(179,193,212,.3)}
 
 .sc-thread{position:relative;display:flex;flex-direction:column;gap:6px;padding-left:16px;margin-bottom:8px}
 .sc-thread::before{content:"";position:absolute;left:5px;top:4px;bottom:4px;border-left:1.5px solid rgba(127,163,207,.45)}
@@ -796,7 +797,7 @@ document.addEventListener('tocchange',function(e){
 .sc-op small{display:flex;gap:6px;font-size:9px;color:#56677e;font-weight:700;margin-bottom:1px}
 .sc-op.sc-act{display:flex;align-items:center;gap:6px;background:#fff;font-size:11.5px}
 .sc-op.sc-act small{margin:0}
-.sc-care{margin-top:5px;padding-top:5px;border-top:1px dashed rgba(127,163,207,.35);font-size:9.5px;color:var(--hc);line-height:1.5}
+.sc-care{margin-top:5px;padding-top:5px;border-top:1px solid rgba(127,163,207,.25);font-size:9.5px;color:var(--hc);line-height:1.5}
 .sc-why{margin:4px 0 2px!important;padding:0!important;list-style:none;display:flex;flex-direction:column;gap:2px}
 .sc-why li{display:flex;gap:5px;align-items:baseline;font-size:10.5px}
 .sc-why li u{flex:none;text-decoration:none;width:14px;height:14px;border-radius:50%;background:var(--hc);color:var(--hd);font-size:9px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
@@ -849,7 +850,7 @@ document.addEventListener('tocchange',function(e){
 .sc-calc>div u{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;border-radius:50%;background:var(--hc);color:var(--hd);font-size:9px;font-weight:800;margin-right:3px}
 .sc-calc b{display:block;font-size:11px;color:#fff;letter-spacing:-.01em;margin-top:2px}
 .sc-calc b.sc-r{color:#ffb3aa}
-.sc-raw{margin-top:7px;border-top:1px dashed rgba(127,163,207,.35);padding-top:5px}
+.sc-raw{margin-top:7px;border-top:1px solid rgba(127,163,207,.25);padding-top:5px}
 .sc-raw>div{display:grid;grid-template-columns:40px 1fr auto;gap:6px;font-size:9px;color:var(--hm);line-height:1.6}
 .sc-raw>div b{color:#ffb3aa;font-weight:700}
 .sc-raw>div.sc-rh{display:block;font-weight:800;color:var(--hc)}
@@ -865,7 +866,7 @@ document.addEventListener('tocchange',function(e){
 .sc-dots i.sc-me{background:#fff}
 .sc-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:4px}
 .sc-card{border:1px solid #2c3d58;border-radius:8px;background:var(--hd3);padding:6px 6px 7px;position:relative}
-.sc-card.sc-src0{background:transparent;border-style:dashed}
+.sc-card.sc-src0{background:transparent}
 .sc-card.sc-top1{border-color:var(--hc);box-shadow:0 0 0 2px rgba(169,194,227,.2),0 0 12px rgba(127,163,207,.3)}
 .sc-card .sc-rank{font-size:9px;font-weight:800;color:var(--hc)}
 .sc-card .sc-nm{font-size:10.5px;font-weight:800;color:#fff;line-height:1.3}
@@ -879,7 +880,7 @@ document.addEventListener('tocchange',function(e){
 .sc-brace{margin:6px 0 0 calc(25% + 3px);width:calc(50% - 4px);border:1.5px solid var(--hc);border-top:0;height:7px;border-radius:0 0 5px 5px;position:relative}
 .sc-brace span{position:absolute;left:50%;top:4px;transform:translateX(-50%);font-size:9px;font-weight:800;color:var(--hc);background:#13213a;padding:0 5px;white-space:nowrap}
 
-.sc-ribbon{display:flex;align-items:center;gap:6px;padding:5px 9px;border-bottom:1px dashed var(--hm);font-size:9.5px;color:var(--ht)}
+.sc-ribbon{display:flex;align-items:center;gap:6px;padding:5px 9px;border-bottom:1px solid var(--hl);font-size:9.5px;color:var(--ht);background:rgba(179,193,212,.08)}
 .sc-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:6px}
 .sc-kpi{border:1px solid #2c3d58;border-radius:7px;padding:5px 7px;background:var(--hd3)}
 .sc-kpi small{display:block;font-size:9px;color:var(--hm);font-weight:700}
@@ -896,7 +897,7 @@ document.addEventListener('tocchange',function(e){
 .sc-ppl>div{display:grid;grid-template-columns:1fr auto;gap:4px;font-size:9px;color:var(--ht);border-top:1px solid #2c3d58;padding:3px 0}
 .sc-ppl>div:first-child{border-top:0}
 .sc-ppl>div span{color:var(--hm)}
-.sc-slot{margin-top:6px;border:1px dashed var(--hg);border-radius:7px;padding:4px 8px;font-size:9.5px;font-weight:700;color:var(--hc)}
+.sc-slot{margin-top:6px;border:1px solid rgba(127,163,207,.25);background:rgba(179,193,212,.1);border-radius:7px;padding:4px 8px;font-size:9.5px;font-weight:700;color:var(--hc)}
 
 .sc-rule{padding:8px 9px}
 .sc-if{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:10.5px;font-weight:700;line-height:1.9;color:var(--ht)}
@@ -916,7 +917,7 @@ document.addEventListener('tocchange',function(e){
 .sc-guard{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin-top:8px}
 .sc-guard>div{display:flex;gap:5px;align-items:flex-start;font-size:9px;color:var(--ht);line-height:1.45;border:1px solid #2c3d58;border-radius:6px;padding:5px 6px}
 .sc-guard svg{color:var(--hc);margin-top:1px}
-.sc-log{margin-top:6px;font-size:9px;color:var(--hm);display:flex;gap:6px;align-items:center;border-top:1px dashed rgba(127,163,207,.35);padding-top:5px}
+.sc-log{margin-top:6px;font-size:9px;color:var(--hm);display:flex;gap:6px;align-items:center;border-top:1px solid rgba(127,163,207,.25);padding-top:5px}
 .sc-log b{color:var(--ht)}
 
 .sc-push{display:flex;gap:9px;align-items:center;background:var(--hd3);border-radius:9px;padding:8px 10px;border:1px solid rgba(255,107,93,.55)}
@@ -961,7 +962,7 @@ document.addEventListener('tocchange',function(e){
 .sc-days i{font-style:normal;font-size:9px;color:var(--ht);background:#3a4d6b;border-radius:3px;padding:0 5px;line-height:1.7}
 .sc-days i.sc-today{box-shadow:inset 0 0 0 1px var(--hc)}
 .sc-days em{font-style:normal;font-size:9px;font-weight:700;color:#ffb3aa;margin-left:4px}
-.sc-card.sc-out{opacity:.62;border-style:dashed}
+.sc-card.sc-out{opacity:.62}
 .sc-tlab{position:relative;height:13px;margin-top:2px}
 .sc-tlab span{position:absolute;transform:translateX(-50%);font-size:9px;color:var(--hm);white-space:nowrap}
 .sc-tlab span:last-child{transform:translateX(-80%);color:#ffb3aa;font-weight:700}
@@ -973,6 +974,7 @@ document.addEventListener('tocchange',function(e){
 
 .sc-thumbs>div{max-width:150px}
 .sc-plan{display:block;width:100%;height:auto}
+.sc-gx{position:relative;border:1.5px dashed rgba(127,163,207,.75)!important;box-shadow:none!important;background:transparent!important}.sc-gx::after{content:"AI 내부 처리";position:absolute;top:-7px;left:10px;width:auto;height:auto;border:0;border-radius:3px;padding:0 5px;font-size:9px;line-height:13px;font-weight:800;letter-spacing:.12em;color:var(--hg);background:var(--hd)}.sc-det.sc-gx{padding:9px 8px 5px;gap:1px}.sc-det.sc-gx>div{border:0;padding:2px 0}.sc-work>.sc-det.sc-gx{margin:13px 9px 4px!important}.sc-work>.sc-tick.sc-gx{margin:13px 9px 0;padding-top:8px}.sc-back.sc-gx{margin-top:14px}.sc-gx .sc-lab i,.sc-gx .sc-src2 span.sc-k.sc-on i,.sc-gx .sc-shift .sc-bar s,.sc-gx .sc-dots i.sc-h,.sc-gx .sc-card.sc-top1,.sc-gx .sc-ticks i.sc-h{box-shadow:none}.sc-gx .sc-heat .sc-c.sc-r{box-shadow:inset 0 0 0 1.5px var(--hr)}@media print{.sc-gx{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
   </style>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="sc-core" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="currentColor"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 2.4"/><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/></symbol>
@@ -1046,7 +1048,7 @@ document.addEventListener('tocchange',function(e){
 
       <div class="sc-rowh"><u>2</u>왜 그런지 알 수 있나 <span class="sc-who2 sc-wq">단계 1 · 분석</span></div>
       <div class="sc-td sc-c1"><svg class="sc-pic" viewBox="0 0 150 40" aria-hidden="true"><rect x="2" y="2" width="146" height="36" rx="4" fill="#fff" stroke="#b9bcbf"/><circle cx="40" cy="15" r="6" fill="#fff" stroke="#74777a" stroke-width="1.5"/><path d="M29 34q0-11 11-11t11 11" fill="none" stroke="#74777a" stroke-width="1.5"/><circle cx="78" cy="20" r="10" fill="#fff" stroke="#9a9da0" stroke-width="1.5"/><path d="M78 14v6l4 3" fill="none" stroke="#9a9da0" stroke-width="1.5" stroke-linecap="round"/><path d="M100 14l14 12M114 14l-14 12" stroke="#55585b" stroke-width="1.6"/></svg>권한표·근무표와 맞춰 보려면 <b>개발자에게 부탁</b>해야 하고, 바빠서 <span class="sc-no">결국 못 받는다</span>.</div>
-      <div class="sc-td sc-c2"><svg class="sc-pic" viewBox="0 0 150 40" aria-hidden="true"><rect x="2" y="2" width="146" height="36" rx="4" fill="#fff" stroke="#b9bcbf"/><rect x="10" y="12" width="70" height="14" rx="3" fill="none" stroke="#33363a" stroke-width="1.3"/><path d="M18 19h40" stroke="#c8c9cb" stroke-width="3"/><circle cx="110" cy="19" r="11" fill="none" stroke="#9a9da0" stroke-width="1.5" stroke-dasharray="3 2"/><text x="110" y="24" text-anchor="middle" font-size="14" font-weight="800" fill="#74777a">?</text></svg>평소 동선인지, 처음인지, 다른 사람도 그런지 — <span class="sc-no">이유는 모른다</span>.</div>
+      <div class="sc-td sc-c2"><svg class="sc-pic" viewBox="0 0 150 40" aria-hidden="true"><rect x="2" y="2" width="146" height="36" rx="4" fill="#fff" stroke="#b9bcbf"/><rect x="10" y="12" width="70" height="14" rx="3" fill="none" stroke="#33363a" stroke-width="1.3"/><path d="M18 19h40" stroke="#c8c9cb" stroke-width="3"/><circle cx="110" cy="19" r="11" fill="none" stroke="#9a9da0" stroke-width="1.5"/><text x="110" y="24" text-anchor="middle" font-size="14" font-weight="800" fill="#74777a">?</text></svg>평소 동선인지, 처음인지, 다른 사람도 그런지 — <span class="sc-no">이유는 모른다</span>.</div>
       <div class="sc-td sc-c3"><svg class="sc-pic" viewBox="0 0 150 40" aria-hidden="true"><rect x="2" y="2" width="146" height="36" rx="4" fill="#fff" stroke="#2b4fd2" stroke-opacity=".6"/><g fill="#eef0f3"><rect x="10" y="7" width="22" height="7"/><rect x="35" y="7" width="22" height="7"/><rect x="60" y="7" width="22" height="7"/><rect x="85" y="7" width="22" height="7"/></g><rect x="110" y="7" width="28" height="7" fill="none" stroke="#2b4fd2"/><g fill="#9aa8d8"><rect x="10" y="17" width="22" height="7"/><rect x="35" y="17" width="22" height="7"/><rect x="60" y="17" width="22" height="7"/><rect x="85" y="17" width="22" height="7"/><rect x="110" y="17" width="28" height="7"/></g><g fill="#2b4fd2"><circle cx="20" cy="31" r="2.5"/><circle cx="45" cy="31" r="2.5"/><circle cx="70" cy="31" r="2.5"/></g></svg><span class="sc-q">"이 사람 기록 다 줘 봐"</span><br>출입 기록·권한표·근무표를 맞춰 <b>이유 셋</b>을 근거와 함께 보인다.</div>
 
       <div class="sc-rowh"><u>3</u>그래서 무엇을 하나 <span class="sc-who2 sc-wq">단계 2·3 · BI·제안</span></div>
@@ -1063,12 +1065,13 @@ document.addEventListener('tocchange',function(e){
     <div class="sc-road">
       <div class="sc-rs"><svg class="sc-mini" viewBox="0 0 90 34" aria-hidden="true"><rect x="1" y="1" width="88" height="32" rx="4" fill="#fff" stroke="#cfd1d3"/><rect x="8" y="8" width="44" height="18" fill="none" stroke="#b9bcbf"/><rect x="56" y="6" width="28" height="22" fill="none" stroke="#55585b"/><circle cx="56" cy="17" r="3.5" fill="#55585b"/></svg><span class="sc-n">장면 1</span><div class="sc-t">이상 알림</div><span class="sc-w">판단</span><span class="sc-st sc-imp">구현(시연)</span></div>
       <div class="sc-rs"><svg class="sc-mini" viewBox="0 0 90 34" aria-hidden="true"><rect x="1" y="1" width="88" height="32" rx="4" fill="#fff" stroke="#cfd1d3"/><g fill="#f0f0f2"><rect x="8" y="6" width="13" height="5"/><rect x="23" y="6" width="13" height="5"/><rect x="38" y="6" width="13" height="5"/><rect x="53" y="6" width="13" height="5"/></g><rect x="68" y="6" width="14" height="5" fill="none" stroke="#2b4fd2"/><rect x="68" y="13" width="14" height="5" fill="none" stroke="#2b4fd2"/><g fill="#b9bcbf"><rect x="8" y="21" width="13" height="5"/><rect x="23" y="21" width="13" height="5"/><rect x="38" y="21" width="13" height="5"/><rect x="53" y="21" width="13" height="5"/><rect x="68" y="21" width="14" height="5"/></g></svg><span class="sc-n">장면 2</span><div class="sc-t">이 사람 기록</div><span class="sc-w">분석 · 판단</span><span class="sc-st sc-imp">구현(시연)</span></div>
-      <div class="sc-rs"><svg class="sc-mini" viewBox="0 0 90 34" aria-hidden="true"><rect x="1" y="1" width="88" height="32" rx="4" fill="#fff" stroke="#cfd1d3"/><rect x="7" y="7" width="22" height="20" rx="3" fill="none" stroke="#b9bcbf" stroke-dasharray="2 2"/><rect x="33" y="7" width="22" height="20" rx="3" fill="none" stroke="#2b4fd2"/><rect x="59" y="7" width="22" height="20" rx="3" fill="none" stroke="#55585b"/></svg><span class="sc-n">장면 3</span><div class="sc-t">비슷한 사람</div><span class="sc-w">분석 · 판단</span><span class="sc-st sc-imp">구현(시연)</span></div>
-      <div class="sc-rs"><svg class="sc-mini" viewBox="0 0 90 34" aria-hidden="true"><rect x="1" y="1" width="88" height="32" rx="4" fill="#fff" stroke="#b9bcbf" stroke-dasharray="3 2"/><g fill="#f0f0f2" stroke="#cfd1d3"><rect x="7" y="6" width="23" height="8"/><rect x="33" y="6" width="23" height="8"/><rect x="59" y="6" width="23" height="8"/></g><g fill="#9a9da0"><rect x="40" y="22" width="5" height="6"/><rect x="47" y="22" width="5" height="6"/><rect x="54" y="18" width="5" height="10"/></g></svg><span class="sc-n">장면 4</span><div class="sc-t">자동 BI 화면</div><span class="sc-w">실행</span><span class="sc-st sc-pln">계획</span></div>
+      <div class="sc-rs"><svg class="sc-mini" viewBox="0 0 90 34" aria-hidden="true"><rect x="1" y="1" width="88" height="32" rx="4" fill="#fff" stroke="#cfd1d3"/><rect x="7" y="7" width="22" height="20" rx="3" fill="none" stroke="#b9bcbf"/><rect x="33" y="7" width="22" height="20" rx="3" fill="none" stroke="#2b4fd2"/><rect x="59" y="7" width="22" height="20" rx="3" fill="none" stroke="#55585b"/></svg><span class="sc-n">장면 3</span><div class="sc-t">비슷한 사람</div><span class="sc-w">분석 · 판단</span><span class="sc-st sc-imp">구현(시연)</span></div>
+      <div class="sc-rs"><svg class="sc-mini" viewBox="0 0 90 34" aria-hidden="true"><rect x="1" y="1" width="88" height="32" rx="4" fill="#f4f4f5" stroke="#cfd1d3"/><g fill="#f0f0f2" stroke="#cfd1d3"><rect x="7" y="6" width="23" height="8"/><rect x="33" y="6" width="23" height="8"/><rect x="59" y="6" width="23" height="8"/></g><g fill="#9a9da0"><rect x="40" y="22" width="5" height="6"/><rect x="47" y="22" width="5" height="6"/><rect x="54" y="18" width="5" height="10"/></g></svg><span class="sc-n">장면 4</span><div class="sc-t">자동 BI 화면</div><span class="sc-w">실행</span><span class="sc-st sc-pln">계획</span></div>
       <div class="sc-rs"><svg class="sc-mini" viewBox="0 0 90 34" aria-hidden="true"><rect x="1" y="1" width="88" height="32" rx="4" fill="#fff" stroke="#cfd1d3"/><rect x="7" y="6" width="30" height="8" rx="2" fill="none" stroke="#55585b"/><rect x="40" y="6" width="42" height="8" rx="2" fill="#e6e7e9"/><rect x="7" y="20" width="22" height="9" rx="2" fill="#2b4fd2"/><rect x="32" y="20" width="22" height="9" rx="2" fill="none" stroke="#2b4fd2"/></svg><span class="sc-n">장면 5</span><div class="sc-t">알람 규칙 · 승인</div><span class="sc-w">판단 · 실행</span><span class="sc-st sc-imp">구현(시연)</span></div>
     </div>
     <div class="sc-legend">
       <div><span class="sc-st sc-imp">구현(시연)</span>시연 환경에서 실제로 움직인 것 · <span class="sc-st sc-des">설계</span>가상 시연으로만 보인 것 · <span class="sc-st sc-pln">계획</span>앞으로 만들 것.</div>
+      <div><span class="sc-gxk"></span>점선 = AI 내부 처리(사람 화면에는 드러나지 않는 부분)</div>
       <div>에이전트는 기록을 읽기만 하며, 실제 출입 권한·운영 기록은 바꾸지 않았습니다. 사람·숫자·시각은 예시이고, 현장에 켜 둔 기능은 아직 아닙니다.</div>
     </div>
   </div>
@@ -1085,11 +1088,11 @@ document.addEventListener('tocchange',function(e){
         <div class="sc-thread">
           <div class="sc-m sc-a sc-alert"><div class="sc-bub"><div class="sc-whoa"><svg><use href="#sc-core"/></svg>AgentSO 에이전트 · 이상 알림<span class="sc-ts sc-mono">07:32</span></div><b>권한 없는 보안 구역</b>에서 오늘 아침 <b>두 번</b> 막힌 사람이 있습니다. 직원 A, 8층 보안 구역 문입니다.</div></div>
         </div>
-        <div class="sc-det">
+        <div class="sc-det sc-gx">
           <div><b>누가 찾았나</b> 도메인 특화 AI — 출입관제·보안 영역의 자리. 시연에서는 정해 둔 탐지 조건("권한 없는 보안 구역에서 하루 두 번 이상 막힘")이 찾았습니다 <span class="sc-st sc-imp">구현(시연)</span> · 딥러닝 이상 탐지 모델은 개발 추진 중 <span class="sc-st sc-pln">계획</span></div>
           <div><b>유형</b> 비정상 카드 사용 패턴 <span class="sc-ex">예시</span><b style="margin-left:6px">알림에서 한 일</b> 알리기만, 제안은 아직 없음</div>
         </div>
-        <div class="sc-work sc-brk">
+        <div class="sc-work sc-gx">
           <div class="sc-tick"><span class="sc-lab"><i></i>AI가 지금 하는 일</span><span class="sc-s">막힌 기록 두 건 확인</span><em>→</em><span class="sc-s">권한표 대조</span><em>→</em><span class="sc-s">평면도에 위치 표시</span></div>
           <div class="sc-wb">
             <svg class="sc-plan" viewBox="0 0 460 120" width="100%" role="img" aria-label="8층 평면 예시">
@@ -1116,8 +1119,8 @@ document.addEventListener('tocchange',function(e){
             <ul class="sc-why"><li><u>1</u><span>평소에는 자리가 있는 <b>3·4층</b>만 다니고, 8층에 카드를 댄 건 <b>이번 주가 처음</b>입니다.</span></li><li><u>2</u><span>막힌 두 번 모두 <b>07시대</b>로, 근무표의 근무 시작(09시)보다 <b>1시간 반 넘게 이릅니다</b>.</span></li><li><u>3</u><span>안 가던 층에 카드 댄 횟수가 <b>지난주 0번 → 이번 주 6번</b>입니다.</span></li></ul>
             <div class="sc-care">다만 기록만으로는 왜 그랬는지 알 수 없습니다. 업무상 이유가 있었을 수 있으니 본인 확인이 필요합니다.</div></div></div>
         </div>
-        <div class="sc-det"><div><b>하는 쪽</b> AgentSO 에이전트 — 탐지 결과 해석 · 원인 설명. 여기서 판단은 기록을 계산해 이유를 대는 것이고, 사람을 단정하지 않습니다.</div></div>
-        <div class="sc-work sc-brk">
+        <div class="sc-det sc-gx"><div><b>하는 쪽</b> AgentSO 에이전트 — 탐지 결과 해석 · 원인 설명. 여기서 판단은 기록을 계산해 이유를 대는 것이고, 사람을 단정하지 않습니다.</div></div>
+        <div class="sc-work sc-gx">
           <div class="sc-tick"><span class="sc-lab"><i></i>AI가 지금 하는 일</span><span class="sc-s">최근 5주 출입 기록 조회</span><em>→</em><span class="sc-s">권한표 대조</span><em>→</em><span class="sc-s">근무표 대조</span><em>→</em><span class="sc-s">층·주별 횟수 계산</span></div>
           <div class="sc-src2"><span class="sc-l">들여다보는 곳</span><span class="sc-k sc-on"><i></i>출입 기록</span><span class="sc-k sc-on"><i></i>권한표</span><span class="sc-k sc-on"><i></i>근무표</span><span class="sc-k"><i></i>소속</span><span class="sc-k"><i></i>평면도</span></div>
           <div class="sc-wb">
@@ -1154,8 +1157,8 @@ document.addEventListener('tocchange',function(e){
           <div class="sc-m sc-u"><div class="sc-op"><small>중앙관제 담당자<span class="sc-mono">07:35</span></small>작업 신청 기록도 봐 줘. 확인은 내가 팀장들한테 할게.</div></div>
           <div class="sc-m sc-a"><div class="sc-bub"><div class="sc-whoa"><svg><use href="#sc-core"/></svg>AgentSO 에이전트<span class="sc-ts sc-mono">07:35</span></div>이번 주 8층 작업 신청 기록은 없습니다.<div class="sc-care"><span class="sc-st sc-des">설계</span> 작업 신청 기록 연결은 시연에서 가상 연결로만 보여 줍니다. 사람에게 확인하는 일은 담당자가 합니다.</div></div></div>
         </div>
-        <div class="sc-det"><div><b>하는 쪽</b> AgentSO 에이전트 — 상황 분석. 담당자가 시킨 대로 직원 A의 기준 세 가지로 기록을 거른 것이고, 새 이상을 스스로 탐지한 것은 아닙니다. 사람을 단정하지 않습니다.</div></div>
-        <div class="sc-work sc-brk">
+        <div class="sc-det sc-gx"><div><b>하는 쪽</b> AgentSO 에이전트 — 상황 분석. 담당자가 시킨 대로 직원 A의 기준 세 가지로 기록을 거른 것이고, 새 이상을 스스로 탐지한 것은 아닙니다. 사람을 단정하지 않습니다.</div></div>
+        <div class="sc-work sc-gx">
           <div class="sc-tick"><span class="sc-lab"><i></i>AI가 지금 하는 일</span><span class="sc-s">기준 세 가지 정하기</span><em>→</em><span class="sc-s">전체 출입자 이번 주 기록 훑기</span><em>→</em><span class="sc-s">소속 확인</span><em>→</em><span class="sc-s">맞는 순서로 정렬</span></div>
           <div class="sc-src2"><span class="sc-l">들여다보는 곳</span><span class="sc-k sc-on"><i></i>출입 기록</span><span class="sc-k sc-on"><i></i>권한표</span><span class="sc-k"><i></i>근무표</span><span class="sc-k sc-on"><i></i>소속</span><span class="sc-k"><i></i>평면도</span></div>
           <div class="sc-wb">
@@ -1189,7 +1192,7 @@ document.addEventListener('tocchange',function(e){
           <div class="sc-m sc-a"><div class="sc-bub"><div class="sc-whoa"><svg><use href="#sc-core"/></svg>AgentSO 에이전트<span class="sc-ts sc-mono">07:36</span></div>매일 <b>06:30</b>에 도는 배치로 걸어 두겠습니다. 그때마다 <b>새 출입 기록으로 보안 구역 막힘과 지켜볼 사람을 다시 계산</b>해 아래 자동 현황판(자동 BI)을 채웁니다.</div></div>
         </div>
         <div class="sc-work sc-brk">
-          <div class="sc-tick"><span class="sc-lab"><i></i>AI가 할 일 · 계획</span><span class="sc-s sc-o">화면 틀 잡기</span><em>→</em><span class="sc-s sc-o">방금 쓴 계산 연결</span><em>→</em><span class="sc-s sc-o">매일 06:30 배치로 다시 계산</span></div>
+          <div class="sc-tick sc-gx"><span class="sc-lab"><i></i>AI가 할 일 · 계획</span><span class="sc-s sc-o">화면 틀 잡기</span><em>→</em><span class="sc-s sc-o">방금 쓴 계산 연결</span><em>→</em><span class="sc-s sc-o">매일 06:30 배치로 다시 계산</span></div>
           <div class="sc-ribbon"><span class="sc-st sc-pln">계획</span>시연에는 아직 없습니다. 배치로 매일 아침 채워지게 만들 예정인 자동 현황판(자동 BI)입니다.</div>
           <div class="sc-wb">
             <div class="sc-kpis">
@@ -1229,12 +1232,12 @@ document.addEventListener('tocchange',function(e){
           <div class="sc-m sc-a"><div class="sc-bub"><div class="sc-whoa"><svg><use href="#sc-core"/></svg>AgentSO 에이전트<span class="sc-ts sc-mono">07:38</span></div>승인 기록을 남기고 규칙을 켰습니다.<div class="sc-care"><span class="sc-st sc-des">설계</span> 켜진 규칙이 계속 돌며 알리는 모습(아래 다음 날 아침)은 설계입니다.</div></div></div>
         </div>
         <div class="sc-work sc-brk">
-          <div class="sc-det" style="margin-left:0;margin-bottom:6px"><div><b>누가 지켜보나</b> 승인된 규칙은 탐지 조건으로 등록되어 도메인 특화 AI의 자리에서 돌고(시연: 정해 둔 조건), 걸리면 AgentSO 에이전트가 이유와 함께 알립니다.</div></div>
-          <div class="sc-tick"><span class="sc-lab"><i></i>AI가 지금 하는 일</span><span class="sc-s">규칙을 쉬운 말로 작성</span><em>→</em><span class="sc-s">지난 한 달 기록에 대 보기</span><em>→</em><span class="sc-s">승인 기다림</span></div>
+          <div class="sc-det sc-gx" style="margin-left:0;margin-bottom:6px"><div><b>누가 지켜보나</b> 승인된 규칙은 탐지 조건으로 등록되어 도메인 특화 AI의 자리에서 돌고(시연: 정해 둔 조건), 걸리면 AgentSO 에이전트가 이유와 함께 알립니다.</div></div>
+          <div class="sc-tick sc-gx"><span class="sc-lab"><i></i>AI가 지금 하는 일</span><span class="sc-s">규칙을 쉬운 말로 작성</span><em>→</em><span class="sc-s">지난 한 달 기록에 대 보기</span><em>→</em><span class="sc-s">승인 기다림</span></div>
           <div class="sc-rule">
             <div class="sc-if"><span class="sc-w">만약</span><span class="sc-c">같은 소속 두 명 이상이</span><span class="sc-c">한 주 안에</span><span class="sc-c">같은 보안 구역 문에서 막히면</span><span class="sc-w">→</span><span class="sc-a">묶어서 바로 알림 · 중앙관제 담당자</span></div>
             <div class="sc-cap" style="margin:2px 0 0">장면 1 조건(한 사람이 하루 두 번 막힘)과 다른 점: 사람 하나가 아니라 같은 소속의 묶음을 봅니다.</div>
-            <div class="sc-back"><div class="sc-lab">지난 한 달에 이 규칙이 있었다면 <span class="sc-ex">예시</span><b>3번 울렸을 것</b></div><div><div class="sc-ticks"><i></i><i></i><i></i><i class="sc-h"></i><i></i><i></i><i></i><i></i><i class="sc-h"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="sc-h"></i><i></i><i></i></div><div class="sc-tlab"><span style="left:11.7%">4주 전쯤</span><span style="left:28.3%">3주 전쯤</span><span style="left:91.7%">이번 주 B·C</span></div><div class="sc-cap" style="margin-top:1px">앞의 두 번은 다른 소속 묶음 · 최근 2주 그래프(직원 A·B·C)와는 다른 사람들</div></div></div>
+            <div class="sc-back sc-gx"><div class="sc-lab">지난 한 달에 이 규칙이 있었다면 <span class="sc-ex">예시</span><b>3번 울렸을 것</b></div><div><div class="sc-ticks"><i></i><i></i><i></i><i class="sc-h"></i><i></i><i></i><i></i><i></i><i class="sc-h"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="sc-h"></i><i></i><i></i></div><div class="sc-tlab"><span style="left:11.7%">4주 전쯤</span><span style="left:28.3%">3주 전쯤</span><span style="left:91.7%">이번 주 B·C</span></div><div class="sc-cap" style="margin-top:1px">앞의 두 번은 다른 소속 묶음 · 최근 2주 그래프(직원 A·B·C)와는 다른 사람들</div></div></div>
             <div class="sc-btns"><span class="sc-btn sc-k">승인</span><span class="sc-btn">고치기</span><span class="sc-hand"><svg class="sc-i"><use href="#sc-hand"/></svg>사람이 하는 일은 여기 한 번</span></div>
             <div class="sc-guard">
               <div><svg class="sc-i"><use href="#sc-eye"/></svg>승인 전에는 지켜보기만 하고 알림을 보내지 않습니다. 이 알림은 중앙관제 담당자에게만 갑니다</div>
