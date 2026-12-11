@@ -70,6 +70,9 @@ h2.hc{font-size:19px;line-height:1.4;font-weight:750;margin:0 0 10px;letter-spac
   .cover{min-height:auto;break-after:page}
   .script,.convo .step,.depth{break-inside:avoid}
 }
+
+@media screen and (min-width:1000px){html{zoom:1.1}}
+@media screen and (min-width:1125px){html{zoom:1.25}}
 </style>
 <body>
 <style>
@@ -340,7 +343,7 @@ document.addEventListener('tocchange',function(e){
     function open(focusSel){menu.hidden=false;trig.setAttribute("aria-expanded","true");var t=opts.filter(function(o){return o.dataset.ind===cur})[0]||opts[0];if(focusSel)t.focus();}
     function close(back){menu.hidden=true;trig.setAttribute("aria-expanded","false");if(back)trig.focus();}
     function pick(o){set(o.dataset.ind);close(true);}
-    trig.addEventListener("pointerdown",function(e){var r=trig.getBoundingClientRect(),z=Math.max(r.width,r.height),sp=document.createElement("span");sp.className="eaa-rip";sp.style.width=sp.style.height=z+"px";sp.style.left=(e.clientX-r.left-z/2)+"px";sp.style.top=(e.clientY-r.top-z/2)+"px";trig.appendChild(sp);setTimeout(function(){sp.remove()},550);});
+    trig.addEventListener("pointerdown",function(e){var r=trig.getBoundingClientRect(),k=trig.currentCSSZoom||1,z=Math.max(r.width,r.height)/k,sp=document.createElement("span");sp.className="eaa-rip";sp.style.width=sp.style.height=z+"px";sp.style.left=((e.clientX-r.left)/k-z/2)+"px";sp.style.top=((e.clientY-r.top)/k-z/2)+"px";trig.appendChild(sp);setTimeout(function(){sp.remove()},550);});
     trig.addEventListener("click",function(){menu.hidden?open(false):close(false)});
     trig.addEventListener("keydown",function(e){if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();open(true)}else if(e.key==="Escape"){close(true)}});
     menu.addEventListener("keydown",function(e){var i=opts.indexOf(document.activeElement);
@@ -975,6 +978,7 @@ document.addEventListener('tocchange',function(e){
 .sc-thumbs>div{max-width:150px}
 .sc-plan{display:block;width:100%;height:auto}
 .sc-gx{position:relative;border:1.5px dashed rgba(127,163,207,.75)!important;box-shadow:none!important;background:transparent!important}.sc-gx::after{content:"AI 내부 처리";position:absolute;top:-7px;left:10px;width:auto;height:auto;border:0;border-radius:3px;padding:0 5px;font-size:9px;line-height:13px;font-weight:800;letter-spacing:.12em;color:var(--hg);background:var(--hd)}.sc-det.sc-gx{padding:9px 8px 5px;gap:1px}.sc-det.sc-gx>div{border:0;padding:2px 0}.sc-work>.sc-det.sc-gx{margin:13px 9px 4px!important}.sc-work>.sc-tick.sc-gx{margin:13px 9px 0;padding-top:8px}.sc-back.sc-gx{margin-top:14px}.sc-gx .sc-lab i,.sc-gx .sc-src2 span.sc-k.sc-on i,.sc-gx .sc-shift .sc-bar s,.sc-gx .sc-dots i.sc-h,.sc-gx .sc-card.sc-top1,.sc-gx .sc-ticks i.sc-h{box-shadow:none}.sc-gx .sc-heat .sc-c.sc-r{box-shadow:inset 0 0 0 1.5px var(--hr)}@media print{.sc-gx{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.sc-gxi{padding:13px 6px 8px}.sc-gxi .sc-ib .sc-wb{padding:8px 6px 9px}.sc-gxi>.sc-det{margin:0 0 7px;gap:3px;border:1px solid #2c3d58;border-radius:7px;padding:5px 8px}.sc-gxi>.sc-det>div{border:0;border-radius:0;padding:0}.sc-gxi>.sc-ib{border:1px solid #2c3d58;border-radius:7px;overflow:hidden}
 .sc-gxo>.sc-det{margin:13px 9px 6px}
 @media(max-width:650px){.sc-gxo .sc-back{grid-template-columns:1fr;gap:5px}.sc-gxo .sc-tlab span{font-size:9px}.sc-gxo .sc-tlab span:first-child{transform:translateX(-62%)}.sc-gxo .sc-tlab span:nth-child(2){transform:translateX(-38%)}}
   </style>
@@ -1034,7 +1038,7 @@ document.addEventListener('tocchange',function(e){
 
     <div class="sc-tri">
       <div class="sc-th sc-c1"><span class="sc-cn">1</span><b>예전 — AI가 없었다</b><small>대시보드와 전화가 전부</small></div>
-      <div class="sc-th sc-c2"><span class="sc-cn">2</span><b>요즘 흔한 방식 — AI 도입 = 이상 탐지</b><small>경고를 띄우는 데까지</small></div>
+      <div class="sc-th sc-c2"><span class="sc-cn">2</span><b>흔한 착각 — <span style="white-space:nowrap">AI 도입 =</span> <span style="white-space:nowrap">딥러닝 이상 탐지</span></b><small>다 알 것 같지만, 블랙박스라 이유는 모른다</small></div>
       <div class="sc-th sc-c3"><span class="sc-cn">3</span><b>에이전트 — 묻고, 맡긴다</b><small>AgentSO 에이전트</small></div>
 
       <div class="sc-rowh"><u>1</u>언제 알게 되나 <span class="sc-who2 sc-wq">단계 1 · 분석</span></div>
@@ -1050,7 +1054,7 @@ document.addEventListener('tocchange',function(e){
 
       <div class="sc-rowh"><u>2</u>왜 그런지 알 수 있나 <span class="sc-who2 sc-wq">단계 1 · 분석</span></div>
       <div class="sc-td sc-c1"><svg class="sc-pic" viewBox="0 0 150 40" aria-hidden="true"><rect x="2" y="2" width="146" height="36" rx="4" fill="#fff" stroke="#b9bcbf"/><circle cx="40" cy="15" r="6" fill="#fff" stroke="#74777a" stroke-width="1.5"/><path d="M29 34q0-11 11-11t11 11" fill="none" stroke="#74777a" stroke-width="1.5"/><circle cx="78" cy="20" r="10" fill="#fff" stroke="#9a9da0" stroke-width="1.5"/><path d="M78 14v6l4 3" fill="none" stroke="#9a9da0" stroke-width="1.5" stroke-linecap="round"/><path d="M100 14l14 12M114 14l-14 12" stroke="#55585b" stroke-width="1.6"/></svg>권한표·근무표와 맞춰 보려면 <b>개발자에게 부탁</b>해야 하고, 바빠서 <span class="sc-no">결국 못 받는다</span>.</div>
-      <div class="sc-td sc-c2"><svg class="sc-pic" viewBox="0 0 150 40" aria-hidden="true"><rect x="2" y="2" width="146" height="36" rx="4" fill="#fff" stroke="#b9bcbf"/><rect x="10" y="12" width="70" height="14" rx="3" fill="none" stroke="#33363a" stroke-width="1.3"/><path d="M18 19h40" stroke="#c8c9cb" stroke-width="3"/><circle cx="110" cy="19" r="11" fill="none" stroke="#9a9da0" stroke-width="1.5"/><text x="110" y="24" text-anchor="middle" font-size="14" font-weight="800" fill="#74777a">?</text></svg>평소 동선인지, 처음인지, 다른 사람도 그런지 — <span class="sc-no">이유는 모른다</span>.</div>
+      <div class="sc-td sc-c2"><svg class="sc-pic" viewBox="0 0 150 40" aria-hidden="true"><rect x="2" y="2" width="146" height="36" rx="4" fill="#fff" stroke="#b9bcbf"/><rect x="10" y="12" width="70" height="14" rx="3" fill="none" stroke="#33363a" stroke-width="1.3"/><path d="M18 19h40" stroke="#c8c9cb" stroke-width="3"/><circle cx="110" cy="19" r="11" fill="none" stroke="#9a9da0" stroke-width="1.5"/><text x="110" y="24" text-anchor="middle" font-size="14" font-weight="800" fill="#74777a">?</text></svg>평소 동선인지, 처음인지, 다른 사람도 그런지 — <span class="sc-no">블랙박스라 이유를 설명하지 못한다</span>.</div>
       <div class="sc-td sc-c3"><svg class="sc-pic" viewBox="0 0 150 40" aria-hidden="true"><rect x="2" y="2" width="146" height="36" rx="4" fill="#fff" stroke="#2b4fd2" stroke-opacity=".6"/><g fill="#eef0f3"><rect x="10" y="7" width="22" height="7"/><rect x="35" y="7" width="22" height="7"/><rect x="60" y="7" width="22" height="7"/><rect x="85" y="7" width="22" height="7"/></g><rect x="110" y="7" width="28" height="7" fill="none" stroke="#2b4fd2"/><g fill="#9aa8d8"><rect x="10" y="17" width="22" height="7"/><rect x="35" y="17" width="22" height="7"/><rect x="60" y="17" width="22" height="7"/><rect x="85" y="17" width="22" height="7"/><rect x="110" y="17" width="28" height="7"/></g><g fill="#2b4fd2"><circle cx="20" cy="31" r="2.5"/><circle cx="45" cy="31" r="2.5"/><circle cx="70" cy="31" r="2.5"/></g></svg><span class="sc-q">"이 사람 기록 다 줘 봐"</span><br>출입 기록·권한표·근무표를 맞춰 <b>이유 셋</b>을 근거와 함께 보인다.</div>
 
       <div class="sc-rowh"><u>3</u>그래서 무엇을 하나 <span class="sc-who2 sc-wq">단계 2·3 · BI·제안</span></div>
@@ -1090,11 +1094,12 @@ document.addEventListener('tocchange',function(e){
         <div class="sc-thread">
           <div class="sc-m sc-a sc-alert"><div class="sc-bub"><div class="sc-whoa"><svg><use href="#sc-core"/></svg>AgentSO 에이전트 · 이상 알림<span class="sc-ts sc-mono">07:32</span></div><b>권한 없는 보안 구역</b>에서 오늘 아침 <b>두 번</b> 막힌 사람이 있습니다. 직원 A, 8층 보안 구역 문입니다.</div></div>
         </div>
-        <div class="sc-det sc-gx">
+        <div class="sc-work sc-gx sc-gxi">
+          <div class="sc-det">
           <div><b>누가 찾았나</b> 도메인 특화 AI — 출입관제·보안 영역의 자리. 시연에서는 정해 둔 탐지 조건("권한 없는 보안 구역에서 하루 두 번 이상 막힘")이 찾았습니다 <span class="sc-st sc-imp">구현(시연)</span> · 딥러닝 이상 탐지 모델은 개발 추진 중 <span class="sc-st sc-pln">계획</span></div>
           <div><b>유형</b> 비정상 카드 사용 패턴 <span class="sc-ex">예시</span><b style="margin-left:6px">알림에서 한 일</b> 알리기만, 제안은 아직 없음</div>
         </div>
-        <div class="sc-work sc-gx">
+          <div class="sc-ib">
           <div class="sc-tick"><span class="sc-lab"><i></i>AI가 지금 하는 일</span><span class="sc-s">막힌 기록 두 건 확인</span><em>→</em><span class="sc-s">권한표 대조</span><em>→</em><span class="sc-s">평면도에 위치 표시</span></div>
           <div class="sc-wb">
             <svg class="sc-plan" viewBox="0 0 460 120" width="100%" role="img" aria-label="8층 평면 예시">
@@ -1110,6 +1115,7 @@ document.addEventListener('tocchange',function(e){
             </svg>
             <div class="sc-cap">8층 평면 <span class="sc-ex">예시</span> · 빨간 점 = 직원 A가 카드를 댔다가 막힌 문(출입 기록에는 카드를 댄 문과 시각만 남습니다). 알림은 여기까지이고, 왜 그런지는 다음 대화에서 나옵니다.</div>
           </div>
+          </div>
         </div>
       </div>
 
@@ -1121,8 +1127,9 @@ document.addEventListener('tocchange',function(e){
             <ul class="sc-why"><li><u>1</u><span>평소(지난 4주)에는 <b>3·4층</b>만 다녔고, 8층에 카드를 댄 건 <b>이번 주가 처음</b>입니다.</span></li><li><u>2</u><span>막힌 두 번 모두 <b>07시대</b>로, 근무표의 근무 시작(09시)보다 <b>1시간 반 넘게 이릅니다</b>.</span></li><li><u>3</u><span>안 가던 층에 카드 댄 횟수가 <b>지난주 0번 → 이번 주 6번</b>입니다.</span></li></ul>
             <div class="sc-care">다만 기록만으로는 왜 그랬는지 알 수 없습니다. 업무상 이유가 있었을 수 있으니 본인 확인이 필요합니다.</div></div></div>
         </div>
-        <div class="sc-det sc-gx"><div><b>하는 쪽</b> AgentSO 에이전트 — 탐지 결과 해석 · 원인 설명. 여기서 판단은 기록을 계산해 이유를 대는 것이고, 사람을 단정하지 않습니다.</div></div>
-        <div class="sc-work sc-gx">
+        <div class="sc-work sc-gx sc-gxi">
+          <div class="sc-det"><div><b>하는 쪽</b> AgentSO 에이전트 — 탐지 결과 해석 · 원인 설명. 여기서 판단은 기록을 계산해 이유를 대는 것이고, 사람을 단정하지 않습니다.</div></div>
+          <div class="sc-ib">
           <div class="sc-tick"><span class="sc-lab"><i></i>AI가 지금 하는 일</span><span class="sc-s">최근 5주 출입 기록 조회</span><em>→</em><span class="sc-s">권한표 대조</span><em>→</em><span class="sc-s">근무표 대조</span><em>→</em><span class="sc-s">층·주별 횟수 계산</span></div>
           <div class="sc-src2"><span class="sc-l">들여다보는 곳</span><span class="sc-k sc-on"><i></i>출입 기록</span><span class="sc-k sc-on"><i></i>권한표</span><span class="sc-k sc-on"><i></i>근무표</span><span class="sc-k"><i></i>소속</span><span class="sc-k"><i></i>평면도</span></div>
           <div class="sc-wb">
@@ -1147,6 +1154,7 @@ document.addEventListener('tocchange',function(e){
               <div><span class="sc-mono">07:31</span><span>8층 보안 구역 문 · 직원 A</span><b>열리지 않음 · 권한 없음</b></div>
             </div>
           </div>
+          </div>
         </div>
       </div>
 
@@ -1159,8 +1167,9 @@ document.addEventListener('tocchange',function(e){
           <div class="sc-m sc-u"><div class="sc-op"><small>중앙관제 담당자<span class="sc-mono">07:35</span></small>작업 신청 기록도 봐 줘. 확인은 내가 팀장들한테 할게.</div></div>
           <div class="sc-m sc-a"><div class="sc-bub"><div class="sc-whoa"><svg><use href="#sc-core"/></svg>AgentSO 에이전트<span class="sc-ts sc-mono">07:35</span></div>이번 주 8층 작업 신청 기록은 없습니다.<div class="sc-care"><span class="sc-st sc-des">설계</span> 작업 신청 기록 연결은 시연에서 가상 연결로만 보여 줍니다. 사람에게 확인하는 일은 담당자가 합니다.</div></div></div>
         </div>
-        <div class="sc-det sc-gx"><div><b>하는 쪽</b> AgentSO 에이전트 — 상황 분석. 담당자가 시킨 대로 직원 A의 기준 세 가지로 기록을 거른 것이고, 새 이상을 스스로 탐지한 것은 아닙니다. 사람을 단정하지 않습니다.</div></div>
-        <div class="sc-work sc-gx">
+        <div class="sc-work sc-gx sc-gxi">
+          <div class="sc-det"><div><b>하는 쪽</b> AgentSO 에이전트 — 상황 분석. 담당자가 시킨 대로 직원 A의 기준 세 가지로 기록을 거른 것이고, 새 이상을 스스로 탐지한 것은 아닙니다. 사람을 단정하지 않습니다.</div></div>
+          <div class="sc-ib">
           <div class="sc-tick"><span class="sc-lab"><i></i>AI가 지금 하는 일</span><span class="sc-s">기준 세 가지 정하기</span><em>→</em><span class="sc-s">전체 출입자 이번 주 기록 훑기</span><em>→</em><span class="sc-s">소속 확인</span><em>→</em><span class="sc-s">맞는 순서로 정렬</span></div>
           <div class="sc-src2"><span class="sc-l">들여다보는 곳</span><span class="sc-k sc-on"><i></i>출입 기록</span><span class="sc-k sc-on"><i></i>권한표</span><span class="sc-k"><i></i>근무표</span><span class="sc-k sc-on"><i></i>소속</span><span class="sc-k"><i></i>평면도</span></div>
           <div class="sc-wb">
@@ -1174,6 +1183,7 @@ document.addEventListener('tocchange',function(e){
             </div>
             <div class="sc-brace"><span>같은 협력사</span></div>
             <div class="sc-cap" style="margin-top:14px">✓ = 기준 가·나·다 중 맞는 것. 기준 가(보안 구역에서 막힘)가 없는 사람은 빼고, 남은 사람은 막힌 횟수가 많은 순으로 놓았습니다.</div>
+          </div>
           </div>
         </div>
       </div>
