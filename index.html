@@ -557,6 +557,9 @@ main{padding-top:var(--top);transition:margin-left .25s ease}
 .sd-foot{flex:none;display:flex;align-items:center;gap:5px;padding:11px 22px;border-top:1px solid var(--nline);font-size:11px;color:#8A97A8;white-space:nowrap}
 .sd-foot kbd{display:inline-block;min-width:18px;padding:1px 5px;border:1px solid #4F6079;border-radius:4px;font-family:var(--mono);font-size:10px;text-align:center;color:#C9D3DF}
 .sd-foot i{font-style:normal;color:#4E5A6A;margin:0 3px}
+.sd-intro{flex:none;max-height:32vh;overflow-y:auto;overscroll-behavior:contain;padding:14px 22px 15px;word-break:keep-all}
+.sd-intro p{margin:0;font-size:11px;line-height:1.7;color:#8A97A8}.sd-intro p b{font-weight:600;color:#C9D3DF}
+@media (max-height:820px){.sd-nav{flex:1 1 auto;min-height:0}.sd-intro{flex:0 1000 auto;min-height:46px;max-height:92px;padding:11px 22px 12px;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}.sd-intro p{font-size:10.5px;line-height:1.65}}
 body.toc-off .side{transform:translateX(-100%)}
 body.toc-off main{margin-left:0}
 .mtop{display:none!important}
@@ -6202,6 +6205,7 @@ PARTS.forEach((P,i)=>{
  sh+='<div class="sd-part'+(P.soon?' soon':'')+'" data-i="'+i+'"><button class="sd-ph" aria-expanded="false"><span class="sd-n">'+P.n+'</span><span class="sd-pt">'+(P.tt?'<em>'+esc(P.pt)+'</em>':'')+'<b>'+esc(P.tt||P.pt)+'</b></span>'+(P.soon?SOON:'')+'<span class="sd-tg" role="button" tabindex="0" aria-label="펼치기/접기"><i class="sd-chev" aria-hidden="true"></i></span></button><div class="sd-pages">'+
   P.pages.map(x=>x.k==="soon"?'<div class="sl soon" aria-disabled="true"><span>'+esc(x.no)+'</span><div class="sx">'+esc(x.t)+'</div>'+SOON+'</div>':'<a class="sl'+(x.k==="grp"?" grp":"")+(x.k==="sub"?" sg":"")+(x.k==="solo"?" solo":"")+(x.no.indexOf("-")>0?" wn":"")+'" href="#'+x.id+'"><span>'+esc(x.no)+'</span>'+(x.d?'<div class="sx">'+esc(x.t)+'<small>'+esc(x.d)+'</small></div>':esc(x.t))+'</a>').join("")+'</div></div>';});
 sh+='</nav>'+
+ '<div class="sd-intro"><p>이 자료는 저희가 어떤 사업을 해 왔는지보다, <b>기술적으로 얼마나 복잡하고 어려운 일을 진행했던 팀인지</b> 그 깊이를 보여 드리기 위한 자료입니다. 그래서 창업 이후의 여러 프로젝트보다, 엔지니어링의 규모와 깊이가 가장 잘 드러나는 이전 회사의 대규모 시스템·인프라 설계·구축 경험을 중심으로 담겨져 있습니다.</p></div>'+
  '<div class="sd-foot"><kbd>M</kbd> 목차 <i>·</i> <kbd>←</kbd><kbd>→</kbd> 이동 <i>·</i> <kbd>Esc</kbd> 닫기</div>';
 document.getElementById("side").innerHTML=sh;
 
