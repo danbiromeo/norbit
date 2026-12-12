@@ -1544,7 +1544,33 @@ document.addEventListener('tocchange',function(e){
 .cs-take.cs-red{border-left-color:#c8473b;background:#fdf7f6}
 .cs-take.cs-big.cs-red b{font-size:15px;margin:2px 0 0}
 .cs-take.cs-red b em{font-style:normal;color:#c8473b}
+.cs-kh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.cs-tg{font-size:9.5px;color:var(--g2);white-space:nowrap}
+.cs-xb.cs-wr>small{color:#c8473b;font-size:10.5px;font-weight:600;margin-bottom:6px}
+.cs-in3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.cs-in3 span{background:var(--gf);border-radius:7px;padding:7px 4px 6px;text-align:center;font-size:10.5px;font-weight:600;line-height:1.4}
+.cs-in3 svg,.cs-c3 svg{display:block;width:15px;height:15px;margin:0 auto 3px;color:var(--ink)}
+.cs-mg{position:relative;height:18px;margin:3px 0}
+.cs-mg::before{content:"";position:absolute;left:calc((100% - 12px)/6 + 2px);right:calc((100% - 12px)/6 + 2px);top:0;height:7px;border:1px solid #9a9da0;border-top:0}
+.cs-mg::after{content:"";position:absolute;left:50%;top:0;bottom:1px;border-left:1px solid #9a9da0}
+.cs-mg i,.cs-dn i{position:absolute;left:50%;bottom:1px;width:4px;height:4px;border-right:1px solid #9a9da0;border-bottom:1px solid #9a9da0;transform:translate(-50%,0) rotate(45deg)}
+.cs-dn{position:relative;height:13px;margin:3px 0}
+.cs-dn::after{content:"";position:absolute;left:50%;top:0;bottom:1px;border-left:1px solid #9a9da0}
+.cs-llm{background:#2a2c30;border-radius:7px;padding:9px 10px 10px;text-align:center;color:#fff}
+.cs-llm b{display:block;font-size:19px;font-weight:750;line-height:1.25}
+.cs-llm small{display:block;font-size:9.5px;color:#b9bbbe;margin:1px 0 3px}
+.cs-llm span{display:block;font-size:10.5px;font-weight:650}
+.cs-no{text-align:center;color:#c8473b;font-size:10.5px;font-weight:600}
+.cs-no svg{display:block;width:15px;height:15px;margin:0 auto 3px}
+.cs-st2.cs-lk{display:flex;align-items:center;gap:6px}
+.cs-st2.cs-lk svg{width:14px;height:14px;flex:none}
+.cs-c3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 9px}
+.cs-c3 div{border:1px solid var(--ln);border-radius:8px;padding:9px 8px 8px;text-align:center}
+.cs-c3 b{display:block;font-size:11px;font-weight:700;margin-bottom:3px}
+.cs-c3 span{display:block;font-size:10px;line-height:1.5;color:#33363a}
 @media(max-width:650px){
+  .cs-in3,.cs-c3{grid-template-columns:1fr}
+  .cs-mg::before{display:none}
   .cs-rk{grid-template-columns:1fr}
   .cs-rk i{transform:rotate(90deg)}
   .cs-py{width:100%}
@@ -1740,6 +1766,34 @@ document.addEventListener('tocchange',function(e){
     <div class="cs-rk-h">BUSINESS RISK</div>
     <div class="cs-rk"><span><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5V7.3a4 4 0 0 1 8 0v4.2l1.2 1.3H2.8Z"/><path d="M6.6 14.2a1.5 1.5 0 0 0 2.8 0M2.2 4.4l1.3-1.6M13.8 4.4l-1.3-1.6"/></svg>과다 경보</span><i>→</i><span><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="2.6" width="10" height="12" rx="1.4"/><rect x="5.8" y="1.4" width="4.4" height="2.4" rx=".6"/><path d="M5.6 7.2h.1M7.6 7.2h3M5.6 9.6h.1M7.6 9.6h3M5.6 12h.1M7.6 12h3"/></svg>업무 부담 증가</span><i>→</i><span><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"><path d="M8 1.6 13.2 3.6v4c0 3.3-2.2 5.6-5.2 6.8C5 13.2 2.8 10.9 2.8 7.6v-4Z"/><path d="M8 5v3.6"/><circle cx="8" cy="10.8" r=".5" fill="currentColor"/></svg>시스템 신뢰도 하락</span></div>
     <div class="cs-take cs-big cs-red">특히 과다 경보가 치명적인 보안 환경에서는, 딥러닝 도입이 고객에게<b>기술적 혁신이 아닌 <em>불량 시스템의 도입</em>으로 인식될 수 있다.</b></div>
+  </div>
+
+  <div class="cs-mc">
+    <div class="cs-kh"><span class="cs-k">MISCONCEPTION<u>05</u></span><span class="cs-tg">LLM 만능론</span></div>
+    <div class="cs-q">LLM에 충분한 업무 지식과 데이터를 제공하면 별도의 업무 로직 설계 없이도 에이전트를 구현할 수 있다.</div>
+    <span class="cs-real">기술적 현실</span>
+    <p>수백 페이지의 업무 매뉴얼과 도메인 지식을 LLM에 제공하고, 데이터베이스를 연결한 뒤 자연어로 업무를 지시하면 에이전트가 완성된다는 생각 역시 근본적인 기술적 착각이다.</p>
+    <div class="cs-xb cs-wr">
+      <small>잘못된 에이전트 구현 접근</small>
+      <div class="cs-in3"><span><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="8.5" height="9" rx="1.5"/><path d="M5.5 5V3.5A1.5 1.5 0 0 1 7 2h5.5A1.5 1.5 0 0 1 14 3.5V9a1.5 1.5 0 0 1-1.5 1.5h-2"/></svg>수백 페이지의 업무 매뉴얼</span><span><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4.2C6.6 3.1 4.6 2.7 2 2.8v9.6c2.6-.1 4.6.3 6 1.4 1.4-1.1 3.4-1.5 6-1.4V2.8c-2.6-.1-4.6.3-6 1.4ZM8 4.2v9.6"/></svg>방대한 도메인 지식</span><span><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="8" cy="3.6" rx="5" ry="1.9"/><path d="M3 3.6v8.8c0 1 2.2 1.9 5 1.9s5-.9 5-1.9V3.6M3 8c0 1 2.2 1.9 5 1.9s5-.9 5-1.9"/></svg>출입관제 데이터</span></div>
+      <div class="cs-mg"><i></i></div>
+      <div class="cs-llm"><b>LLM</b><small>RAG · LangChain · LangGraph</small><span>"이 지식을 바탕으로 보안 위협을 알아서 탐지해 줘."</span></div>
+      <div class="cs-dn"><i></i></div>
+      <div class="cs-no"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6.3"/><path d="M5.8 5.8l4.4 4.4M10.2 5.8l-4.4 4.4"/></svg>업무 지식은 제공했지만, 업무 수행 로직은 설계하지 않았다.</div>
+    </div>
+    <p>LLM이 방대한 보안 지식을 이해한다고 해서 실제 출입 데이터에서 무엇을, 어떤 조건과 방식으로 탐지할 것인지에 대한 로직이 자동으로 구현되는 것은 아니다.</p>
+    <p><b>LangChain이나 LangGraph</b> 역시 로직을 연결하고 실행하기 위한 프레임워크이지, 업무 로직의 설계를 대신하는 기술이 아니다.</p>
+    <hr class="cs-hr">
+    <div class="cs-st2 cs-lk"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="10" height="7.5" rx="1.5"/><path d="M5.3 7V5a2.7 2.7 0 0 1 5.4 0v2M8 10v1.6"/></svg><span>폐쇄망 환경에서는 LLM 만능론의 한계가 더욱 극명해진다.</span></div>
+    <p>외부 고성능 LLM의 활용이 제한되는 폐쇄망 환경에서는 모든 업무 수행을 LLM의 추론 능력에 의존하는 방식이 더욱 비현실적이다.</p>
+    <div class="cs-c3">
+      <div><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.2v10.2M8 3.2a2.3 2.3 0 0 0-4.3 1 2.4 2.4 0 0 0-1.4 3.6 2.4 2.4 0 0 0 1.4 3.6A2.3 2.3 0 0 0 8 13.4M8 3.2a2.3 2.3 0 0 1 4.3 1 2.4 2.4 0 0 1 1.4 3.6 2.4 2.4 0 0 1-1.4 3.6A2.3 2.3 0 0 1 8 13.4M5.6 6.4H8M8 9.6h2.4"/></svg><b>모델 성능 제약</b><span>자체 인프라에서 구동 가능한 모델의 추론 능력 제한</span></div>
+      <div><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2.2" y="2.4" width="11.6" height="4.8" rx="1.3"/><rect x="2.2" y="8.8" width="11.6" height="4.8" rx="1.3"/><path d="M4.6 4.8h.1M4.6 11.2h.1"/></svg><b>연산 자원 제약</b><span>방대한 업무 지식과 대량의 데이터를 지속적으로 처리하는 비용</span></div>
+      <div><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.6 13.2 3.6v4c0 3.3-2.2 5.6-5.2 6.8C5 13.2 2.8 10.9 2.8 7.6v-4Z"/><path d="M5.7 8.1l1.6 1.5 3-3.1"/></svg><b>운영 신뢰성 요구</b><span>일관된 탐지 결과와 판단 근거 및 실행 이력 관리</span></div>
+    </div>
+    <p>이러한 환경일수록 무엇을 시스템 로직으로 구현하고, 무엇을 LLM에 맡길 것인지에 대한 정교한 기술적 설계가 필수적이다.</p>
+    <hr class="cs-hr">
+    <div class="cs-take cs-big"><b>에이전트 개발은 프롬프트 작성이 아니라 시스템 엔지니어링이다.</b>에이전트 개발의 핵심은 LLM이나 프레임워크의 적용 자체가 아니라, 실제 업무를 수행하기 위한 로직과 시스템 아키텍처의 설계에 있다.</div>
   </div>
 
   <div class="cs-h" id="cs-2"><span class="cs-n">02</span><span>기술 컨설팅<small>실무적으로 어떻게 구현해야 하는가?</small></span></div>
