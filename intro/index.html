@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<title>NORBIT — 엔지니어링 역량과 새로운 사업 방향</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="엔지니어링 역량과 새로운 사업 방향 · 기존 엔지니어링 경험, 최근 기업들과의 사업 논의를 통해 발견한 가능성, 그리고 앞으로의 사업 방향에 대한 논의 자료.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NORBIT — 엔지니어링 역량과 새로운 사업 방향">
+<meta property="og:description" content="엔지니어링 역량과 새로운 사업 방향 · 기존 엔지니어링 경험, 최근 기업들과의 사업 논의를 통해 발견한 가능성, 그리고 앞으로의 사업 방향에 대한 논의 자료.">
+<meta property="og:url" content="https://danbiromeo.github.io/norbit/intro/">
+<meta property="og:image" content="https://danbiromeo.github.io/norbit/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NORBIT — 엔지니어링 역량과 새로운 사업 방향">
+<meta name="twitter:description" content="엔지니어링 역량과 새로운 사업 방향 · 기존 엔지니어링 경험, 최근 기업들과의 사업 논의를 통해 발견한 가능성, 그리고 앞으로의 사업 방향에 대한 논의 자료.">
+<meta name="twitter:image" content="https://danbiromeo.github.io/norbit/og.png?v=2">
+<link rel="canonical" href="https://danbiromeo.github.io/norbit/intro/">
+<style>
+:root{
+  --ink:#0f172a;
+  --body:#334155;
+  --muted:#64748b;
+  --line:#e2e8f0;
+  --line-2:#eef1f5;
+  --accent:#3b5bdb;
+  --navy:#1e3a8a;
+  --soft:#eef2ff;
+  --panel:#f8fafc;
+  --side:264px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:#fff;color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-size:16px;line-height:1.8;letter-spacing:-.005em;-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:inherit}
+.mbar,.scrim,.side-close,.chev{display:none}
+.toc .l2 .k{margin-right:.3em}
+section.sec>p,section.sec>.fig,section.sec>.closing{margin-left:28px}
+.sidebar{position:fixed;inset:0 auto 0 0;width:var(--side);background:var(--panel);border-right:1px solid var(--line);padding:26px 18px 26px 20px;overflow-y:auto;z-index:30}
+.side-brand{font-weight:900;font-size:18px;letter-spacing:.02em;color:var(--navy)}
+.side-for{margin:6px 0 18px;padding:0 0 16px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted);font-weight:500;line-height:1.5}
+.toc{list-style:none;margin:0;padding:0}
+.toc>li{margin:0 0 1px}
+.toc a{display:block;text-decoration:none;border-radius:6px;transition:background .15s,color .15s}
+.toc .l1{display:flex;gap:9px;padding:6px 9px;font-size:13px;font-weight:500;color:var(--body);line-height:1.45}
+.toc .l1 .n{color:var(--accent);font-variant-numeric:tabular-nums;font-weight:700;min-width:18px;font-size:12px;padding-top:1px}
+.toc .l1:hover{background:#eef1f6}
+.toc .l1.active{background:var(--navy);color:#fff;font-weight:700}
+.toc .l1.active .n{color:#c7d2fe}
+.toc ul{list-style:none;margin:3px 0 7px 18px;padding:0 0 0 10px;border-left:1.5px solid var(--line);display:none}
+.toc li.open>ul{display:block}
+.toc .l2{padding:3px 8px;font-size:12px;color:var(--muted);line-height:1.45}
+.toc .l2:hover{color:var(--ink)}
+.toc .l2.active{color:var(--navy);font-weight:700}
+.main{margin-left:var(--side);padding:0 0 40px}
+.wrap{max-width:860px;margin:0 auto;padding:0 44px}
+.cover{position:relative;overflow:hidden;background:linear-gradient(120deg,#0b1430 0%,#1a2c6b 48%,#3355d1 100%);color:#fff;padding:64px 44px 58px}
+.cover::after{content:"";position:absolute;right:-120px;top:-170px;width:440px;height:440px;border-radius:50%;background:rgba(255,255,255,.08);box-shadow:0 0 0 70px rgba(255,255,255,.04)}
+.cover-in{position:relative;z-index:1;max-width:772px;margin:0 auto}
+.cover h1{font-size:68px;line-height:1;margin:0 0 14px;letter-spacing:-.01em;font-weight:900}
+.cover-en{font-size:13.5px;letter-spacing:.02em;color:#dbe4ff;font-weight:500;margin-bottom:40px}
+.cover-sub{color:#fff;font-size:30px;font-weight:700;margin:0 0 14px;letter-spacing:-.02em;line-height:1.4;max-width:300px}
+.cover-desc{font-size:15.5px;color:#e2e8f0;max-width:620px;margin:0;line-height:1.75}
+section.sec{padding:52px 0 4px}
+.sec-head{display:flex;align-items:baseline;gap:14px;padding-bottom:16px;border-bottom:2px solid var(--ink);margin-bottom:26px}
+.sec-num{font-size:16px;font-weight:700;color:var(--accent);line-height:1;font-variant-numeric:tabular-nums}
+.sec-head h2{font-size:27px;margin:0;letter-spacing:-.025em;line-height:1.35;font-weight:900;color:var(--ink)}
+h3{font-size:18.5px;margin:34px 0 10px;letter-spacing:-.02em;font-weight:700;display:flex;gap:9px;align-items:baseline;color:var(--ink);line-height:1.45}
+.sec-head+h3{margin-top:0}
+h3 .sn{flex:none;color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+h4{font-size:18.5px;margin:38px 0 4px;font-weight:700;letter-spacing:-.02em;color:var(--ink);line-height:1.45}
+h4::first-letter{color:var(--accent);font-weight:500}
+h5{font-size:16px;margin:20px 0 6px;font-weight:700;color:var(--navy);letter-spacing:-.01em}
+p{margin:0 0 10px;color:var(--body)}
+p.strong{color:var(--ink);font-weight:700;margin:14px 0;padding:12px 20px;border-left:4px solid var(--accent);background:linear-gradient(90deg,var(--soft),rgba(238,242,255,0) 100%);line-height:1.75}
+p.strong+p.strong{margin-top:-14px;padding-top:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px}
+.fig{margin:18px 0 18px;break-inside:avoid;page-break-inside:avoid}
+.quote{padding:22px 26px;text-align:center;background:var(--panel)}
+.quote .cap{font-size:12.5px;color:var(--muted);margin-bottom:6px;font-weight:500}
+.quote .q{font-size:21px;font-weight:800;line-height:1.55;letter-spacing:-.02em;color:var(--ink)}
+.arrow{display:flex;justify-content:center;align-items:center;color:#94a3b8}
+.arrow svg{width:16px;height:16px}
+.flow,.vflow{display:flex;align-items:stretch;gap:0;padding:0;border:0;background:none;border-radius:0}
+.flow .arrow,.vflow .arrow{flex:none;width:30px}
+.flow .arrow svg,.vflow .arrow svg{transform:rotate(-90deg)}
+.flow .step{flex:1 1 0;border:1px solid #cdd6e4;border-radius:10px;padding:16px 8px;text-align:center;background:#fff;min-width:0}
+.flow .step b{display:block;font-size:15px;font-weight:700;color:var(--navy);line-height:1.4}
+.flow .step span{display:block;font-size:12.5px;color:var(--body);margin-top:5px;line-height:1.55}
+.flow .step:last-child{background:var(--navy);border-color:var(--navy)}
+.flow .step:last-child b{color:#fff}
+.flow .step:last-child span{color:#dbe4ff}
+.vflow .st{flex:1 1 0;display:flex;align-items:center;justify-content:center;text-align:center;border:1px solid #cdd6e4;border-radius:10px;padding:12px 6px;font-size:13.5px;font-weight:700;color:var(--navy);line-height:1.45;background:#fff;min-width:0}
+.vflow .st:last-child{background:var(--navy);border-color:var(--navy);color:#fff}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tri>.card{padding:18px 18px 16px}
+.badge{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:var(--soft);color:var(--accent);font-size:17px;font-weight:700}
+.num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--navy);font-size:13px;font-weight:800}
+.tri .t{font-size:17px;font-weight:800;margin-top:12px;line-height:1.4;color:var(--ink)}
+.tri .s{font-size:13px;color:var(--muted);margin-top:2px;padding-bottom:10px;border-bottom:1px dashed var(--line)}
+.tri .d{font-size:14px;color:var(--ink);margin-top:10px;font-weight:500}
+.roles{padding:0;overflow:hidden}
+.roles .cap{background:var(--ink);color:#fff;font-size:13.5px;font-weight:700;padding:11px 20px}
+.role{display:flex;gap:14px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line-2)}
+.role:last-child{border-bottom:0}
+.role .t{font-size:15.5px;font-weight:700;line-height:1.45;color:var(--ink)}
+.role .s{font-size:13px;color:var(--muted);line-height:1.5}
+.pair{padding:18px;background:var(--panel)}
+.pair .cols{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;margin-bottom:14px}
+.pair .cols>div:not(.plus){background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 20px 12px;align-self:stretch}
+.pair .cols>.nb{border-color:var(--accent)}
+.pair .plus{font-size:24px;color:#94a3b8;font-weight:300}
+.pair .h{font-size:16.5px;font-weight:800;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:8px;color:var(--ink)}
+.pair .nb .h{color:var(--accent)}
+.pair ul{list-style:none;margin:0;padding:0}
+.pair li{font-size:14px;line-height:2;color:var(--body);padding-left:14px;position:relative}
+.pair li::before{content:"";position:absolute;left:0;top:.95em;width:4px;height:4px;border-radius:50%;background:var(--accent)}
+.pair .result{background:var(--navy);color:#fff;border-radius:9px;text-align:center;padding:13px;font-size:15.5px;font-weight:700}
+.tbl{border:1px solid var(--line);border-radius:12px;overflow:hidden;overflow-x:auto}
+table.cmp{width:100%;border-collapse:collapse;font-size:14px}
+table.cmp th{text-align:left;font-weight:700;padding:12px 14px;background:var(--ink);color:#fff;border-right:1px solid #1e293b}
+table.cmp th:last-child{border-right:0}
+table.cmp td{padding:11px 14px;border-top:1px solid var(--line);color:var(--body)}
+table.cmp td:first-child{color:var(--ink);font-weight:700;background:var(--panel);width:21%}
+.needs{padding:0;overflow:hidden}
+.needs .cap{font-size:12.5px;color:var(--muted);font-weight:700;padding:16px 22px 4px;background:var(--panel)}
+.needs .n{font-size:14.5px;color:var(--ink);padding:10px 16px;margin:0 22px 8px;background:#fff;border:1px solid var(--line);border-radius:8px}
+.needs .arrow{background:var(--panel);padding:4px 0 12px;border-bottom:1px solid var(--line);margin:0}
+.needs .ask{text-align:center;padding:16px 16px 18px}
+.needs .ask b{display:block;font-size:20px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.needs .ask span{display:block;font-size:13.5px;color:var(--muted);margin-top:4px}
+.circles{padding:18px 18px 12px;text-align:center}
+.circles svg{width:100%;max-width:380px;height:auto;display:block;margin:0 auto}
+.circles .cap{font-size:12px;color:var(--muted);margin-top:6px}
+.docs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.doc{padding:20px 22px 18px}
+.doc .icw{display:none}
+.doc .k{font-size:12px;letter-spacing:.03em;color:var(--accent);font-weight:700}
+.doc .t{font-size:18px;font-weight:800;margin:4px 0 6px;color:var(--ink)}
+.doc .s{font-size:13.5px;color:var(--body);line-height:1.7}
+.doc .lk{display:inline-block;margin-top:10px;font-size:14px;font-weight:700;color:var(--navy);text-decoration:none;border-bottom:1.5px solid var(--navy);line-height:1.5}
+.doc .lk em{font-style:normal;margin-left:5px}
+.doc .u{font-size:12px;color:var(--muted);margin-top:6px;word-break:break-all}
+.funnel{display:grid;grid-template-columns:230px 40px 1fr;align-items:center;padding:0;border:0;background:none}
+.funnel .top{background:var(--navy);color:#fff;border-radius:12px;padding:24px 18px;text-align:center}
+.funnel .top b{display:block;font-size:27px;font-weight:900;letter-spacing:-.01em;line-height:1.3}
+.funnel .top span{display:block;font-size:13px;color:#dbe4ff;margin-top:6px;line-height:1.55}
+.funnel .arrow svg{transform:rotate(-90deg)}
+.funnel .tri{grid-template-columns:1fr;gap:8px}
+.funnel .tri>.card{display:flex;gap:14px;align-items:center;padding:12px 18px}
+.funnel .tri .t{font-size:15.5px;margin:0;font-weight:700}
+.funnel .tri .s{font-size:13px;margin:0;padding:0;border:0}
+.persp{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.persp .card{padding:20px 22px 8px;background:var(--panel)}
+.persp .card+.card{background:var(--ink);border-color:var(--ink)}
+.persp .k{font-size:12px;letter-spacing:.02em;color:var(--accent);font-weight:700}
+.persp .card+.card .k{color:#8ea7ff}
+.persp .h{font-size:17.5px;font-weight:800;padding:2px 0 12px;border-bottom:1px solid var(--line);color:var(--ink)}
+.persp .card+.card .h{color:#fff;border-color:#253047}
+.persp ul{list-style:none;margin:0;padding:0}
+.persp li{font-size:14px;color:var(--body);padding:10px 0;border-bottom:1px solid var(--line);line-height:1.55}
+.persp li:last-child{border-bottom:0}
+.persp .card+.card li{color:#e2e8f0;border-color:#253047}
+.qs .qcard{padding:16px 22px 12px;margin:0 0 10px;border-left:4px solid var(--accent)}
+.qcard .k{font-size:12px;letter-spacing:.02em;color:var(--accent);font-weight:700}
+.qcard .t{font-size:20px;font-weight:800;margin:2px 0 6px;letter-spacing:-.02em;color:var(--ink)}
+.qcard p{font-size:14.5px;color:var(--body);margin:0 0 4px}
+.disc{padding:0;border:0;background:none;display:grid;gap:8px}
+.disc .it{display:flex;gap:14px;align-items:flex-start;padding:14px 20px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.disc .num{width:34px;height:34px;border-radius:9px;background:var(--navy);color:#fff;font-size:15px}
+.disc .t{font-size:16.5px;font-weight:800;color:var(--ink);line-height:1.45}
+.disc .s{font-size:13.5px;color:var(--body);margin:3px 0 0}
+.closing{margin:18px 0 0;font-size:17px;color:var(--ink);font-weight:500}
+.foot{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);text-align:center}
+a.dl{color:inherit;text-decoration:underline dotted;text-decoration-color:#94a3b8;text-decoration-thickness:1.5px;text-underline-offset:4px;transition:color .15s,text-decoration-color .15s}
+a.dl::after{content:"↗";display:inline-block;margin-left:3px;font-size:.62em;font-weight:700;color:var(--accent);vertical-align:.45em;text-decoration:none}
+a.dl:hover{color:var(--navy);text-decoration-color:var(--accent);text-decoration-style:solid}
+@media (max-width:1000px){
+  .mbar{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:40;height:60px;padding:0 14px;background:#0f172a;border-bottom:1px solid #253047}
+  .toc-btn{flex:none;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px 0 14px;border:1px solid #475569;border-radius:999px;background:#1e293b;color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+  body.nav-open .toc-btn{background:#334155;border-color:#64748b}
+  .tb-ic{display:flex;flex-direction:column;gap:3px;width:14px}
+  .tb-ic i{display:block;height:2px;border-radius:1px;background:#fff;margin-left:4px;position:relative}
+  .tb-ic i::before{content:"";position:absolute;left:-4px;top:0;width:2px;height:2px;border-radius:1px;background:#fff}
+  .mb-cur{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35}
+  .mb-sec,.mb-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mb-sec{font-size:10.5px;letter-spacing:.06em;color:#94a3b8;font-weight:700}
+  .mb-sub{font-size:14px;color:#fff;font-weight:700}
+  .mb-prog{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:#8ea7ff}
+  .sidebar{top:60px;width:min(340px,88vw);padding:0 0 28px;background:#1b2333;border-right:1px solid #2c374b;transform:translateX(-102%);transition:transform .22s ease;z-index:35}
+  body.nav-open .sidebar{transform:none;box-shadow:0 18px 40px rgba(2,6,23,.45)}
+  .scrim{display:block;position:fixed;inset:60px 0 0 0;background:rgba(15,23,42,.45);z-index:30;opacity:0;pointer-events:none;transition:opacity .2s}
+  body.nav-open .scrim{opacity:1;pointer-events:auto}
+  .side-brand{padding:24px 70px 0 22px;font-size:11.5px;letter-spacing:.3em;color:#94a3b8;font-weight:700}
+  .side-for{margin:0;padding:6px 70px 20px 22px;border-bottom:1px solid #2c374b;font-size:20px;color:#fff;font-weight:700;line-height:1.4}
+  .side-close{display:flex;align-items:center;justify-content:center;position:absolute;right:16px;top:24px;width:42px;height:42px;border-radius:50%;border:1px solid #475569;background:none;color:#cbd5e1;font-size:20px;line-height:1;cursor:pointer}
+  .toc>li{margin:0;border-bottom:1px solid #2c374b;position:relative}
+  .toc .l1{flex-direction:column;gap:3px;padding:15px 52px 15px 22px;border-radius:0;color:#fff;font-size:16px;font-weight:700;line-height:1.4}
+  .toc .l1 .n{font-size:11px;letter-spacing:.16em;color:#8ea7ff;min-width:0;padding:0}
+  .toc .l1:hover{background:rgba(255,255,255,.03)}
+  .toc .l1.active{background:transparent;color:#fff;box-shadow:inset 4px 0 0 #8ea7ff}
+  .toc .l1.active .n{color:#8ea7ff}
+  .chev{display:block;position:absolute;right:22px;top:24px;width:9px;height:9px;border-right:2px solid #94a3b8;border-bottom:2px solid #94a3b8;transform:rotate(-45deg);transition:transform .18s}
+  .toc li.expanded .chev{transform:rotate(45deg);top:21px}
+  .toc li.open>ul{display:none}
+  .toc li.expanded>ul{display:block}
+  .toc ul{margin:0;padding:0 12px 12px;border:0}
+  .toc .l2{display:flex;gap:10px;padding:9px 12px;font-size:14px;color:#e2e8f0;border-radius:10px;line-height:1.45}
+  .toc .l2 .k{flex:none;min-width:32px;margin:0;color:#8ea7ff;font-weight:700}
+  .toc .l2:hover{color:#fff}
+  .toc .l2.active{background:#334155;color:#fff;font-weight:700}
+  .main{margin-left:0}
+  html{scroll-padding-top:72px}
+}
+@media (max-width:680px){
+  section.sec>p,section.sec>.fig,section.sec>.closing{margin-left:14px}
+  body{font-size:14.5px;line-height:1.72}
+  .wrap{padding:0 16px}
+  .cover{padding:30px 16px 28px}
+  .cover::after{width:240px;height:240px;right:-90px;top:-110px;box-shadow:0 0 0 40px rgba(255,255,255,.04)}
+  .cover h1{font-size:44px;margin-bottom:8px}
+  .cover-en{font-size:10.5px;margin-bottom:22px}
+  .cover-sub{font-size:22px;margin-bottom:8px}
+  .cover-desc{font-size:13.5px;line-height:1.65}
+  section.sec{padding:32px 0 0}
+  .sec-head{gap:10px;padding-bottom:10px;margin-bottom:16px}
+  .sec-num{font-size:13px}
+  .sec-head h2{font-size:19.5px}
+  h3{font-size:16px;margin:24px 0 6px;gap:7px}
+  h4{font-size:16px;margin:28px 0 2px}
+  h5{font-size:14.5px;margin:14px 0 4px}
+  p{margin-bottom:8px}
+  p.strong{padding:10px 14px;margin:10px 0}
+  p.strong+p.strong{margin-top:-10px}
+  .fig{margin:12px 0}
+  .quote{padding:16px 14px}
+  .quote .q{font-size:16.5px}
+  .flow{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .flow .arrow{display:none}
+  .flow .step{padding:10px 8px;display:flex;flex-direction:column;justify-content:center}
+  .flow .step b{font-size:13.5px}
+  .flow .step span{font-size:11.5px;margin-top:2px}
+  .flow .step:last-child{grid-column:1/-1}
+  .vflow{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;counter-reset:v}
+  .vflow .arrow{display:none}
+  .vflow .st{font-size:12px;padding:9px 4px;flex-direction:column;counter-increment:v}
+  .vflow .st::before{content:counter(v);font-size:10.5px;color:var(--accent);font-weight:800;line-height:1;margin-bottom:3px}
+  .vflow .st:last-child::before{color:#c7d2fe}
+  .tri{grid-template-columns:repeat(3,1fr);gap:6px}
+  .tri>.card{padding:10px 9px 9px;border-radius:10px}
+  .badge{width:24px;height:24px;font-size:13px;border-radius:7px}
+  .tri .t{font-size:13.5px;margin-top:7px}
+  .tri .s{font-size:11px;line-height:1.45;padding-bottom:6px}
+  .tri .d{font-size:11.5px;margin-top:6px;line-height:1.45}
+  .roles .cap{padding:9px 14px;font-size:12.5px}
+  .role{padding:9px 14px;gap:10px}
+  .num{width:24px;height:24px;font-size:12px}
+  .role .t{font-size:14px}
+  .role .s{font-size:12px}
+  .pair{padding:10px}
+  .pair .cols{grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+  .pair .plus{display:none}
+  .pair .cols>div:not(.plus){padding:10px 10px 8px}
+  .pair .h{font-size:14px;padding-bottom:6px;margin-bottom:4px}
+  .pair li{font-size:12px;line-height:1.85;padding-left:10px}
+  .pair li::before{width:3px;height:3px}
+  .pair .result{font-size:13.5px;padding:10px}
+  table.cmp{font-size:11.5px}
+  table.cmp th,table.cmp td{padding:8px 7px;line-height:1.45}
+  table.cmp td:first-child{width:auto}
+  .needs .cap{padding:12px 14px 4px}
+  .needs .n{margin:0 12px 6px;padding:8px 12px;font-size:13px}
+  .needs .ask{padding:12px 12px 14px}
+  .needs .ask b{font-size:16.5px}
+  .needs .ask span{font-size:12px}
+  .circles{padding:12px 10px 8px}
+  .circles svg{max-width:250px}
+  .circles .cap{font-size:11px}
+  .docs{gap:6px}
+  .doc{padding:12px 12px 10px}
+  .doc .k{font-size:10.5px}
+  .doc .t{font-size:14px;line-height:1.35}
+  .doc .s{font-size:12px;line-height:1.55}
+  .doc .lk{font-size:12px;margin-top:6px}
+  .doc .u{font-size:10.5px}
+  .funnel{grid-template-columns:1fr;gap:0}
+  .funnel .top{padding:12px 14px;display:flex;align-items:center;gap:12px;text-align:left}
+  .funnel .top b{font-size:20px;flex:none}
+  .funnel .top span{font-size:12px;margin:0}
+  .funnel .arrow{padding:4px 0}
+  .funnel .arrow svg{transform:none}
+  .funnel .tri{grid-template-columns:repeat(3,1fr);gap:6px}
+  .funnel .tri>.card{flex-direction:column;align-items:flex-start;gap:6px;padding:10px 9px}
+  .funnel .tri .t{font-size:13px}
+  .funnel .tri .s{font-size:11px;line-height:1.45}
+  .persp{gap:6px}
+  .persp .card{padding:12px 11px 4px}
+  .persp .k{font-size:9.5px}
+  .persp .h{font-size:14px;padding-bottom:8px}
+  .persp li{font-size:12px;padding:7px 0;line-height:1.5}
+  .qs .qcard{padding:12px 14px 8px;margin-bottom:8px;border-left-width:3px}
+  .qcard .k{font-size:10.5px}
+  .qcard .t{font-size:16px;margin-bottom:4px}
+  .qcard p{font-size:13px}
+  .disc{gap:6px}
+  .disc .it{padding:11px 12px;gap:10px}
+  .disc .num{width:26px;height:26px;font-size:12.5px;border-radius:7px}
+  .disc .t{font-size:14px}
+  .disc .s{font-size:12px}
+  .closing{font-size:14.5px}
+  .foot{font-size:10.5px;margin-top:26px}
+}
+@media print{
+  @page{size:A4;margin:14mm 12mm}
+  body{font-size:13px}
+  .sidebar,.mbar,.scrim{display:none}
+  section.sec>p,section.sec>.fig,section.sec>.closing{margin-left:20px}
+  .main{margin-left:0;padding:0}
+  .wrap{max-width:none;padding:0}
+  .cover{page-break-after:always}
+  section.sec{padding-top:26px}
+  .sec-head,h3,h4,h5{break-after:avoid;page-break-after:avoid}
+  .fig,.card,.qcard,table{break-inside:avoid;page-break-inside:avoid}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16M6 14l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5"/><path d="M4 12a8 3 0 0 0 16 0"/></symbol>
+    <symbol id="i-brief" viewBox="0 0 24 24"><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M2 13h20"/><path d="M12 12v2"/></symbol>
+    <symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5v13"/><circle cx="17" cy="12" r="2.2"/><path d="M17 8.2v1.6M17 14.2v1.6M20.8 12h-1.6M14.8 12h-1.6M19.7 9.3l-1.1 1.1M15.4 13.6l-1.1 1.1M19.7 14.7l-1.1-1.1M15.4 10.4l-1.1-1.1"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="8" cy="9" r="3.2"/><circle cx="16.5" cy="9" r="3.2"/><path d="M2.5 20a5.5 5.5 0 0 1 11 0"/><path d="M14.2 15.2A5.5 5.5 0 0 1 22 20"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M8 10h7M8 14h5"/></symbol>
+    <symbol id="i-stack" viewBox="0 0 24 24"><path d="M4 10a8 5.5 0 0 1 16 0z"/><path d="M3 14h18"/><path d="M4 17.5h16v.5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-flow" viewBox="0 0 24 24"><rect width="7.5" height="7.5" x="3" y="3" rx="2"/><path d="M6.75 10.5v3.75a2.5 2.5 0 0 0 2.5 2.5h3.75"/><rect width="7.5" height="7.5" x="13" y="13" rx="2"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
+    <symbol id="i-lib" viewBox="0 0 24 24"><rect width="8" height="17" x="3" y="4" rx="1"/><path d="M7 4v17"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/><path d="M2 21h20"/></symbol>
+    <symbol id="i-msg" viewBox="0 0 24 24"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></symbol>
+  </defs>
+</svg>
+
+<div class="mbar"><button class="toc-btn" type="button" aria-label="목차" aria-expanded="false"><span class="tb-ic"><i></i><i></i><i></i></span>목차</button><div class="mb-cur"><span class="mb-sec" id="mbSec"></span><span class="mb-sub" id="mbSub"></span></div><span class="mb-prog" id="mbProg"></span></div>
+<div class="scrim" id="scrim"></div>
+<nav class="sidebar" aria-label="목차">
+  <div class="side-brand">NORBIT</div>
+  <div class="side-for">엔지니어링 역량과 새로운 사업 방향</div>
+  <button class="side-close" type="button" aria-label="목차 닫기">«</button>
+  <ul class="toc" id="toc">
+    <li><a class="l1" href="#cover"><span class="n">00</span><span>표지</span></a></li>
+    <li><a class="l1" href="#s1"><span class="n">01</span><span>우리는 어떤 사람들인가</span></a>
+      <ul>
+        <li><a class="l2" href="#s1-1">1-1. 기존 경력과 엔지니어링 경험</a></li>
+        <li><a class="l2" href="#s1-2">1-2. 일반적인 기업 IT 엔지니어링과 우리의 경험</a></li>
+        <li><a class="l2" href="#s1-3">1-3. 실제로 우리에게 주어졌던 사업적 과제</a></li>
+        <li><a class="l2" href="#s1-4">1-4. 우리가 해왔던 엔지니어링의 본질</a></li>
+      </ul></li>
+    <li><a class="l1" href="#s2"><span class="n">02</span><span>창업과 그동안 해왔던 일</span></a>
+      <ul>
+        <li><a class="l2" href="#s2-1">2-1. 자체 데이터 플랫폼 사업에 대한 도전</a></li>
+        <li><a class="l2" href="#s2-2">2-2. 기술적 난이도가 높은 SI 프로젝트 수행</a></li>
+        <li><a class="l2" href="#s2-3">2-3. 엔지니어링 역량 자체의 사업화</a></li>
+      </ul></li>
+    <li><a class="l1" href="#s3"><span class="n">03</span><span>최근 몇몇 기업을 만나면서 발견한 새로운 니즈</span></a>
+      <ul>
+        <li><a class="l2" href="#s3-1">① 성현시스템</a></li>
+        <li><a class="l2" href="#s3-2">② 이노트리</a></li>
+        <li><a class="l2" href="#s3-3">③ 도산</a></li>
+        <li><a class="l2" href="#s3-4">④ 세 기업을 만나면서 들었던 생각</a></li>
+      </ul></li>
+    <li><a class="l1" href="#s4"><span class="n">04</span><span>지금의 AI 시장에서 우리가 할 수 있는 역할</span></a>
+      <ul>
+        <li><a class="l2" href="#s4-1">4-1. AI 전문가라는 타이틀의 한계</a></li>
+        <li><a class="l2" href="#s4-2">4-2. 사업적 니즈와 기술적 해결 방법 사이의 간극</a></li>
+        <li><a class="l2" href="#s4-3">4-3. 기존 엔지니어링의 유효성</a></li>
+        <li><a class="l2" href="#s4-4">4-4. AI의 발전으로 확장된 문제 해결의 범위</a></li>
+      </ul></li>
+    <li><a class="l1" href="#s5"><span class="n">05</span><span>두 가지 기술역량 자료를 만들게 된 계기</span></a></li>
+    <li><a class="l1" href="#s6"><span class="n">06</span><span>이제 본격적으로 사업을 해보려고 하는 이유</span></a>
+      <ul>
+        <li><a class="l2" href="#s6-1">6-1. 특별한 영업 활동 없이 발견한 세 가지 니즈</a></li>
+        <li><a class="l2" href="#s6-2">6-2. 열 곳, 스무 곳의 기업을 만난다면?</a></li>
+        <li><a class="l2" href="#s6-3">6-3. 기술사업 파트너십, 프로젝트 수주, 자체 상품화</a></li>
+      </ul></li>
+    <li><a class="l1" href="#s7"><span class="n">07</span><span>이연수 대표님과의 논의</span></a>
+      <ul>
+        <li><a class="l2" href="#s7-1">7-1. 서로 다른 전문성과 경험</a></li>
+        <li><a class="l2" href="#s7-2">7-2. 기술적 관점과 영업·사업적 관점의 차이</a></li>
+        <li><a class="l2" href="#s7-3">7-3. 서로의 역량을 활용한 사업 가능성 탐색</a></li>
+      </ul></li>
+    <li><a class="l1" href="#s8"><span class="n">08</span><span>현재 우리가 고민하고 있는 것</span></a>
+      <ul>
+        <li><a class="l2" href="#s8-q">세 가지 질문</a></li>
+        <li><a class="l2" href="#s8-4">8-4. 작은 유상 프로젝트부터 시작하는 사업 전략</a></li>
+        <li><a class="l2" href="#s8-5">8-5. 우리의 현재 상황과 사업적 과제</a></li>
+      </ul></li>
+    <li><a class="l1" href="#s9"><span class="n">09</span><span>이인기 대표님과 논의하고 싶은 이야기</span></a>
+      <ul>
+        <li><a class="l2" href="#s9-1">9-1. 기술적·사업적 경험을 가진 분의 관점</a></li>
+        <li><a class="l2" href="#s9-2">9-2. 엔지니어링 팀의 사업적 가능성</a></li>
+        <li><a class="l2" href="#s9-3">9-3. 함께 논의하고 싶은 사항</a></li>
+      </ul></li>
+  </ul>
+</nav>
+
+<main class="main">
+<header class="cover" id="cover" data-spy>
+  <div class="cover-in">
+    <h1>NORBIT</h1>
+    <div class="cover-en">ENGINEERING CAPABILITIES &amp; BUSINESS DIRECTION</div>
+    <p class="cover-sub">엔지니어링 역량과 새로운 사업 방향</p>
+    <p class="cover-desc">기존 엔지니어링 경험, 최근 기업들과의 사업 논의를 통해 발견한 가능성, 그리고 앞으로의 사업 방향에 대한 논의 자료.</p>
+  </div>
+</header>
+<div class="wrap">
+
+
+<section class="sec" id="s1" data-spy>
+  <div class="sec-head"><span class="sec-num">01</span><h2>우리는 어떤 사람들인가</h2></div>
+
+  <h3 id="s1-1" data-spy><span class="sn">1-1.</span>기존 경력과 엔지니어링 경험</h3>
+  <p>생성형 AI가 등장하기 전부터 대규모 데이터와 AI, 복잡한 비즈니스 시스템을 설계하고 구축해 왔음.</p>
+  <p>이지현과 최원조 CTO는 함께 데이터·AI 기술본부를 제로부터 구축하여 50명 가까운 규모로 운영한 경험이 있음.</p>
+  <p>대규모 데이터 처리부터 AI 모델 개발 및 상용 운영, 복잡한 플랫폼과 인프라 구축까지 다양한 엔지니어링을 수행해 왔음.</p>
+
+  <h3 id="s1-2" data-spy><span class="sn">1-2.</span>일반적인 기업 IT 엔지니어링과 우리의 경험</h3>
+  <p>복잡한 기업의 업무와 시스템을 이해하고, 그것을 기술적으로 어떻게 풀어낼 것인가를 고민한다는 측면에서는 기존 기업 IT 엔지니어링과 공통점이 많음.</p>
+  <p>다만 우리는 실제 사업을 운영하는 기업 내부의 데이터·AI 기술본부였기 때문에, 우리에게 주어지는 문제의 성격이 조금 달랐음.</p>
+
+  <h3 id="s1-3" data-spy><span class="sn">1-3.</span>실제로 우리에게 주어졌던 사업적 과제</h3>
+  <p>가령 우리에게 주어지는 과제는 '추천 AI 시스템을 만들어 달라'거나 'AI 광고 플랫폼을 구축해 달라'는 것이 아니었음.</p>
+  <div class="card quote fig">
+    <div class="cap">실제로 우리에게 주어졌던 과제</div>
+    <div class="q"><a class="dl" href="https://danbiromeo.github.io/norbit/#s02c" target="_blank" rel="noopener">“우리가 이렇게 많은 트래픽을 가지고 있는데도 적자가 나고 있다. 이걸 어떻게 해결할 수 있을까?”</a></div>
+  </div>
+  <p>그러면 우리는 그 사업적 문제를 분석하고, 데이터와 AI를 활용해서 어떤 방식으로 해결할 수 있을지를 고민하는 것부터 시작함.</p>
+  <p>그 과정에서 추천 시스템을 고도화하는 것이 하나의 해결 방법이 되기도 하고, 새로운 AI 광고 플랫폼을 설계하고 구축하는 것이 또 다른 해결 방법이 되기도 했음.</p>
+  <p>즉, 추천 AI나 광고 플랫폼은 우리가 사업적 문제를 해결하는 과정에서 만들어낸 결과물임.</p>
+
+  <h3 id="s1-4" data-spy><span class="sn">1-4.</span>우리가 해왔던 엔지니어링의 본질</h3>
+  <p class="strong">우리는 정해진 시스템을 잘 만드는 것에 그치지 않고, 비즈니스 니즈를 어떤 시스템으로 풀어내야 하는지부터 고민해 온 사람들임.</p>
+  <div class="card flow fig" id="fig-flow">
+    <div class="step"><b><a class="dl" href="https://danbiromeo.github.io/norbit/#s02c" target="_blank" rel="noopener">Business Problem</a></b><span>사업적 문제와 목표</span></div>
+    <div class="arrow"><svg><use href="#i-down"/></svg></div>
+    <div class="step"><b>Solution Design</b><span>기술적 해결 방법 자체를 고안</span></div>
+    <div class="arrow"><svg><use href="#i-down"/></svg></div>
+    <div class="step"><b>Validation</b><span>실제 데이터를 통한 유효성 검증</span></div>
+    <div class="arrow"><svg><use href="#i-down"/></svg></div>
+    <div class="step"><b>Engineering</b><span>대규모 상용 시스템 설계 및 구축</span></div>
+    <div class="arrow"><svg><use href="#i-down"/></svg></div>
+    <div class="step"><b>Business Performance</b><span>실제 사업적 성과 측정 및 지속적인 최적화</span></div>
+  </div>
+  <p>기술적 해결 방법 자체를 고안하고, 실제 데이터를 통해 그 방법의 유효성을 검증하고, 그것을 대규모 상용 시스템으로 구현하는 일까지 해왔음.</p>
+  <p>그리고 실제 사업적 성과를 측정하고 지속적으로 최적화하는 일까지 우리의 역할이었음.</p>
+</section>
+
+<section class="sec" id="s2" data-spy>
+  <div class="sec-head"><span class="sec-num">02</span><h2>창업과 그동안 해왔던 일</h2></div>
+
+  <h3 id="s2-1" data-spy><span class="sn">2-1.</span>자체 데이터 플랫폼 사업에 대한 도전</h3>
+  <p>이후 함께 창업하여 우리가 가지고 있는 기술적 역량을 기반으로 자체 데이터 플랫폼을 만들고, 투자도 유치하여 플랫폼 사업에 도전함.</p>
+  <p>사실 생각만큼 잘 풀리지는 않았고, 그 과정에서 고생도 꽤 많이 했음.</p>
+
+  <h3 id="s2-2" data-spy><span class="sn">2-2.</span>기술적 난이도가 높은 SI 프로젝트 수행</h3>
+  <p>그동안 외부 기업의 SI 프로젝트도 다수 수행함.</p>
+  <p>다만 일반적인 SI보다는 <a class="dl" href="https://danbiromeo.github.io/norbit/#s01" target="_blank" rel="noopener">추천 AI 시스템을 만들어준다든가, 추천 AI 기반의 광고 플랫폼 전체를 설계하고 구축</a>해 준다든가 하는 기술적 난이도가 상당히 높은 프로젝트들이었음.</p>
+
+  <h3 id="s2-3" data-spy><span class="sn">2-3.</span>엔지니어링 역량 자체의 사업화에 대해서는 깊이 고민하지 않았던 시기</h3>
+  <p>그런 일들을 계속 해오면서도 우리의 주된 관심사는 자체 플랫폼을 만들어서 사업을 하는 것이었음.</p>
+  <p>정작 우리 같은 엔지니어링 팀을 필요로 하는 기업들이 얼마나 있는지, 우리가 가지고 있는 엔지니어링 역량 자체를 어떻게 상품화할 수 있을지에 대해서는 깊이 생각해 보지 않았음.</p>
+</section>
+
+<section class="sec" id="s3" data-spy>
+  <div class="sec-head"><span class="sec-num">03</span><h2>최근 몇몇 기업을 만나면서 발견한 새로운 니즈</h2></div>
+  <p>최근 우연히 몇몇 기업을 만나면서 그동안 생각하지 못했던 사업적 가능성을 발견하게 됨.</p>
+  <p>흥미로운 것은 만났던 기업들이 모두 서로 다른 사업적 기반을 가지고 있었고, 우리에게 기대하는 역할도 달랐다는 점임.</p>
+  <div class="tri fig">
+    <div class="card"><span class="badge">①</span><div class="t">성현시스템</div><div class="s">출입통제·보안 솔루션</div><div class="d">기존 제품의 AI 고도화</div></div>
+    <div class="card"><span class="badge">②</span><div class="t">이노트리</div><div class="s">데이터 전문 SI</div><div class="d">기존 기술기업의 AI 신사업</div></div>
+    <div class="card"><span class="badge">③</span><div class="t">도산</div><div class="s">경영진 대상 AX 사업</div><div class="d">AI 사업의 기술적 구현</div></div>
+  </div>
+
+  <h4 id="s3-1" data-spy>① 성현시스템 — 기존 제품의 AI 고도화</h4>
+  <h5>A. 회사의 사업적 기반과 AI 도입 니즈</h5>
+  <p>성현시스템은 출입통제·보안 솔루션 기업으로, 이미 자체 제품도 있고 고객도 있고 해당 산업에 대한 전문성도 있는 회사임.</p>
+  <p>기존 제품에 AI를 적용해서 제품 경쟁력을 높이고 싶어 하는 회사였음.</p>
+  <h5>B. AI 적용 방법에 대한 기술적 이해 부족</h5>
+  <p>그런데 막상 이야기를 나눠보니 AI를 어떤 방식으로 적용해야 할지 거의 감을 잡지 못하고 있었음.</p>
+  <p>가령 출입통제에서 발생하는 여러 가지 문제를 딥러닝으로 해결하려고 하는데, 딥러닝이 정확히 어떤 문제를 해결할 수 있는 기술이고 어떤 한계가 있는지, 에이전트는 어떤 기술이고 어디까지 활용할 수 있는지에 대한 이해가 부족했음.</p>
+  <p>자신들이 해결하고 싶은 비즈니스 문제는 있는데, 그것을 어떤 기술적인 방법으로 풀어내야 할지 모르는 상황이었음.</p>
+  <h5>C. 우리가 수행한 AX 기술 컨설팅</h5>
+  <p>사업 협력을 논의하는 과정에서 계약을 체결하기도 전에 상당한 수준의 AX 기술 컨설팅을 무상으로 진행하게 됨.</p>
+  <p>해당 도메인의 문제를 분석하고, 어떤 문제를 어떤 기술로 풀어야 하는지, 전체 시스템을 어떤 구조로 설계해야 하는지까지 구체적으로 제안함.</p>
+  <p>그러면서 실제 계약 단계까지 진행됨.</p>
+  <h5>D. 상대방이 우리에게 기대했던 역할의 범위</h5>
+  <p>그런데 상대방이 우리에게 기대하는 역할은 단순히 AI 시스템 하나를 개발해 주는 수준이 아니었음.</p>
+  <div class="card roles fig">
+    <div class="cap">상대방이 기대했던 역할</div>
+    <div class="role"><span class="num">1</span><div><div class="t">AI 기술 전략 및 제품 고도화</div><div class="s">기존 제품에 대한 AI 적용 방법 및 시스템 설계</div></div></div>
+    <div class="role"><span class="num">2</span><div><div class="t">기술팀 운영</div><div class="s">기술조직의 운영 및 기술적 의사결정</div></div></div>
+    <div class="role"><span class="num">3</span><div><div class="t">기술 R&amp;D</div><div class="s">신규 기술 연구 및 개발</div></div></div>
+    <div class="role"><span class="num">4</span><div><div class="t">정부 R&amp;D 과제</div><div class="s">정부 연구개발 사업 관련 기술적 역할</div></div></div>
+  </div>
+  <p>사실상 기술본부의 역할 전반을 맡기려고 했던 것임.</p>
+  <h5>E. 계약을 하지 않은 이유</h5>
+  <p>우리는 독립적인 기술사업 파트너로서 협력하는 구조를 생각했는데, 받아본 계약서는 상당히 일방적이었음</p>
+  <p>핵심은 우리쪽의 계약 해지 권리까지 제한하는 계약서를 제시함</p>
+  <p>그 계약서를 보면서 두 가지 생각이 들었음.</p>
+  <p>하나는, 사업하는 사람이 상대방이 다른 곳에 가지 않고 자신과 계속 일하기를 원한다면, 그만큼의 베네핏을 제공해서 상대방이 자발적으로 함께하고 싶게 만들어야 하는 것 아닌가 하는 생각이었음.</p>
+  <p>그런데 그렇게 하기보다는 계약으로 상대방을 옭아매려고 하는 것을 보면서, 이 회사를 장기적인 사업 파트너로 삼는 것은 적절하지 않겠다는 판단을 함.</p>
+  <h5>F. 역설적으로 발견한 우리 팀에 대한 시장의 니즈</h5>
+  <p>그런데 또 한편으로는 이런 생각이 들었음.</p>
+  <p class="strong">얼마나 우리가 다른 곳에 가는 것을 원하지 않았으면 이런 계약서까지 만들었을까?</p>
+  <p>우리는 그동안 우리 같은 엔지니어링 팀에 대한 시장의 니즈가 얼마나 있는지 별로 생각해 본 적이 없었음.</p>
+  <p>그런데 이 회사가 우리에게 맡기려고 했던 업무의 범위나 우리를 확보하려고 했던 방식을 보면서, 어쩌면 우리 같은 팀을 필요로 하는 기업들이 생각보다 훨씬 많을 수도 있겠다는 생각이 들었음.</p>
+  <p>그렇다면 굳이 한 기업에 종속되는 구조로 사업을 할 것이 아니라, 이런 니즈를 가진 기업들을 더 많이 만나보는 것이 좋지 않을까?</p>
+
+  <h4 id="s3-2" data-spy>② 이노트리 — 기존 기술기업의 AI 신사업</h4>
+  <h5>A. 회사의 사업적 기반과 자체 기술조직</h5>
+  <p>이노트리는 오라클이나 데이터브릭스 같은 기술을 기반으로 기업의 데이터 플랫폼을 구축하는 데이터 전문 SI 기업임.</p>
+  <p>이미 대기업 고객도 있고 자체적인 SI 조직도 상당한 규모로 갖추고 있는 회사임.</p>
+  <h5>B. 사업 총괄 부대표의 협력 제안</h5>
+  <p>그 회사의 사업 전체를 총괄하는 부대표가 우리의 기술 역량자료 및 AX 기술 컨설팅 내용을 보고, 새로운 AI 사업을 하는 데 있어서 우리와 같이 일하고 싶다는 이야기를 함.</p>
+  <h5>C. 자체 기술조직을 보유한 기업의 외부 협력 니즈</h5>
+  <p>우리는 오히려 그게 좀 흥미로웠음.</p>
+  <p class="strong">이미 자체적인 SI 조직이 있고 그 규모도 작지 않은 회사인데, 왜 새로운 AI 사업을 하는 데 있어서 우리 같은 외부 엔지니어링 팀과 협력하고 싶어 할까?</p>
+  <p>기술조직을 보유하고 있는 기업조차도 새로운 AI 사업을 추진하는 과정에서는 기존 조직과는 다른 종류의 엔지니어링 역량이 필요할 수 있겠다는 생각이 들었음.</p>
+  <h5>D. 실제 사업화 가능성과 아직 확인되지 않은 부분</h5>
+  <p>물론 이게 실제 사업으로 이어질지는 아직 모름.</p>
+  <p>사업을 총괄하는 부대표가 관심을 보인 것이고, 결국 그 회사의 오너가 어떤 사업적 니즈와 방향성을 가지고 있느냐에 따라 달라질 것이라고 생각함.</p>
+  <p>다만 우리가 그동안 생각하지 못했던 또 다른 유형의 카운터파트가 있을 수 있겠다는 것을 발견한 사례였음.</p>
+
+  <h4 id="s3-3" data-spy>③ 도산 — AX 전문 사업을 추진하는 사업자</h4>
+  <h5>A. AX 사업에 대한 의지와 영업 경쟁력</h5>
+  <p>도산은 또 다른 경우였음.</p>
+  <p>기업 경영진을 대상으로 AX 사업을 전문적으로 하려고 하는 곳으로, 영업력도 있고 고객을 확보할 수 있는 네트워크도 있음.</p>
+  <h5>B. 실제 사업 구현을 위한 엔지니어링 역량의 필요성</h5>
+  <p>이야기를 나눠보니 고객측 니즈를 상당히 파악하고 있으나 그런 사업 구현을 위한 엔지니어링 팀은 갖춰져 있지 않은 것으로 파악됨. 또 이야기를 나눠보니 정확히 어떤 기술이 어떤 영역에 필요한지 잘 알지 못한다고 느껴짐</p>
+  <p>기업의 데이터를 어떻게 연결하고, 전체 시스템을 어떻게 설계하고, 보안이나 인프라 문제를 어떻게 해결할 것인지 등 실제 기업에서 운영할 수 있는 시스템을 구축하는 데 필요한 기술적인 부분들을 자체적으로 해결하기는 어려워 보였음.</p>
+  <h5>C. 상호 보완적인 사업 파트너십의 가능성</h5>
+  <p>반대로 우리는 그런 기술적인 문제들을 해결하는 것이 전문성이지만, 그쪽이 가지고 있는 영업력이나 고객 니즈파악 고객 네트워크는 부족함.</p>
+  <div class="card pair fig" id="fig-pair">
+    <div class="cols">
+      <div><div class="h">AX 사업자</div><ul><li>고객 네트워크</li><li>영업력</li><li>사업개발</li><li>고객 확보</li></ul></div>
+      <div class="plus">+</div>
+      <div class="nb"><div class="h">NORBIT</div><ul><li>기술적 해결 방법 설계</li><li>데이터·AI 엔지니어링</li><li>시스템·인프라 구축</li><li>상용 시스템 구현</li></ul></div>
+    </div>
+    <div class="result">상호 보완적인 AX 사업 파트너십</div>
+  </div>
+  <p>이런 유형의 사업자에게도 우리가 엔지니어링 파트너가 될 수 있겠다는 생각이 들었음.</p>
+
+  <h4 id="s3-4" data-spy>④ 이 세 기업을 만나면서 들었던 생각</h4>
+  <h5>A. 서로 다른 세 가지 유형의 카운터파트</h5>
+  <p>세 기업이 가지고 있는 사업적 기반과 니즈가 모두 달랐음.</p>
+  <div class="fig tbl">
+    <table class="cmp">
+      <thead><tr><th>구분</th><th>성현시스템</th><th>이노트리</th><th>도산</th></tr></thead>
+      <tbody>
+        <tr><td>기존 사업</td><td>보안 솔루션</td><td>데이터 SI</td><td>AX 사업 추진</td></tr>
+        <tr><td>보유 역량</td><td>제품·고객·도메인 전문성</td><td>고객·영업력·기술조직</td><td>영업력·고객 네트워크</td></tr>
+        <tr><td>사업적 목표</td><td>기존 제품 경쟁력 강화</td><td>새로운 AI 사업</td><td>AX 사업의 실현</td></tr>
+        <tr><td>잠재적 협력 영역</td><td>AI 제품 고도화</td><td>AI 신사업 기술 협력</td><td>AX 엔지니어링</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h5>B. 서로 다른 사업적 기반과 기술적 니즈</h5>
+  <p>서로 전혀 다른 유형의 기업인데도 각각 다른 이유에서 우리 같은 엔지니어링 팀과 협력할 가능성이 있다는 것이 흥미로웠음.</p>
+  <h5>C. 그동안 인식하지 못했던 잠재적 시장의 발견</h5>
+  <p>우리가 그동안 인식하지 못했을 뿐이지, 이런 니즈를 가진 기업들이 생각보다 상당히 많을 수도 있겠다는 생각을 처음 하게 됨.</p>
+</section>
+
+<section class="sec" id="s4" data-spy>
+  <div class="sec-head"><span class="sec-num">04</span><h2>지금의 AI 시장에서 우리가 할 수 있는 역할</h2></div>
+
+  <h3 id="s4-1" data-spy><span class="sn">4-1.</span>AI 전문가라는 타이틀의 한계</h3>
+  <p>사실 지금 우리가 AI 전문가다, 에이전트 전문가다라고 이야기하는 것은 큰 의미가 없다고 생각함.</p>
+  <p>기술 자체가 너무 빠르게 발전하고 있기 때문임.</p>
+
+  <h3 id="s4-2" data-spy><span class="sn">4-2.</span>기업의 사업적 니즈와 기술적 해결 방법 사이의 간극</h3>
+  <p>그런데 지금 굉장히 많은 기업이 AI를 활용해서 무언가를 하고 싶어 하고, AI니 에이전트니 이야기는 많이 하는데 막상 그것을 어떻게 자기 사업에 적용해야 할지 감을 잡지 못하는 경우가 있는 것 같음.</p>
+  <div class="card needs fig">
+    <div class="cap">기업이 가지고 있는 사업적 니즈</div>
+    <div class="n">AI를 활용해서 기존 제품의 경쟁력을 높이고 싶다.</div>
+    <div class="n">AI를 활용해서 새로운 사업을 하고 싶다.</div>
+    <div class="n">AI를 활용해서 회사의 운영을 효율화하고 싶다.</div>
+    <div class="arrow"><svg><use href="#i-down"/></svg></div>
+    <div class="ask"><b>그런데 무엇을 만들어야 하지?</b><span>어떤 기술을 활용하고, 어떤 시스템을 구축해야 하는가?</span></div>
+  </div>
+  <p>사업적 니즈는 있는데, 정작 그것을 해결하기 위해 무엇을 만들어야 하는지는 모르는 것임.</p>
+
+  <h3 id="s4-3" data-spy><span class="sn">4-3.</span>우리가 기존에 해왔던 엔지니어링의 유효성</h3>
+  <p>그런 부분에서 우리가 기존에 해왔던 일이 상당히 유효할 수 있겠다는 생각이 들었음.</p>
+  <p>우리는 원래부터 그런 비즈니스 문제를 이해하고, 그것을 어떤 기술적인 방법으로 해결할 수 있을지 고민하고, 그 방법을 검증해서 실제 시스템으로 만들어 왔던 사람들이기 때문임.</p>
+
+  <h3 id="s4-4" data-spy><span class="sn">4-4.</span>AI의 발전으로 확장된 문제 해결의 범위</h3>
+  <div class="card circles fig" id="fig-circles">
+    <svg viewBox="0 0 560 560" role="img" aria-label="기존 전문성을 중심으로 확장되는 사업적 문제 해결 범위 개념도">
+      <circle cx="280" cy="282" r="262" fill="#eef2ff" stroke="#3b5bdb" stroke-width="2.4" stroke-dasharray="11 8"/>
+      <circle cx="280" cy="365" r="166" fill="#dbe4ff" stroke="#1e3a8a" stroke-width="2.6"/>
+      <circle cx="280" cy="406" r="84" fill="#1e3a8a" stroke="#1e3a8a" stroke-width="2.6"/>
+      <text x="280" y="90" text-anchor="middle" font-size="30" font-weight="800" fill="#0f172a">생성형 AI·에이전트로</text>
+      <text x="280" y="132" text-anchor="middle" font-size="30" font-weight="500" fill="#0f172a">확장된 문제 해결 영역</text>
+      <text x="280" y="262" text-anchor="middle" font-size="27" font-weight="500" fill="#1e3a8a">기존 데이터·AI</text>
+      <text x="280" y="299" text-anchor="middle" font-size="27" font-weight="500" fill="#1e3a8a">문제 해결 영역</text>
+      <text x="280" y="394" text-anchor="middle" font-size="27" font-weight="800" fill="#ffffff">기존</text>
+      <text x="280" y="432" text-anchor="middle" font-size="27" font-weight="800" fill="#ffffff">전문성</text>
+    </svg>
+    <div class="cap">기존 전문성을 중심으로 확장되는 사업적 문제 해결 범위 · 개념도</div>
+  </div>
+  <p class="strong">생성형 AI가 등장하면서 우리에게 새로운 전문성이 생겼다기보다는, 우리가 기존에 가지고 있던 전문성을 활용해서 해결할 수 있는 비즈니스 문제의 범위가 굉장히 넓어진 것이라고 생각함.</p>
+  <p>과거에는 데이터와 AI를 활용해서 해결하기 어려웠던 문제들도 지금은 해결할 수 있는 방법이 생기고 있기 때문임.</p>
+</section>
+
+<section class="sec" id="s5" data-spy>
+  <div class="sec-head"><span class="sec-num">05</span><h2>두 가지 기술역량 자료를 만들게 된 계기</h2></div>
+  <p>우리가 기존에 어떤 일을 해왔는지, 그리고 지금의 AI 기술을 활용하면 어떤 일까지 할 수 있을지를 정리하면서 두 가지 자료를 만들게 됨.</p>
+  <div class="docs fig">
+    <div class="doc card">
+      <div class="icw"><svg class="ic"><use href="#i-stack"/></svg></div>
+      <div><div class="k">DOCUMENT 01</div><div class="t">Engineering Capabilities</div><div class="s">우리가 기존에 어떤 규모와 난이도의 엔지니어링을 해왔는지에 대한 자료.</div><a class="lk" href="https://danbiromeo.github.io/norbit/">기술역량소개서 보기<em>→</em></a><div class="u">https://danbiromeo.github.io/norbit/</div></div>
+    </div>
+    <div class="doc card">
+      <div class="icw"><svg class="ic"><use href="#i-flow"/></svg></div>
+      <div><div class="k">DOCUMENT 02</div><div class="t">AX Domain Cases</div><div class="s">기존 엔지니어링 역량을 지금의 AI 기술과 결합하면 기업을 대상으로 어떤 일까지 할 수 있을지에 대한 자료.</div><a class="lk" href="https://danbiromeo.github.io/norbit/ax">AX 도메인 사례 보기<em>→</em></a><div class="u">https://danbiromeo.github.io/norbit/ax</div></div>
+    </div>
+  </div>
+  <p>그런데 자료를 만드는 과정에서 우리 스스로도 우리가 사업적으로 할 수 있는 일이 생각보다 다양하겠다는 것을 알게 됨.</p>
+</section>
+
+<section class="sec" id="s6" data-spy>
+  <div class="sec-head"><span class="sec-num">06</span><h2>이제 본격적으로 사업을 해보려고 하는 이유</h2></div>
+
+  <h3 id="s6-1" data-spy><span class="sn">6-1.</span>특별한 영업 활동 없이 발견한 세 가지 니즈</h3>
+  <p>우리가 특별히 영업을 한 것도 아니고, 우연히 몇 곳의 기업을 만났는데도 이렇게 서로 다른 니즈들을 발견하게 됨.</p>
+
+  <h3 id="s6-2" data-spy><span class="sn">6-2.</span>열 곳, 스무 곳의 기업을 만난다면?</h3>
+  <p>그렇다면 이런 기업들을 열 곳, 스무 곳 정도 만나보면 어떨까 하는 생각이 들었음.</p>
+  <p>우리가 그동안 생각하지 못했던 시장이 있을 수도 있겠다는 생각임.</p>
+
+  <h3 id="s6-3" data-spy><span class="sn">6-3.</span>기술사업 파트너십, 프로젝트 수주, 자체 상품화</h3>
+  <div class="card funnel fig" id="fig-funnel">
+    <div class="top"><b>10–20개 기업</b><span>다양한 유형의 기업 경영진 및 사업 책임자 미팅</span></div>
+    <div class="arrow"><svg><use href="#i-down"/></svg></div>
+    <div class="tri">
+      <div class="card"><span class="num">1</span><div><div class="t">기술사업 파트너십</div><div class="s">기존 사업 기반을 보유한 기업과의 협력</div></div></div>
+      <div class="card"><span class="num">2</span><div><div class="t">프로젝트 수주</div><div class="s">기업의 구체적인 문제에 대한 기술적 제안</div></div></div>
+      <div class="card"><span class="num">3</span><div><div class="t">자체 상품화</div><div class="s">반복적으로 발견되는 공통 니즈의 상품화</div></div></div>
+    </div>
+  </div>
+  <p>그중에는 우리가 엔지니어링 파트너가 될 수 있는 기업도 있을 것이고, 우리가 직접 기술적인 제안을 해서 프로젝트를 수주할 수 있는 기업도 있을 것임.</p>
+  <p>또 여러 기업의 공통적인 니즈를 발견해서 우리가 직접 상품화할 수 있는 것들도 있지 않을까 싶음.</p>
+  <p>이제 이런 가능성을 본격적으로 탐색하고 실제 사업으로 만들어보고자 함.</p>
+</section>
+
+<section class="sec" id="s7" data-spy>
+  <div class="sec-head"><span class="sec-num">07</span><h2>이연수 대표님과의 논의</h2></div>
+
+  <h3 id="s7-1" data-spy><span class="sn">7-1.</span>서로 다른 전문성과 경험</h3>
+  <p>마침 이런 생각을 하기 시작한 시점에 이연수 대표님과 여러 이야기를 나누게 됨.</p>
+  <p>이연수 대표님은 우리와는 또 다른 영역에서 기업 경영과 영업, 사업개발에 대한 경험이 많고, 다양한 기업의 경영진과 네트워크를 보유하고 있음.</p>
+  <p>우리는 기술적으로 어떤 일까지 할 수 있는지에 대해서는 상당히 구체적으로 알고 있는데, 그걸 어떤 방식으로 상품화해서 누구에게 판매해야 할지에 대해서는 상대적으로 경험이 부족한 편임.</p>
+
+  <h3 id="s7-2" data-spy><span class="sn">7-2.</span>기술적 관점과 영업·사업적 관점의 차이</h3>
+  <p>이연수 대표님과 이야기를 나누다 보면 우리가 기술적인 관점에서 생각하는 것과 실제 사업을 하는 사람들이 생각하는 것이 상당히 다르다는 것을 느끼게 됨.</p>
+  <div class="persp fig" id="fig-persp">
+    <div class="card"><div class="k">ENGINEERING PERSPECTIVE</div><div class="h">우리의 관점</div><ul><li>어떤 문제를 기술적으로 얼마나 잘 해결할 수 있는가?</li><li>어떤 방법으로 구현해야 하는가?</li><li>실제로 구현 가능한가?</li></ul></div>
+    <div class="card"><div class="k">BUSINESS PERSPECTIVE</div><div class="h">이연수 대표님의 관점</div><ul><li>누가 그걸 필요로 하는가?</li><li>왜 돈을 내고 구매하려고 하는가?</li><li>어떻게 판매할 것인가?</li></ul></div>
+  </div>
+
+  <h3 id="s7-3" data-spy><span class="sn">7-3.</span>서로의 역량을 활용한 사업 가능성 탐색</h3>
+  <p>그런 부분에서 이연수 대표님과 이야기를 나누면서 사업적으로 여러 가지 가능성을 구체화하고 있음.</p>
+  <p>우리가 가지고 있는 엔지니어링 역량과 이연수 대표님이 가지고 있는 사업적 경험 및 네트워크를 결합하면 어떤 사업이 가능할지에 대해 논의 중임.</p>
+</section>
+
+<section class="sec" id="s8" data-spy>
+  <div class="sec-head"><span class="sec-num">08</span><h2>현재 우리가 고민하고 있는 것</h2></div>
+  <p id="s8-q" data-spy>현재 우리가 고민하고 있는 것은 크게 세 가지임.</p>
+  <div class="fig qs">
+    <div class="card qcard"><div class="k">QUESTION 01 · PRODUCT</div><div class="t">우리가 무엇을 팔 것인가?</div><p>우리가 가지고 있는 엔지니어링 역량을 고객이 구매할 수 있는 어떤 형태의 상품이나 서비스로 만들어야 할 것인가?</p></div>
+    <div class="card qcard"><div class="k">QUESTION 02 · COUNTERPART</div><div class="t">우리의 카운터파트는 누구인가?</div><p>어떤 유형의 기업이나 사업자가 우리 같은 팀을 필요로 할 것인가?</p><p>성현시스템이나 이노트리, 도산과 같은 유형의 기업들이 있을 수도 있고, 우리가 아직 생각하지 못한 전혀 다른 유형의 고객들이 있을 수도 있음.</p></div>
+    <div class="card qcard"><div class="k">QUESTION 03 · CUSTOMER NEEDS</div><div class="t">그들은 실제로 무엇을 구매하고 싶어 하는가?</div><p>우리가 기술적으로 해줄 수 있는 일과 고객이 실제로 돈을 내고 구매하고 싶어 하는 것은 다를 수 있음.</p><p>고객은 어떤 문제를 해결하기 위해 돈을 지불할 의향이 있는가?</p></div>
+  </div>
+
+  <h3 id="s8-4" data-spy><span class="sn">8-4.</span>작은 유상 프로젝트부터 시작하는 사업 전략</h3>
+  <p>우리가 처음부터 거창한 플랫폼이나 대규모 AX 사업을 하겠다는 것은 아님.</p>
+  <p>실제 기업들을 많이 만나면서 그들이 가지고 있는 니즈를 파악하고, 작은 유상 프로젝트라도 하나씩 수주하면서 우리가 판매할 수 있는 것들을 구체화하고자 함.</p>
+  <p>그 과정에서 레퍼런스도 만들고, 반복적으로 발견되는 니즈가 있다면 그것을 좀 더 체계적으로 상품화할 수도 있을 것이라고 생각함.</p>
+  <div class="card vflow fig" id="fig-vflow">
+    <div class="st">다양한 기업과의 미팅</div>
+    <div class="arrow"><svg><use href="#i-down"/></svg></div>
+    <div class="st">실제 고객 니즈 발견</div>
+    <div class="arrow"><svg><use href="#i-down"/></svg></div>
+    <div class="st">구체적인 기술적 제안</div>
+    <div class="arrow"><svg><use href="#i-down"/></svg></div>
+    <div class="st">작은 유상 프로젝트 수주</div>
+    <div class="arrow"><svg><use href="#i-down"/></svg></div>
+    <div class="st">레퍼런스 확보</div>
+    <div class="arrow"><svg><use href="#i-down"/></svg></div>
+    <div class="st">반복되는 니즈의 상품화</div>
+  </div>
+
+  <h3 id="s8-5" data-spy><span class="sn">8-5.</span>우리의 현재 상황과 사업적 과제</h3>
+  <p class="strong">우리가 기술적으로 어떤 일까지 할 수 있는지는 잘 알고 있음.</p>
+  <p class="strong">그런데 그 역량을 어떤 상품으로 만들어서 누구에게 판매하는 것이 가장 좋은지는 이제 본격적으로 고민하기 시작했음.</p>
+</section>
+
+<section class="sec" id="s9" data-spy>
+  <div class="sec-head"><span class="sec-num">09</span><h2>이인기 대표님과 논의하고 싶은 이야기</h2></div>
+
+  <h3 id="s9-1" data-spy><span class="sn">9-1.</span>기술적·사업적 경험을 가진 분의 관점</h3>
+  <p>이인기 대표님은 오랫동안 기술적인 영역에서도 일을 해왔고, 기업 IT 사업 자체에 대한 경험도 많음.</p>
+  <p>우리가 어떤 종류의 엔지니어링을 해왔는지에 대해서도 이해할 수 있을 것이고, 동시에 기업들이 실제로 어떤 기술에 돈을 지불하는지에 대해서도 우리와는 다른 경험과 관점을 가지고 있을 것이라고 생각함.</p>
+
+  <h3 id="s9-2" data-spy><span class="sn">9-2.</span>우리 같은 엔지니어링 팀의 사업적 가능성</h3>
+  <p>우리 같은 배경과 역량을 가진 팀을 보았을 때 어떤 사업적 가능성이 보이는지 궁금함.</p>
+  <p>우리가 지금 생각하고 있는 시장 외에도 이런 팀을 필요로 하는 기업이나 사업자가 있을 수 있고, 우리가 아직 생각하지 못한 형태의 사업도 있을 것이라고 생각함.</p>
+
+  <h3 id="s9-3" data-spy><span class="sn">9-3.</span>함께 논의하고 싶은 사항</h3>
+  <div class="card disc fig">
+    <div class="it"><span class="num">1</span><div><div class="t">무엇을 상품화하면 좋을 것인가?</div><div class="s">우리가 가지고 있는 엔지니어링 역량 중 사업적으로 가치가 높을 것으로 보이는 영역은 무엇인가?</div></div></div>
+    <div class="it"><span class="num">2</span><div><div class="t">어떤 기업들을 만나보면 좋을 것인가?</div><div class="s">우리 같은 엔지니어링 팀을 필요로 할 만한 기업이나 사업자는 누구인가?</div></div></div>
+    <div class="it"><span class="num">3</span><div><div class="t">그 기업들은 실제로 어떤 니즈를 가지고 있을 것인가?</div><div class="s">기업들이 실제로 돈을 내고 구매할 만한 기술적 해결 방법은 무엇인가?</div></div></div>
+    <div class="it"><span class="num">4</span><div><div class="t">어떤 형태의 사업 구조가 가능할 것인가?</div><div class="s">기술사업 파트너십, 프로젝트 수주, 공동 사업 등 우리가 고려해 볼 수 있는 사업 방식은 무엇인가?</div></div></div>
+  </div>
+  <p class="closing">이러한 부분에 대해 이인기 대표님의 경험과 관점에서 여러 가지 이야기를 나누어 보고자 함.</p>
+
+  <div class="foot">NORBIT · ENGINEERING CAPABILITIES &amp; BUSINESS DIRECTION</div>
+</section>
+
+</div>
+</main>
+
+<script>
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+  var map = {};
+  links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+  var targets = Array.prototype.slice.call(document.querySelectorAll('[data-spy]')).filter(function(el){ return map[el.id]; });
+  var btn = document.querySelector('.toc-btn');
+  var closeBtn = document.querySelector('.side-close');
+  var scrim = document.getElementById('scrim');
+  var sb = document.querySelector('.sidebar');
+  var mbSec = document.getElementById('mbSec');
+  var mbSub = document.getElementById('mbSub');
+  var mbProg = document.getElementById('mbProg');
+  var mq = window.matchMedia('(max-width:1000px)');
+  var tops = Array.prototype.slice.call(document.querySelectorAll('#toc > li'));
+  document.querySelectorAll('#toc .l2').forEach(function(a){
+    var m = a.textContent.match(/^(\d+-\d+\.|[①②③④])\s*([\s\S]*)$/);
+    if (m) { a.textContent = ''; var k = document.createElement('span'); k.className = 'k'; k.textContent = m[1]; var t = document.createElement('span'); t.textContent = m[2]; a.appendChild(k); a.appendChild(t); }
+  });
+  tops.forEach(function(li){
+    if (li.querySelector('ul')) { li.classList.add('has-sub'); var c = document.createElement('span'); c.className = 'chev'; li.querySelector('.l1').appendChild(c); }
+  });
+  function setNav(open){
+    document.body.classList.toggle('nav-open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) {
+      tops.forEach(function(li){ li.classList.toggle('expanded', li.classList.contains('open') && li.classList.contains('has-sub')); });
+      var a = sb.querySelector('.l2.active') || sb.querySelector('.l1.active');
+      sb.scrollTop = 0; if (a && a.getBoundingClientRect().bottom > window.innerHeight - 60) sb.scrollTop = a.getBoundingClientRect().top - sb.getBoundingClientRect().top - 200;
+    }
+  }
+  btn.addEventListener('click', function(){ setNav(!document.body.classList.contains('nav-open')); });
+  closeBtn.addEventListener('click', function(){ setNav(false); });
+  scrim.addEventListener('click', function(){ setNav(false); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') setNav(false); });
+  links.forEach(function(a){
+    a.addEventListener('click', function(e){
+      var li = a.closest('#toc > li');
+      if (mq.matches && a.classList.contains('l1') && li.classList.contains('has-sub')) {
+        e.preventDefault();
+        var willOpen = !li.classList.contains('expanded');
+        tops.forEach(function(x){ x.classList.remove('expanded'); });
+        if (willOpen) li.classList.add('expanded');
+        return;
+      }
+      setNav(false);
+    });
+  });
+  function update(){
+    var y = window.scrollY + 120, c = null;
+    targets.forEach(function(el){ if (el.getBoundingClientRect().top + window.scrollY <= y) c = el; });
+    if (!c) c = targets[0];
+    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) c = targets[targets.length - 1];
+    links.forEach(function(a){ a.classList.remove('active'); });
+    tops.forEach(function(li){ li.classList.remove('open'); });
+    var a = map[c.id];
+    a.classList.add('active');
+    var top = a.closest('#toc > li');
+    var l1 = top.querySelector('.l1');
+    top.classList.add('open'); l1.classList.add('active');
+    var n = l1.querySelector('.n').textContent, t = l1.children[1].textContent;
+    if (a.classList.contains('l2')) { mbSec.textContent = n + '  ' + t; var ks = a.querySelector('.k'); mbSub.textContent = ks ? ks.textContent + ' ' + ks.nextSibling.textContent : a.textContent; }
+    else { mbSec.textContent = 'NORBIT'; mbSub.textContent = n + '  ' + t; }
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    mbProg.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+    if (!mq.matches) {
+      var r = a.getBoundingClientRect();
+      if (r.top < 80 || r.bottom > window.innerHeight - 40) sb.scrollTop += r.top - window.innerHeight / 2;
+    }
+  }
+  window.addEventListener('scroll', update, {passive:true});
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
+</body>
+</html>
