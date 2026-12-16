@@ -673,6 +673,19 @@ section.sec>p.center{margin-left:0}
   .ck{font-size:12px;padding:3px 10px}
   .ck small{font-size:10.5px}
 }
+.panel .cd .pa{display:flex;align-items:baseline;gap:8px;margin-top:8px;font-size:13px;line-height:1.55;color:var(--body);word-break:keep-all;overflow-wrap:break-word}
+.panel .cd .pa:not(.nb){border-top:1px solid var(--line);padding-top:9px}
+.panel .cd .pa+.pa.nb{margin-top:5px}
+.panel .cd .pa .pl{flex:none;font-size:11px;font-weight:700;line-height:1.6;padding:0 8px;border-radius:999px;background:var(--line);color:var(--body);white-space:nowrap}
+.panel .cd .pa.nb .pl{background:var(--soft);color:var(--accent)}
+.panel .cd .pa .pt2{min-width:0}
+@media (max-width:680px){
+  .panel .g2.pmap .grp{grid-template-columns:minmax(0,1fr)}
+  .panel .g2.pmap .cd{word-break:keep-all;overflow-wrap:break-word}
+  .panel .g2.pmap .cd>.pa{order:1;flex-basis:100%}
+  .panel .cd .pa{font-size:12px;gap:6px}
+  .panel .cd .pa .pl{font-size:10px;padding:0 7px}
+}
 </style>
 </head>
 <body>
@@ -731,10 +744,7 @@ section.sec>p.center{margin-left:0}
         <li><a class="l2" href="#s7-5">7-5. 대기업 밖에서도 처리되어야 할 수요 — 중소·중견기업의 전문 AX 수요</a></li>
         <li><a class="l2" href="#s7-6">7-6. 중소·중견기업에 적합한 AX 사업 모델의 가능성</a></li>
       </ul></li>
-    <li><a class="l1" href="#s8"><span class="n">08</span><span>오늘 논의를 통해 확장된 사업 기회의 전체 지도</span></a>
-      <ul>
-        <li><a class="l2" href="#s8-t">사업 파트너 유형별 협력 가능성</a></li>
-      </ul></li>
+    <li><a class="l1" href="#s8"><span class="n">08</span><span>오늘 논의를 통해 확장된 사업 기회의 전체 지도</span></a></li>
     <li><a class="l1" href="#s9"><span class="n">09</span><span>이연수 대표님과의 협력 및 향후 추진 방향</span></a>
       <ul>
         <li><a class="l2" href="#s9-1">9-1. 상호 보완적인 사업 역량의 결합</a></li>
@@ -1087,24 +1097,14 @@ section.sec>p.center{margin-left:0}
 <p class="center lt">비즈니스 문제 정의 · AI 기술 컨설팅 · 시스템 엔지니어링</p>
 <p class="trk"><b>TRACK A. 사업 파트너를 통한 시장 진입</b></p>
 <p>이미 사업적 기반과 AI 추진 니즈가 있으나, 엔지니어링 파트너가 필요한 기업</p>
-<div class="g2 pmap fig"><div class="grp old"><div class="cd"><span class="ind tg">기존 제품 보유 IT 기업</span><b>기존 제품 보유 기업</b><br/><span class="ds">성현시스템 · AI 기반 제품 고도화</span><br/><span class="pill">기존</span></div><div class="cd"><span class="ind tg">IT 전문 SI 기업</span><b>IT·데이터 기술기업</b><br/><span class="ds">이노트리 · AI 신사업 공동 추진</span><br/><span class="pill">기존</span></div><div class="cd"><span class="ind tg dist">AX 영업 · 비IT 기업</span><b>AX 사업 추진 기업</b><br/><span class="ds">도산 · 전문 엔지니어링 협력</span><br/><span class="pill">기존</span></div></div><div class="grp nw"><div class="cd"><b>컨설팅펌</b><br/><span class="ds">삼정 · 한영 · 삼일 · 기술 컨설팅 및 구축 파트너</span><br/><span class="pill new">신규</span></div><div class="cd"><b>VC · PE · 자산운용사</b><br/><span class="ds">다수의 투자기업 보유 · 투자기업 AX 및 기업가치 제고</span><br/><span class="pill new">신규</span></div></div></div>
+<div class="g2 pmap fig"><div class="grp old"><div class="cd"><span class="ind tg">기존 제품 보유 IT 기업</span><b>기존 제품 보유 기업</b><br/><span class="ds">성현시스템</span><br/><span class="pill">기존</span><div class="pa"><span class="pl">파트너 보유</span><span class="pt2">제품, 도메인 전문성, 고객 기반</span></div><div class="pa nb"><span class="pl">NORBIT 제공</span><span class="pt2">AI 기술 전략, 연구개발 및 제품 고도화</span></div></div><div class="cd"><span class="ind tg">IT 전문 SI 기업</span><b>IT·데이터 기술기업</b><br/><span class="ds">이노트리</span><br/><span class="pill">기존</span><div class="pa"><span class="pl">파트너 보유</span><span class="pt2">기존 기술조직, 인프라 사업, 고객 기반</span></div><div class="pa nb"><span class="pl">NORBIT 제공</span><span class="pt2">AI 에이전트 신사업 및 전문 엔지니어링</span></div></div><div class="cd"><span class="ind tg dist">AX 영업 · 비IT 기업</span><b>AX 사업 추진 기업</b><br/><span class="ds">도산</span><br/><span class="pill">기존</span><div class="pa"><span class="pl">파트너 보유</span><span class="pt2">사업 기획, 영업력, 경영진 네트워크</span></div><div class="pa nb"><span class="pl">NORBIT 제공</span><span class="pt2">실제 기술적 해결 방법 설계 및 시스템 구축</span></div></div></div><div class="grp nw"><div class="cd"><b>컨설팅펌</b><br/><span class="ds">삼정 · 한영 · 삼일</span><br/><span class="pill new">신규</span><div class="pa"><span class="pl">파트너 보유</span><span class="pt2">브랜드, 컨설팅 역량, 기업 고객</span></div><div class="pa nb"><span class="pl">NORBIT 제공</span><span class="pt2">전문 기술 컨설팅 및 시스템 엔지니어링</span></div></div><div class="cd"><b>VC · PE · 자산운용사</b><br/><span class="pill new">신규</span><div class="pa"><span class="pl">파트너 보유</span><span class="pt2">다수의 투자기업, 투자금, 기업가치 제고 니즈</span></div><div class="pa nb"><span class="pl">NORBIT 제공</span><span class="pt2">투자기업의 AX 및 사업 경쟁력 강화</span></div></div></div></div>
 <p class="trk"><b>TRACK B. 수요기업 직접 접근을 통한 시장 진입</b></p>
-<div class="cd"><b>중소·중견기업 및 상장 중소기업</b><br/>기업별 AX 니즈 발굴, 핵심 도메인에 대한 맞춤형 기술 컨설팅 및 시스템 구축<br/>새로운 니즈 및 전문 AX 공급 공백 검증</div>
+<div class="cd tb"><b>중소·중견기업 및 상장 중소기업</b><br/>기업별 AX 니즈 발굴, 핵심 도메인에 대한 맞춤형 기술 컨설팅 및 시스템 구축<br/>새로운 니즈 및 전문 AX 공급 공백 검증<div class="pa"><span class="pl">파트너 보유</span><span class="pt2">기존 사업, 업무 시스템, 데이터</span></div><div class="pa nb"><span class="pl">NORBIT 제공</span><span class="pt2">핵심 사업 문제에 대한 맞춤형 AX</span></div></div>
 <div class="mg pm cv" aria-hidden="true"><i></i></div>
 <p class="center">유상 프로젝트 · 레퍼런스 · 시장 이해 · 기술 자산 확보</p>
 <p class="center">검증된 니치 마켓을 기반으로 주력 사업 및 솔루션 구체화</p>
 </div>
 
-  <h3 data-spy="" id="s8-t">사업 파트너 유형별 협력 가능성</h3>
-  <div class="tbl fig"><table class="cmp">
-<tr><th>파트너 유형</th><th>파트너가 보유한 자산</th><th>NORBIT이 제공할 수 있는 역량</th></tr>
-<tr><td>기존 제품기업</td><td>제품, 도메인 전문성, 고객 기반</td><td>AI 기술 전략, 연구개발 및 제품 고도화</td></tr>
-<tr><td>IT·데이터 기업</td><td>기존 기술조직, 인프라 사업, 고객 기반</td><td>AI 에이전트 신사업 및 전문 엔지니어링</td></tr>
-<tr><td>AX 사업자</td><td>사업 기획, 영업력, 경영진 네트워크</td><td>실제 기술적 해결 방법 설계 및 시스템 구축</td></tr>
-<tr><td>컨설팅펌</td><td>브랜드, 컨설팅 역량, 기업 고객</td><td>전문 기술 컨설팅 및 시스템 엔지니어링</td></tr>
-<tr><td>VC·PE</td><td>투자기업, 투자금, 기업가치 제고 니즈</td><td>투자기업의 AX 및 사업 경쟁력 강화</td></tr>
-<tr><td>일반 수요기업</td><td>기존 사업, 업무 시스템, 데이터</td><td>핵심 사업 문제에 대한 맞춤형 AX</td></tr>
-</table></div>
 </section>
 
 <section class="sec" id="s9" data-spy>
