@@ -457,7 +457,7 @@ section.sec>p.center{margin-left:0}
 .vsb::after{content:"VS"}
 @media (max-width:680px){
   section.sec>.vs2,section.sec>.cmp3{margin-left:0}
-  section.sec>.vs2,section.sec>.cmp3{margin-left:0}
+  .cmp3>.cd>h4 span.pur{font-size:13.5px;line-height:1.4;margin-top:4px}
   section.sec>.rel{margin-left:0}
   .card.panel .rel{grid-template-columns:minmax(0,1fr) 32px minmax(0,1fr);padding:12px 10px}
   .card.panel .rel>.cd{padding:9px 7px;word-break:normal;overflow-wrap:anywhere}
@@ -571,7 +571,92 @@ section.sec>p.center{margin-left:0}
 .rel>.bf p b{color:var(--navy);font-size:15px}
 .rel>.bf.rl-a{grid-row:6}
 .rel>.bf.rl-b{grid-row:6}
+.cmp3>.cd>h4{font-size:14px}
+.cmp3>.cd>h4 .pur{display:block;margin-top:4px;font-weight:900;font-size:20px;line-height:1.4;letter-spacing:-.03em;color:#fde68a}
 @media print{.rel,.vsx,.vs2,.cmp3{break-inside:avoid;page-break-inside:avoid}}
+
+.vs2,.vsx{grid-template-columns:minmax(0,1fr) 6px minmax(0,1fr)}
+.vs2>.vsb,.vsx>.vsb{position:relative;z-index:2;box-shadow:0 0 0 4px #fff,0 4px 14px rgba(15,23,42,.28)}
+.vs2>.cd:first-child,.vsx>.cd:first-child{padding-right:36px}
+.vs2>.cd:last-child,.vsx>.cd:last-child{padding-left:36px}
+@media (max-width:680px){
+  .vs2,.vsx{grid-template-columns:minmax(0,1fr) 4px minmax(0,1fr)}
+  .vs2>.vsb,.vsx>.vsb{box-shadow:0 0 0 3px #fff,0 3px 10px rgba(15,23,42,.28)}
+  section.sec .vs2>.cd:first-child,section.sec .vsx>.cd:first-child{padding-right:20px}
+  section.sec .vs2>.cd:last-child,section.sec .vsx>.cd:last-child{padding-left:20px}
+  section.sec .cmp3{display:block;position:relative;border:0;border-radius:0;overflow:visible;background:none;padding-left:26px}
+  section.sec .cmp3::before{content:"";position:absolute;left:9px;top:24px;bottom:24px;width:2px;background:linear-gradient(var(--accent),var(--navy));border-radius:1px}
+  section.sec .cmp3>.cd{display:block;position:relative;border:1px solid var(--line);border-radius:12px;overflow:visible;background:#fff;margin:0 0 12px;font-size:14px;line-height:1.65;box-shadow:0 2px 8px rgba(15,23,42,.06)}
+  section.sec .cmp3>.cd:last-child{margin-bottom:0}
+  section.sec .cmp3>.cd+.cd{border-left:1px solid var(--line)}
+  section.sec .cmp3>.cd::before{content:"";position:absolute;left:-23px;top:18px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--accent);box-sizing:border-box}
+  section.sec .cmp3>.cd>.k{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;border-radius:11px 11px 0 0;padding:12px 14px 0;font-size:11px;letter-spacing:.06em;color:#8ea7ff}
+  section.sec .cmp3 .tn{font-size:30px;font-weight:900;line-height:1;letter-spacing:-.02em;color:#fff;margin-left:2px}
+  section.sec .cmp3 .ind{margin-left:auto;font-size:11.5px;padding:3px 12px}
+  section.sec .cmp3>.cd>h4{padding:8px 14px 12px;font-size:13.5px;line-height:1.35}
+  section.sec .cmp3>.cd>h4 span.pur{font-size:17px;font-weight:900;line-height:1.4;margin-top:3px}
+  section.sec .cmp3>.cd>p{padding:10px 14px;font-size:13.5px;line-height:1.65;background:#fff;border-top:1px solid var(--line-2)}
+  section.sec .cmp3>.cd>p:nth-of-type(1){background:var(--panel)}
+  section.sec .cmp3>.cd>.ft{padding:10px 14px;font-size:13px;border-radius:0 0 11px 11px}
+}
+.panel .cd>.ind.tg{display:inline-flex;margin:0 0 8px;font-size:12.5px;padding:3px 13px;background:var(--accent);color:#fff;box-shadow:none}
+.panel .cd>.ind.tg.dist{background:#fde68a;color:#78350f}
+@media (max-width:680px){.panel .cd>.ind.tg{font-size:11.5px;padding:2px 11px;margin-bottom:6px}}
+.pm{display:none}
+.grp{display:contents}
+.brc{display:contents}
+.panel>.band2>p{color:var(--ink)}
+.panel>.band2:last-child>p:last-child{margin-bottom:0}
+.panel .g2 .cd>.ind.tg{display:inline-flex}
+@media (max-width:680px){
+  section.sec .pm{display:block}
+  section.sec .g2.pr,section.sec .g2.pr2,.panel .g2.pr{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);gap:0;align-items:stretch}
+  section.sec .g2.pr2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+  section.sec .g2.pr>.cd:first-child{grid-column:1}
+  section.sec .g2.pr>.cd:last-child{grid-column:3}
+  section.sec .g2.pr>.cd,section.sec .g2.pr2>.cd{padding:10px 9px 9px;font-size:12px;line-height:1.5;word-break:normal;overflow-wrap:anywhere}
+  section.sec .g2.pr .cd h4,section.sec .g2.pr2 .cd h4{font-size:13.5px;line-height:1.35;margin-bottom:4px}
+  section.sec .g2.pr .cd .k,section.sec .g2.pr2 .cd .k{font-size:10px}
+  section.sec .g2.pr .cd p,section.sec .g2.pr2 .cd p{font-size:12px;margin-bottom:5px}
+  section.sec .g2.pr .cd ul.list li{font-size:11.5px;padding-left:9px;line-height:1.45;margin-bottom:3px}
+  section.sec .g2.pr .cd ul.list li::before{left:1px;top:.62em;width:3px;height:3px}
+  section.sec .g2.pr .cd .ft{font-size:11.5px;margin-top:6px;padding-top:6px}
+  section.sec .g2.pr>.plb{display:flex;grid-column:2;grid-row:1;align-self:center;justify-self:center;width:28px;height:28px;position:relative;z-index:2;box-shadow:0 0 0 3px #fff,0 3px 10px rgba(15,23,42,.25)}
+  section.sec .g2.pr>.plb::after{font-size:18px}
+  section.sec>.g2.pr,section.sec>.g2.pr2,section.sec>.mg,section.sec>.band,section.sec>.g3.stp,section.sec>.brcap{margin-left:0}
+  section.sec .mg.pm{position:relative;height:30px;margin:2px 0 4px}
+  section.sec .mg.pm::before{left:calc((100% - 28px)/4);right:calc((100% - 28px)/4);height:13px}
+  section.sec .mg.pm i{top:13px}
+  p.center.band{background:var(--navy);color:#fff;border-radius:10px;padding:10px 12px;font-size:13.5px;box-shadow:0 6px 18px rgba(30,58,138,.22)}
+  .band2{background:var(--navy);border-radius:10px;padding:9px 12px;box-shadow:0 6px 18px rgba(30,58,138,.22)}
+  .band2 p.center{color:#fff;margin:0;font-size:14px}
+  .band2 p.center.lt{color:#c7d2fe!important;font-size:12px;font-weight:500!important}
+  section.sec .g2.pr2 .cd p.yr{margin:6px 0 2px}
+  section.sec .g2.pr2 .cd p.yr b{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;padding:1px 10px;font-size:11.5px;line-height:1.6}
+  section.sec .g2.pr2 .cd p{margin-bottom:3px}
+  section.sec .g2.pr>.par{display:flex;grid-column:2;grid-row:1;align-self:center;justify-self:center;gap:4px;width:14px;height:44px}
+  section.sec .g2.pr>.par::before,section.sec .g2.pr>.par::after{content:"";flex:1;border-radius:2px;background:var(--accent)}
+  section.sec .g3.stp{display:block;margin-bottom:0}
+  section.sec .g3.stp .sar{display:block;width:0;height:0;margin:5px auto;border-left:9px solid transparent;border-right:9px solid transparent;border-top:11px solid var(--accent)}
+  section.sec .g3.stp>.cd{margin:0}
+  section.sec .g3.stp .brc{display:block;margin-top:0;border-left:4px solid var(--accent);border-radius:4px 0 0 0;padding-left:10px}
+  section.sec .g3.stp .brc>.cd{margin:0}
+  section.sec>p.center.brcap{margin:0 0 12px;border-left:4px solid var(--accent);border-radius:0 0 0 4px;padding:8px 10px 4px 14px;text-align:left;font-size:13px;color:var(--accent)}
+  section.sec .g3.stp+p.center.brcap{margin-top:0}
+  .panel p.trk{position:relative;padding-left:12px;margin-top:12px}
+  .panel p.trk::before{content:"";position:absolute;left:0;top:3px;bottom:3px;width:4px;border-radius:2px;background:var(--accent)}
+  .panel .g2.pmap{display:block}
+  .panel .g2.pmap .grp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;padding:8px;border-radius:10px;margin:0 0 8px}
+  .panel .g2.pmap .grp.old{background:#e8edf5}
+  .panel .g2.pmap .grp.nw{background:var(--soft)}
+  .panel .g2.pmap .cd{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;padding:8px 8px;font-size:11.5px;line-height:1.45;word-break:normal;overflow-wrap:anywhere}
+  .panel .g2.pmap .cd br{display:none}
+  .panel .g2.pmap .cd>.ind.tg{order:-3;max-width:100%;white-space:nowrap;font-size:10px;padding:1px 8px;margin-bottom:5px;line-height:1.45}
+  .panel .g2.pmap .cd>b{order:-2;display:inline;font-size:12.5px;margin:0}
+  .panel .g2.pmap .cd>.pill{order:-1;margin:0;font-size:10px;padding:0 6px}
+  .panel .g2.pmap .cd>.ds{order:0;flex-basis:100%;margin-top:3px;color:var(--body)}
+  .panel .mg.pm.cv{margin:6px 0}
+}
 </style>
 </head>
 <body>
@@ -739,14 +824,14 @@ section.sec>p.center{margin-left:0}
 
   <h3 data-spy="" id="s2-2"><span class="sn">2-2.</span>이러한 시장에 주목하게 된 이유 — 최근 만난 세 기업</h3>
   <p>NORBIT은 본격적인 영업 활동을 하지 않았음에도 불구하고, 매우 제한적인 네트워크 안에서 서로 다른 세 가지 유형의 사업적 니즈를 발견했음.</p>
-  <div class="cmp3 fig"><div class="cd"><div class="k">TYPE 01<span class="ind">IT 회사</span></div><h4>성현시스템 — 기존 제품의 AI 고도화</h4>
+  <div class="cmp3 fig"><div class="cd"><div class="k">TYPE <span class="tn">01</span><span class="ind">기존 제품 보유 IT 기업</span></div><h4>성현시스템 <span class="pur">— 기존 제품의 AI 고도화</span></h4>
 <p>기존 보안·출입관제 제품과 고객 기반을 보유하고 있으나, 향후 제품 경쟁력 확보를 위해 AI 기술을 적용해야 하는 기업.</p>
 <p>자체적으로 AI 기술 전략을 수립하고 연구개발 및 제품화를 추진할 수 있는 전문 역량이 부족하여 NORBIT과의 협력을 검토함.</p>
-<div class="ft">기존 제품·도메인 전문성 + NORBIT의 AI 기술 역량</div></div><div class="cd"><div class="k">TYPE 02<span class="ind">IT 회사</span></div><h4>이노트리 — 기존 IT·데이터 기업의 AI 신사업</h4>
+<div class="ft">기존 제품·도메인 전문성 + NORBIT의 AI 기술 역량</div></div><div class="cd"><div class="k">TYPE <span class="tn">02</span><span class="ind">IT 전문 SI 기업</span></div><h4>이노트리 <span class="pur">— 기존 IT·데이터 기업의 AI 신사업</span></h4>
 <p>데이터 인프라 사업과 자체 기술조직, 고객 기반을 보유하고 있으나 향후 새로운 성장동력으로 AI 에이전트 사업을 추진하고자 하는 기업.</p>
 <p>금융권의 상품 판매 및 불완전판매 관리 등 기존 업무가 향후 에이전트 기반으로 변화할 것으로 보고, 이에 대응하기 위한 AI 신사업을 검토하고 있음.</p>
 <p>SDS급 AX를 추진하는 대기업 프로젝트에서 수주에 참여하는 병(丙) 위치의 기업으로, 이미 큰 규모의 자체 IT 기술조직을 보유하고 있음에도 불구하고 실제 AX 구축을 위한 전문 엔지니어링 파트너로서 NORBIT에 협력을 요청함.</p>
-<div class="ft">기존 IT 사업·고객 기반 + NORBIT의 AI 엔지니어링 역량</div></div><div class="cd"><div class="k">TYPE 03<span class="ind dist">유통사</span></div><h4>도산 — AX 사업자의 엔지니어링 수요</h4>
+<div class="ft">기존 IT 사업·고객 기반 + NORBIT의 AI 엔지니어링 역량</div></div><div class="cd"><div class="k">TYPE <span class="tn">03</span><span class="ind dist">AX 영업 · 비IT 기업</span></div><h4>도산 <span class="pur">— AX 사업자의 엔지니어링 수요</span></h4>
 <p>기업 경영진 네트워크와 영업력을 기반으로 AX 사업을 추진하고 있으며, 상당한 규모의 사업 물량을 확보했다고 설명했던 기업.</p>
 <p>그러나 NORBIT이 보기에는 공략하고자 하는 시장과 사업의 범위에 비해 실제 시스템 구축을 위한 엔지니어링 역량이 부족해 보였음.</p>
 <div class="ft">사업 기획·영업력 + NORBIT의 시스템 엔지니어링 역량</div></div></div>
@@ -790,7 +875,7 @@ section.sec>p.center{margin-left:0}
   <h3 data-spy="" id="s3-3"><span class="sn">3-3.</span>수요기업에 대한 직접적인 접근 역시 병행</h3>
   <p>이미 AI 사업 추진 의지가 있는 기업과의 기술 파트너십을 우선적으로 검토하되, 일반 수요기업을 직접 만나는 것을 배제할 이유는 없음.</p>
   <p>오히려 다양한 산업의 수요기업을 직접 만나야만 기존에 생각하지 못했던 새로운 니즈와 실제 구매 의사를 파악할 수 있음.</p>
-  <div class="g2 fig"><div class="cd"><div class="k">TRACK A</div><h4>사업 파트너 발굴</h4><p>이미 AI 사업 의지와 사업적 기반을 갖춘 기업에 전문 엔지니어링 역량 제공</p><div class="ft">기존 니즈를 활용한 사업화</div></div><div class="cd"><div class="k">TRACK B</div><h4>수요기업 직접 발굴</h4><p>다양한 산업의 기업을 직접 만나 실제 사업 문제와 구매 니즈 확인</p><div class="ft">새로운 니즈 및 상품 기회 발굴</div></div></div>
+  <div class="g2 pr fig"><div class="cd"><div class="k">TRACK A</div><h4>사업 파트너 발굴</h4><p>이미 AI 사업 의지와 사업적 기반을 갖춘 기업에 전문 엔지니어링 역량 제공</p><div class="ft">기존 니즈를 활용한 사업화</div></div><span class="par pm" aria-hidden="true"></span><div class="cd"><div class="k">TRACK B</div><h4>수요기업 직접 발굴</h4><p>다양한 산업의 기업을 직접 만나 실제 사업 문제와 구매 니즈 확인</p><div class="ft">새로운 니즈 및 상품 기회 발굴</div></div></div>
   <p>두 가지 접근을 병행하면서 실제 시장의 반응을 통해 우선순위를 결정하고자 함.</p>
 </section>
 
@@ -807,8 +892,8 @@ section.sec>p.center{margin-left:0}
 
   <h3 data-spy="" id="s4-2"><span class="sn">4-2.</span>AX 컨설팅 사업의 세 단계와 NORBIT의 역할</h3>
   <p>이지현은 AX 컨설팅 사업을 크게 다음의 세 단계로 구분할 수 있다는 의견을 제시함.</p>
-  <div class="g3 fig"><div class="cd muted"><div class="k">01</div><h4>일반 컨설팅</h4><p>AI 기술에 대한 이해와 활용 방향을 제시하는 교육에 준하는 컨설팅</p><div class="ft">일반적인 AI 전문지식으로도 일정 수준 수행 가능</div></div><div class="cd hl"><div class="k">02</div><h4>테일러링(Tailoring)</h4><p>해당 기업의 도메인과 실제 데이터를 깊숙이 들여다보고, 이를 반영하여 구체적인 기술적 해결 방법과 시스템을 설계하는 맞춤형 컨설팅</p><div class="ft">도메인 이해 및 상당한 수준의 엔지니어링 역량 필요</div></div><div class="cd hl"><div class="k">03</div><h4>실제 시스템 구축</h4><p>설계한 내용을 바탕으로 실제 AI 시스템을 개발하고 상용 환경에 구축하는 것</p><div class="ft">상용 시스템 설계·개발·구축 및 운영 경험 필요</div></div></div>
-  <p class="center">STEP 02~03. NORBIT의 전문성을 발휘할 수 있는 영역</p>
+  <div class="g3 stp fig"><div class="cd muted"><div class="k">01</div><h4>일반 컨설팅</h4><p>AI 기술에 대한 이해와 활용 방향을 제시하는 교육에 준하는 컨설팅</p><div class="ft">일반적인 AI 전문지식으로도 일정 수준 수행 가능</div></div><span class="sar pm" aria-hidden="true"></span><div class="brc"><div class="cd hl"><div class="k">02</div><h4>테일러링(Tailoring)</h4><p>해당 기업의 도메인과 실제 데이터를 깊숙이 들여다보고, 이를 반영하여 구체적인 기술적 해결 방법과 시스템을 설계하는 맞춤형 컨설팅</p><div class="ft">도메인 이해 및 상당한 수준의 엔지니어링 역량 필요</div></div><span class="sar pm" aria-hidden="true"></span><div class="cd hl"><div class="k">03</div><h4>실제 시스템 구축</h4><p>설계한 내용을 바탕으로 실제 AI 시스템을 개발하고 상용 환경에 구축하는 것</p><div class="ft">상용 시스템 설계·개발·구축 및 운영 경험 필요</div></div></div></div>
+  <p class="center brcap">STEP 02~03. NORBIT의 전문성을 발휘할 수 있는 영역</p>
   <p>일반적인 AI 지식만으로도 ①번은 어느 정도 수행할 수 있으나, ②번부터는 상당한 수준의 시스템 엔지니어링 역량과 실제 상용 시스템 구축 경험이 있어야 제대로 수행할 수 있는 영역이라고 판단함.</p>
   <p>따라서 컨설팅펌이 단순히 AI 강사나 일반적인 AI 컨설턴트를 확보하는 것에서 나아가 전문 엔지니어링 파트너를 확보한다면, 기존 AX 컨설팅 사업의 깊이와 범위를 확대할 수 있을 것으로 생각함.</p>
   <p>반드시 실제 시스템 구축까지 수행하지 않더라도, 기존 컨설턴트와 함께 기업의 문제를 분석하고 기술적인 해결 방법을 제시하는 전문 파트너로 참여하는 방식도 가능함.</p>
@@ -877,8 +962,9 @@ section.sec>p.center{margin-left:0}
 <ul class="list"><li>왜 해당 사업을 추진해야 하는가?</li><li>얼마를 투자해야 하는가?</li><li>기업이 얻을 수 있는 베네핏은 무엇인가?</li><li>투자 대비 기대 수익(ROI)은 어느 정도인가?</li></ul>
 <p>그러나 기술인력은 자신의 기술적 전문영역에만 집중하는 경향이 있어, 이러한 비즈니스 관점의 커뮤니케이션이 원활하지 않다는 것임.</p></div>
   <p>이에 따라 전략 컨설턴트와 기술인력이 함께 프로젝트에 참여하는 구조로 사업을 수행하고 있다고 함.</p>
-  <div class="g2 fig"><div class="cd"><div class="k">전략 컨설턴트</div>비즈니스 문제 · 투자 타당성 · ROI · 경영진 커뮤니케이션</div><div class="cd"><div class="k">엔지니어</div>데이터 분석 · 기술적 해결 방법 · 시스템 구축</div></div>
-  <p class="center">두 전문영역을 결합한 AX 프로젝트</p>
+  <div class="g2 pr fig"><div class="cd"><div class="k">전략 컨설턴트</div>비즈니스 문제 · 투자 타당성 · ROI · 경영진 커뮤니케이션</div><span class="vsb plb pm" aria-hidden="true"></span><div class="cd"><div class="k">엔지니어</div>데이터 분석 · 기술적 해결 방법 · 시스템 구축</div></div>
+  <div class="mg pm" aria-hidden="true"><i></i></div>
+  <p class="center band">두 전문영역을 결합한 AX 프로젝트</p>
   <p>이는 비즈니스 문제 정의부터 기술적 해결 방법의 설계, 실제 시스템 구축 및 사업 성과 측정까지 경험해 온 NORBIT의 기존 엔지니어링 역량과 관련하여 주목할 만한 시장 정보임.</p>
   <p>NORBIT은 과거 기업 내부의 기술본부를 구축하고 운영하면서 단순히 정해진 개발 요구사항을 구현하는 것이 아니라, 비즈니스 목표를 달성하기 위해 어떤 기술적 문제를 해결하고 어떤 시스템을 구축해야 하는지부터 고민해 온 경험이 있음.</p>
   <p>다만 삼정 역시 이미 이러한 문제를 인식하고 전략 컨설턴트와 기술인력을 결합하는 사업 구조를 운영하고 있으므로, NORBIT이 추가적으로 제공할 수 있는 차별화된 역량이 무엇인지는 별도로 확인할 필요가 있음.</p>
@@ -917,14 +1003,14 @@ section.sec>p.center{margin-left:0}
   <h3 data-spy="" id="s7-1"><span class="sn">7-1.</span>대형 컨설팅펌의 AX 사업은 이미 상당 수준으로 진전되어 있음</h3>
   <p>두 관계자와의 통화 이후 삼정 KPMG 및 EY한영의 AI 전문 조직과 사업 현황에 대해 추가 조사를 진행함.</p>
   <p>대형 컨설팅펌들은 단순히 AI에 대한 교육이나 전략 컨설팅만 수행하는 것이 아니라, 자체 기술조직을 확보하고 실제 엔지니어링 영역까지 사업을 확대하고 있는 것으로 파악됨.</p>
-  <div class="g2 fig"><div class="cd"><h4>삼정 KPMG</h4><div class="k">AI Center</div>
-<p><b>2023년</b></p><p>AI센터 설립</p>
+  <div class="g2 pr2 fig"><div class="cd"><h4>삼정 KPMG</h4><div class="k">AI Center</div>
+<p class="yr"><b>2023년</b></p><p>AI센터 설립</p>
 <p><b>약 50명</b></p><p>2025년 공개자료 기준 AI센터 전담 인력</p>
 <p>엔지니어 25</p><p>컨설턴트 25</p>
 <p>자체 AI 에이전트 플랫폼</p><p><b>KAigen</b></p>
 <p>ERP · 경영정보 · 내부통제 등 다양한 업무 영역의 AI 에이전트 개발</p></div><div class="cd"><h4>EY한영</h4><div class="k">EY AI Center</div>
-<p><b>2020년</b></p><p>AI 전문 컨설팅 조직 설립</p>
-<p><b>2026년</b></p><p>전담 AI센터 출범</p>
+<p class="yr"><b>2020년</b></p><p>AI 전문 컨설팅 조직 설립</p>
+<p class="yr"><b>2026년</b></p><p>전담 AI센터 출범</p>
 <p>AI 엔지니어 영입 및 자체 연구개발 강화</p>
 <p>자체 엔지니어링 역량 확보</p>
 <p>AI 서비스 · Agent · Workflow · 데이터 연계 · 클라우드 및 온프레미스 구축</p></div></div>
@@ -949,9 +1035,10 @@ section.sec>p.center{margin-left:0}
   <div class="card panel fig">
 <p class="center">대기업의 전사 AX 추진</p>
 <p class="center lt">대규모 예산 및 전담 조직 확보</p>
-<div class="g2 fig"><div class="cd"><h4>대형 컨설팅펌</h4><p>삼정 · 한영 · 삼일 등</p><ul class="list"><li>AX 전략 수립</li><li>업무 프로세스 혁신</li><li>투자 타당성 및 과제 정의</li><li>기술 컨설팅</li></ul></div><div class="cd"><h4>대형 IT·SI 기업</h4><p>삼성SDS · LG CNS 등</p><ul class="list"><li>데이터 및 인프라 구축</li><li>기존 시스템 연계</li><li>AI 시스템 개발</li><li>전사적 구축 및 운영</li></ul></div></div>
-<p class="center">전사적인 AI Transformation</p>
-<p class="center lt">기존 ERP·DX 구축에 준하는 사업 구조</p>
+<div class="g2 pr fig"><div class="cd"><h4>대형 컨설팅펌</h4><p>삼정 · 한영 · 삼일 등</p><ul class="list"><li>AX 전략 수립</li><li>업무 프로세스 혁신</li><li>투자 타당성 및 과제 정의</li><li>기술 컨설팅</li></ul></div><span class="vsb plb pm" aria-hidden="true"></span><div class="cd"><h4>대형 IT·SI 기업</h4><p>삼성SDS · LG CNS 등</p><ul class="list"><li>데이터 및 인프라 구축</li><li>기존 시스템 연계</li><li>AI 시스템 개발</li><li>전사적 구축 및 운영</li></ul></div></div>
+<div class="mg pm" aria-hidden="true"><i></i></div>
+<div class="band2"><p class="center">전사적인 AI Transformation</p>
+<p class="center lt">기존 ERP·DX 구축에 준하는 사업 구조</p></div>
 </div>
   <p class="note">시장 구조에 대한 개념도이며, 실제 프로젝트별 사업자 역할 및 투자 규모는 상이할 수 있음.</p>
   <p>즉, 대규모 AX 투자가 가능한 기업의 경우 이미 수요가 형성되어 있으며, 이러한 수요에 대응하는 전문 공급자 역시 기존 대형 컨설팅펌과 IT 기업을 중심으로 형성되고 있는 것으로 보임.</p>
@@ -999,11 +1086,12 @@ section.sec>p.center{margin-left:0}
   <div class="card panel fig">
 <p class="center">NORBIT</p>
 <p class="center lt">비즈니스 문제 정의 · AI 기술 컨설팅 · 시스템 엔지니어링</p>
-<p><b>TRACK A. 사업 파트너를 통한 시장 진입</b></p>
-<p>이미 사업적 기반과 AI 추진 니즈를 보유한 기업</p>
-<div class="g2 fig"><div class="cd"><b>기존 제품 보유 기업</b><br/>성현시스템 · AI 기반 제품 고도화<br/><span class="pill">기존</span></div><div class="cd"><b>IT·데이터 기술기업</b><br/>이노트리 · AI 신사업 공동 추진<br/><span class="pill">기존</span></div><div class="cd"><b>AX 사업 추진 기업</b><br/>도산 · 전문 엔지니어링 협력<br/><span class="pill">기존</span></div><div class="cd"><b>컨설팅펌</b><br/>삼정 · 한영 · 삼일 · 기술 컨설팅 및 구축 파트너<br/><span class="pill new">신규</span></div><div class="cd"><b>VC · PE · 자산운용사</b><br/>다수의 투자기업 보유 · 투자기업 AX 및 기업가치 제고<br/><span class="pill new">신규</span></div></div>
-<p><b>TRACK B. 수요기업 직접 접근을 통한 시장 진입</b></p>
+<p class="trk"><b>TRACK A. 사업 파트너를 통한 시장 진입</b></p>
+<p>이미 사업적 기반과 AI 추진 니즈가 있으나, 엔지니어링 파트너가 필요한 기업</p>
+<div class="g2 pmap fig"><div class="grp old"><div class="cd"><span class="ind tg">기존 제품 보유 IT 기업</span><b>기존 제품 보유 기업</b><br/><span class="ds">성현시스템 · AI 기반 제품 고도화</span><br/><span class="pill">기존</span></div><div class="cd"><span class="ind tg">IT 전문 SI 기업</span><b>IT·데이터 기술기업</b><br/><span class="ds">이노트리 · AI 신사업 공동 추진</span><br/><span class="pill">기존</span></div><div class="cd"><span class="ind tg dist">AX 영업 · 비IT 기업</span><b>AX 사업 추진 기업</b><br/><span class="ds">도산 · 전문 엔지니어링 협력</span><br/><span class="pill">기존</span></div></div><div class="grp nw"><div class="cd"><b>컨설팅펌</b><br/><span class="ds">삼정 · 한영 · 삼일 · 기술 컨설팅 및 구축 파트너</span><br/><span class="pill new">신규</span></div><div class="cd"><b>VC · PE · 자산운용사</b><br/><span class="ds">다수의 투자기업 보유 · 투자기업 AX 및 기업가치 제고</span><br/><span class="pill new">신규</span></div></div></div>
+<p class="trk"><b>TRACK B. 수요기업 직접 접근을 통한 시장 진입</b></p>
 <div class="cd"><b>중소·중견기업 및 상장 중소기업</b><br/>기업별 AX 니즈 발굴, 핵심 도메인에 대한 맞춤형 기술 컨설팅 및 시스템 구축<br/>새로운 니즈 및 전문 AX 공급 공백 검증</div>
+<div class="mg pm cv" aria-hidden="true"><i></i></div>
 <p class="center">유상 프로젝트 · 레퍼런스 · 시장 이해 · 기술 자산 확보</p>
 <p class="center">검증된 니치 마켓을 기반으로 주력 사업 및 솔루션 구체화</p>
 </div>
@@ -1026,8 +1114,9 @@ section.sec>p.center{margin-left:0}
 
   <h3 data-spy="" id="s9-1"><span class="sn">9-1.</span>상호 보완적인 사업 역량의 결합</h3>
   <p>오늘 논의를 통해 이지현·최원조·이연수 세 사람의 역량을 결합했을 때의 사업적 가능성이 보다 구체화됨.</p>
-  <div class="g2 fig"><div class="cd"><h4>NORBIT</h4><p>이지현 · 최원조</p><p><b>기술사업 및 엔지니어링</b></p><ul class="list"><li>비즈니스 문제 정의</li><li>기술 컨설팅 및 솔루션 설계</li><li>AI·데이터·시스템 엔지니어링</li><li>상용 시스템 구축 및 운영</li></ul></div><div class="cd"><h4>이연수 대표님</h4><p><b>사업 개발 및 영업</b></p><ul class="list"><li>시장 접근 및 사업 구조 설계</li><li>다양한 산업의 비즈니스 네트워크</li><li>경영진 및 의사결정권자 접점</li><li>고객 니즈 및 사업성 판단</li><li>영업 및 사업 구조 설계</li></ul></div></div>
-  <p class="center">시장 기회 발굴부터 기술적 구현 및 사업화까지 연결</p>
+  <div class="g2 pr fig"><div class="cd"><h4>NORBIT</h4><p>이지현 · 최원조</p><p><b>기술사업 및 엔지니어링</b></p><ul class="list"><li>비즈니스 문제 정의</li><li>기술 컨설팅 및 솔루션 설계</li><li>AI·데이터·시스템 엔지니어링</li><li>상용 시스템 구축 및 운영</li></ul></div><span class="vsb plb pm" aria-hidden="true"></span><div class="cd"><h4>이연수 대표님</h4><p><b>사업 개발 및 영업</b></p><ul class="list"><li>시장 접근 및 사업 구조 설계</li><li>다양한 산업의 비즈니스 네트워크</li><li>경영진 및 의사결정권자 접점</li><li>고객 니즈 및 사업성 판단</li><li>영업 및 사업 구조 설계</li></ul></div></div>
+  <div class="mg pm" aria-hidden="true"><i></i></div>
+  <p class="center band">시장 기회 발굴부터 기술적 구현 및 사업화까지 연결</p>
   <p>NORBIT이 기존에 보유한 엔지니어링 역량을 사업화하는 과정에서 가장 부족했던 부분은 다양한 기업의 의사결정권자를 만나 실제 사업 기회를 발굴하고 영업하는 역량이었음.</p>
   <p>이연수 대표님께서도 단순한 자문이나 기업 소개를 넘어, 직접적인 네트워크 활용 및 영업 활동을 통해 함께 사업을 추진하는 방향에 대해 의견을 제시함.</p>
   <p>직접 기업을 소개하고 미팅을 추진하며, 계약이 성사되지 않더라도 해당 기업의 니즈를 파악하고 이를 바탕으로 사업 방향을 재구성하는 활동을 지속적으로 해보고자 한다는 취지임.</p>
