@@ -30,6 +30,9 @@ td.us{font-weight:700;color:#0f172a;background:#eef2ff}
 th.us{color:#1e3a8a;background:#dbe4ff}
 .note{margin-top:7px;font-size:12px;font-weight:700;color:#1e3a8a}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.three .box{padding:9px 11px;font-size:12px;line-height:1.5}
+.three .box span{display:block;margin-top:3px;color:#334155}
 .box{border:1px solid #cdd6e4;border-radius:8px;padding:11px 13px;font-size:12.5px;line-height:1.55}
 .box .k{font-size:10.5px;font-weight:800;color:#64748b;letter-spacing:.5px;margin-bottom:3px}
 .box strong{font-weight:800}
@@ -69,6 +72,7 @@ ol.q li:before{content:"Q" counter(q);position:absolute;left:0;top:7px;font-size
 .gs{display:flex;gap:10px;padding:6px 0;border-bottom:1px dashed #cdd6e4;font-size:12.5px;line-height:1.5}
 .gs:last-child{border-bottom:0}
 .gn{flex:none;background:#1e3a8a;color:#fff;font-size:11px;font-weight:800;border-radius:4px;padding:0 6px;height:19px;margin-top:1px}
+.gn.tong{background:#64748b}
 .gs small{color:#64748b;font-size:11.5px}
 .gm{color:#1e3a8a;font-weight:500;margin-top:1px}
 .say{margin-top:8px;background:#eef2ff;border-radius:8px;padding:9px 13px;font-size:12.5px;line-height:1.6}
@@ -149,11 +153,11 @@ table.cl td:last-child{width:9%;color:#1e3a8a;font-weight:800;text-align:center}
 <section class="page" id="front">
   <div class="top">
     <div class="brand">NORBIT<span>.</span></div>
-    <div class="side">고객의 불편한 문제를 듣고<br>푸는 방법을 찾아 직접 만드는 엔지니어링 팀</div>
+    <div class="side">대규모 데이터·AI 플랫폼<br>엔지니어링 팀</div>
   </div>
 
-  <p class="lead">NORBIT은<br><em>고객의 불편한 문제를 듣고, 푸는 방법을 찾아 직접 만드는 엔지니어링 팀</em>입니다.</p>
-  <p class="sub">문제가 주인공이고, AI는 그 문제를 푸는 도구입니다. 투자 유치가 아니라, 엔지니어링이 필요한 기업을 찾고 있습니다.</p>
+  <p class="lead">NORBIT은<br><em>대규모 데이터·AI 플랫폼을 처음부터 설계·구축·운영해 온 엔지니어링 팀</em>입니다.</p>
+  <p class="sub">단순한 AI 교육이나 도입 컨설팅을 넘어, 기업에 필요한 데이터 플랫폼·백엔드·인프라·AI 에이전트 같은 개별 시스템 구축은 물론, 새로운 기술사업을 위한 전체 플랫폼의 설계·개발·상용화까지 직접 수행합니다. 문제가 주인공이고, AI는 그 문제를 푸는 도구입니다.</p>
   <div class="how"><span class="k">일하는 방식</span>만나서 고민을 듣고, 다음 만남에는 그 문제를 어떻게 풀지 방법과 범위를 정리해 갑니다. 첫 만남은 영업이 아니라 고객의 이야기를 듣는 자리입니다.</div>
 
   <div class="sec">
@@ -170,10 +174,11 @@ table.cl td:last-child{width:9%;color:#1e3a8a;font-weight:800;text-align:center}
   </div>
 
   <div class="sec">
-    <div class="h"><b>2</b>일을 찾는 두 가지 길</div>
-    <div class="two">
-      <div class="box"><div class="k">길 하나</div><strong>SI 사업자를 통한 유상 프로젝트 발굴</strong><br>솔루션을 가진 SI 사업자의 고객에게 필요한 AI 기능을 NORBIT이 만들어 함께 공급합니다.</div>
-      <div class="box"><div class="k">길 둘</div><strong>독립적인 신규 고객 발굴 및 직접 영업</strong><br>반복 업무와 불편이 쌓인 기업을 직접 만나, 이야기를 듣고 풀 수 있는 문제를 찾습니다.</div>
+    <div class="h"><b>2</b>일을 찾는 세 가지 길</div>
+    <div class="three">
+      <div class="box"><div class="k">길 하나</div><strong>SI 사업자를 통한 유상 프로젝트 발굴</strong><span>고객에게 AI를 공급해야 하는 SI·컨설팅 회사의 엔지니어링 파트너가 됩니다.</span></div>
+      <div class="box"><div class="k">길 둘</div><strong>자기 제품에 AI가 절실한 회사</strong><span>제품을 계속 팔려면 AI를 붙여야 하는 회사에, 필요한 기능을 직접 만들어 붙입니다.</span></div>
+      <div class="box"><div class="k">길 셋</div><strong>내부 경쟁력을 위해 AI가 필요한 회사</strong><span>비용 절감과 업무 혁신이 필요한 제조·산업 기업의 일을 AI로 바꿉니다.</span></div>
     </div>
   </div>
 
@@ -211,11 +216,12 @@ table.cl td:last-child{width:9%;color:#1e3a8a;font-weight:800;text-align:center}
   </div>
 
   <div class="sec">
-    <div class="h"><b>1</b>찾아갈 곳 — 1차·2차·3차</div>
+    <div class="h"><b>1</b>찾아갈 곳 — 세 가지 길과 통로</div>
     <div class="go">
-      <div class="gs"><span class="gn">1차</span><div><b>SI 사업자, 그리고 자기 제품을 팔려면 AI가 붙어야 하는 회사</b><p class="gm">"요즘 제품에 AI 붙여 달라는 얘기 들어? 그럴 땐 어떻게 해?"</p></div></div>
-      <div class="gs"><span class="gn">2차</span><div><b>금융권 컨설팅 회사 중 AI 파트너가 직접 필요한 곳</b> <small>큰 회계법인처럼 조직을 직접 세우는 곳 말고, 그만한 조직이 없거나 프로젝트마다 엔지니어링 회사가 필요한 곳</small><p class="gm">"AI 프로젝트 할 때 엔지니어는 보통 어떻게 구해?"</p></div></div>
-      <div class="gs"><span class="gn">3차</span><div><b>VC·PE — 투자 받으러가 아니라, 소개 받으러</b> <small>포트폴리오 중 이런 엔지니어링 팀이 필요한 회사를 소개해 줄 수 있는 곳</small><p class="gm">"투자 얘기 아니고, 포트폴리오 중에 AI 붙일 손이 없는 회사 있으면 소개해 줘."</p></div></div>
+      <div class="gs"><span class="gn">길 1</span><div><b>SI 기업·SI 컨설팅 회사</b> <small>고객에게 AI를 공급하려면 엔지니어링 파트너가 필요한 곳. 솔루션 SI, 데이터 전문 SI, 회계·컨설팅 회사의 디지털 부문처럼 비슷한 회사가 많다</small><p class="gm">"AI 프로젝트 할 때 엔지니어는 보통 어떻게 구해?"</p></div></div>
+      <div class="gs"><span class="gn">길 2</span><div><b>자기 제품에 AI가 절실한 회사</b> <small>제품을 계속 팔려면 AI를 붙여야 하는데 만들 손이 없는 곳</small><p class="gm">"요즘 제품에 AI 붙여 달라는 얘기 들어? 그럴 땐 어떻게 해?"</p></div></div>
+      <div class="gs"><span class="gn">길 3</span><div><b>내부 경쟁력을 위해 AI가 필요한 회사</b> <small>제조·반도체처럼 비용 절감과 업무 혁신이 살길인 곳</small><p class="gm">"AI로 일하는 방식 바꿔 보려고 생각은 해 봤어? 어디서 막혀?"</p></div></div>
+      <div class="gs"><span class="gn tong">통로</span><div><b>VC·PE — 투자 받으러가 아니라, 소개 받으러</b> <small>포트폴리오 중 길 2·3에 해당하는 회사</small><p class="gm">"투자 얘기 아니고, 포트폴리오 중에 AI 붙일 손이 없는 회사 있으면 소개해 줘."</p></div></div>
     </div>
     <div class="say"><span>이 팀을 한 문장으로</span>"이지현 대표는 다운로드 1,900만, 한 해 거래액 5,000억 원짜리 쇼핑 플랫폼에서 데이터·AI를 맡은 본부장(임원)이었고, 최원조 이사는 그 본부의 엔지니어링 총괄이었어. 둘이 그 기술본부를 1명에서 48명까지 직접 꾸렸지. 거기서 받은 과제가 '트래픽은 많은데 왜 적자냐'였고, 그걸 데이터와 AI로 풀어낸 사람들이야."</div>
   </div>
@@ -286,12 +292,12 @@ table.cl td:last-child{width:9%;color:#1e3a8a;font-weight:800;text-align:center}
     <div class="h"><b>1</b>대표님이 돌린 통화, 한눈에</div>
     <table class="cl">
       <tr><th>누구</th><th>들은 말 (요지)</th><th>자리</th></tr>
-      <tr><td>대형 회계법인 부대표</td><td>AI 센터에 사람은 있지만, 시스템 구축은 IT 업체와 컨소시엄으로 한다</td><td>2차</td></tr>
-      <tr><td>회계법인 계열 컨설팅 임원</td><td>큰 곳은 협업으로 다 한다. 중소·중견은 할 여력이 없다</td><td>2차</td></tr>
-      <tr><td>제조 중견기업 대표</td><td>생각은 많은데 못 한다. 보안이 걸린다 — 1월에 젊은 엔지니어 만나 보기로</td><td>1차</td></tr>
-      <tr><td>AI 영상분석 기업 대표</td><td>컨설팅은 큰돈이 안 된다. 내 제품에 AI를 얹어 팔아야 한다</td><td>1차</td></tr>
-      <tr><td>PE 대표</td><td>VC 투자사는 여력이 없고, PE가 인수한 회사는 가능성 있다. 미팅 주선 제안</td><td>3차</td></tr>
-      <tr><td>VC 심사역</td><td>투자사에 권하진 않는다. 소개는 해 줄 수 있다</td><td>3차</td></tr>
+      <tr><td>대형 회계법인 부대표</td><td>AI 센터에 사람은 있지만, 시스템 구축은 IT 업체와 컨소시엄으로 한다</td><td>길 1</td></tr>
+      <tr><td>회계법인 계열 컨설팅 임원</td><td>큰 곳은 협업으로 다 한다. 중소·중견은 할 여력이 없다</td><td>길 1</td></tr>
+      <tr><td>제조 중견기업 대표</td><td>생각은 많은데 못 한다. 보안이 걸린다 — 1월에 젊은 엔지니어 만나 보기로</td><td>길 3</td></tr>
+      <tr><td>AI 영상분석 기업 대표</td><td>컨설팅은 큰돈이 안 된다. 내 제품에 AI를 얹어 팔아야 한다</td><td>길 2</td></tr>
+      <tr><td>PE 대표</td><td>VC 투자사는 여력이 없고, PE가 인수한 회사는 가능성 있다. 미팅 주선 제안</td><td>통로</td></tr>
+      <tr><td>VC 심사역</td><td>투자사에 권하진 않는다. 소개는 해 줄 수 있다</td><td>통로</td></tr>
       <tr><td>리서치 기업 대표 · 디지털 에이전시 대표</td><td>기술은 이미 에이전시가 맡았다 — 같은 자리를 노리는 경쟁자 확인</td><td>참고</td></tr>
       <tr><td>케스피온 감사 변호사</td><td>법률 전용 AI보다 범용 AI가 낫다. 엔지니어를 직접 만나 보겠다</td><td>참고</td></tr>
     </table>
@@ -316,7 +322,7 @@ table.cl td:last-child{width:9%;color:#1e3a8a;font-weight:800;text-align:center}
         <div><i>그 안에서</i>여러 회사에 <b>반복해서 나오는 문제</b>를 찾고</div>
         <div><i>다음</i>그 문제를 <b>제품형 사업</b>으로 — 그 회사와 함께, 또는 우리 상품으로</div>
       </div>
-      <div class="whr">1차(제품에 AI가 필요한 회사)가 본진, 2차(컨설팅의 빈 기술 구간)가 일감, 3차(PE가 인수한 회사로 가는 소개)가 통로.</div>
+      <div class="whr">길 2(제품에 AI가 절실한 회사)가 본진, 길 1(SI·컨설팅의 빈 기술 구간)이 일감, 길 3(내부 혁신이 필요한 회사)이 큰 판, 투자사는 통로.</div>
     </div>
   </div>
 
