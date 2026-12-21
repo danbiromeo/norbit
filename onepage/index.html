@@ -149,6 +149,15 @@ table.cl td:last-child{width:9%;color:#1e3a8a;font-weight:800;text-align:center}
 .say2 span{display:block;font-size:10.5px;font-weight:800;margin-bottom:2px}
 .say2 .x{background:#fdf2f2;color:#7f1d1d}.say2 .x span{color:#b42318}
 .say2 .o{background:#eef2ff;color:#0f172a}.say2 .o span{color:#1e3a8a}
+table.kt{width:100%;border-collapse:collapse;font-size:10.6px;line-height:1.4}
+table.kt th{font-size:10px;color:#64748b;text-align:left;padding:0 5px 3px;font-weight:700}
+table.kt td{border-top:1px solid #e2e8f0;padding:3px 5px;vertical-align:top;color:#334155}
+table.kt td.g{width:13%;background:#f1f5ff;color:#1e3a8a;font-weight:800;font-size:10.6px}
+table.kt td:nth-child(2):not(.g),table.kt tr td.g+td{width:17%}
+table.kt td b{color:#0f172a}
+table.kt td i{display:block;font-style:normal;font-size:9.5px;color:#64748b}
+.tg{margin-top:5px;font-size:10.4px;line-height:1.45;color:#334155}
+.tg b{color:#1e3a8a;margin-right:3px}
 </style>
 </head>
 <body>
@@ -292,18 +301,19 @@ table.cl td:last-child{width:9%;color:#1e3a8a;font-weight:800;text-align:center}
   </div>
 
   <div class="sec">
-    <div class="h"><b>1</b>대표님이 돌린 통화, 한눈에</div>
-    <table class="cl">
-      <tr><th>누구</th><th>들은 말 (요지)</th><th>자리</th></tr>
-      <tr><td>대형 회계법인 부대표</td><td>AI 센터에 사람은 있지만, 시스템 구축은 IT 업체와 컨소시엄으로 한다</td><td>길 1</td></tr>
-      <tr><td>회계법인 계열 컨설팅 임원</td><td>큰 곳은 협업으로 다 한다. 중소·중견은 할 여력이 없다</td><td>길 1</td></tr>
-      <tr><td>제조 중견기업 대표</td><td>생각은 많은데 못 한다. 보안이 걸린다 — 1월에 젊은 엔지니어 만나 보기로</td><td>길 3</td></tr>
-      <tr><td>AI 영상분석 기업 대표</td><td>컨설팅은 큰돈이 안 된다. 내 제품에 AI를 얹어 팔아야 한다</td><td>길 2</td></tr>
-      <tr><td>PE 대표</td><td>VC 투자사는 여력이 없고, PE가 인수한 회사는 가능성 있다. 미팅 주선 제안</td><td>통로</td></tr>
-      <tr><td>VC 심사역</td><td>투자사에 권하진 않는다. 소개는 해 줄 수 있다</td><td>통로</td></tr>
-      <tr><td>리서치 기업 대표 · 디지털 에이전시 대표</td><td>기술은 이미 에이전시가 맡았다 — 같은 자리를 노리는 경쟁자 확인</td><td>참고</td></tr>
-      <tr><td>케스피온 감사 변호사</td><td>법률 전용 AI보다 범용 AI가 낫다. 엔지니어를 직접 만나 보겠다</td><td>참고</td></tr>
+    <div class="h"><b>1</b>대표님이 아시는 회사, 세 갈래로 다시 보기</div>
+    <table class="kt">
+      <tr><th></th><th>회사 · 누가 만났나</th><th>거기서 본 것</th><th>대표님이 이렇게 다가가시면</th></tr>
+      <tr><td class="g" rowspan="3">①<br>SI·컨설팅의<br>엔지니어링<br>파트너</td><td><b>이노트리</b><i>우리가 만남</i></td><td>데이터 SI라 일감은 많고, 금융 고객이 AI를 요구한다</td><td>이노트리 같은 데이터 SI를 더 찾아 주세요. "고객이 AI 해 달라는데, 엔지니어는 어떻게 구해?"</td></tr>
+      <tr><td><b>삼정회계법인</b><i>대표님이 만나심</i></td><td>AI 센터에 사람은 있지만, 구축은 IT 업체와 컨소시엄으로 한다. 계열 컨설팅: 중소·중견은 여력이 없다</td><td>"다음 컨소시엄 짤 때 구축 쪽 후보로 한번 불러 줘." 삼정보다 작은 회계·컨설팅에는 "고객이 AI 묻으면 어떻게 해?"</td></tr>
+      <tr><td><b>이트라이브</b><i>대표님이 만나심</i></td><td>홈페이지 회사가 먼저 준비해 코리아리서치의 기술 짝이 됐다. 우리와 같은 자리</td><td>경쟁자이자 증거입니다. 이 짝이 실제로 돈이 된다는 것. 대표님은 이트라이브 같은 짝이 아직 없는 회사를 찾으시면 됩니다</td></tr>
+      <tr><td class="g" rowspan="3">②<br>제품에 AI가<br>절실한 회사</td><td><b>출입관제 회사</b><i>우리가 만남</i></td><td>보안관제 제품에 대화형 AI를 붙이는 시연을 만들었다</td><td>NORBIT이 직접 이어 갑니다. 대표님은 다른 업종의 제품 회사를 찾아 주세요</td></tr>
+      <tr><td><b>AI 영상분석 회사</b><i>대표님이 만나심</i></td><td>컨설팅은 큰돈이 안 된다. 내 제품에 AI를 얹어 팔아야 한다</td><td>"제품에 얹고 싶은데 손이 모자란 기능 하나 있어? 그 얘기 30분만 들어 보게 할게"</td></tr>
+      <tr><td><b>코리아리서치</b><i>대표님이 만나심 · 후배</i></td><td>설문 패널을 AI로 만들어 비용 1/3, 하루면 끝. 수익은 이트라이브와 반반</td><td>엔지니어 자리는 이미 찼습니다. 대신 업계를 아는 후배로: "리서치 업계에 너처럼 AI 얹고 싶은데 짝 못 찾은 데 있어?"</td></tr>
+      <tr><td class="g" rowspan="2">③<br>내부 혁신이<br>필요한 회사</td><td><b>도산 · 성호전자</b><i>우리가 만남</i></td><td>도산이 성호전자 계열사 일을 맡았다. 계열사가 많다</td><td>도산이 앞에 서고, 기술이 필요한 구간을 NORBIT이 함께합니다</td></tr>
+      <tr><td><b>반도체 제조 대표</b><i>대표님이 만나심</i></td><td>생각은 많은데 못 한다. 보안이 걸린다. 1월에 젊은 엔지니어를 만나 보기로</td><td>1월 만남에 최원조 이사가 함께 갑니다. 보안이 무거운 곳은 정말 들어가기 어렵습니다. <b>보안 부담이 크지 않은 회사</b>를 먼저 찾아 주세요</td></tr>
     </table>
+    <div class="tg"><b>통로</b> PE 대표 "PE가 인수한 회사는 가능성 있다, 미팅 주선" · VC 심사역 "권하진 않지만 소개는 해 줄 수 있다" → 투자 말고, 포트폴리오 중 위 세 갈래 회사를 소개받는 길.<br><b>참고</b> 감사 변호사 "법률 전용 AI보다 범용 AI가 낫다, 엔지니어를 직접 만나 보겠다"</div>
   </div>
 
   <div class="sec">
@@ -325,12 +335,6 @@ table.cl td:last-child{width:9%;color:#1e3a8a;font-weight:800;text-align:center}
         <div><i>그 안에서</i>여러 회사에 <b>반복해서 나오는 문제</b>를 찾고</div>
         <div><i>다음</i>그 문제를 <b>제품형 사업</b>으로 — 그 회사와 함께, 또는 우리 상품으로</div>
       </div>
-      <div class="evd">
-        <div><b>길 1 · SI·컨설팅</b>이노트리에서 처음 보였고, 회계법인·컨설팅 통화에서 "구축은 밖에 맡긴다"로 넓게 확인</div>
-        <div><b>길 2 · 제품에 AI</b>성현에서 처음 보였고, 영상분석 기업 대표의 "내 제품에 AI를 얹어야 돈 된다"로 확인</div>
-        <div><b>길 3 · 내부 혁신</b>도산·성호전자에서 처음 보였고, 반도체 제조 대표의 "생각은 많은데 못 한다"로 확인</div>
-      </div>
-      <div class="whr">처음 만난 세 회사에서 세 갈래가 보였고, 대표님 통화가 그 갈래를 넓혀 확인했습니다. 투자사는 길 2·3으로 가는 통로.</div>
     </div>
   </div>
 
