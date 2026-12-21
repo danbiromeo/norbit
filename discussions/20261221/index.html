@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NORBIT — 이연수 대표님과 함께 보는 길</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f172a;--body:#334155;--muted:#64748b;--line:#e2e8f0;--navy:#1e3a8a;--accent:#3b5bdb;--soft:#eef2ff;--panel:#f8fafc;--side:264px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:#fff;color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased;word-break:keep-all}
+.sidebar{position:fixed;inset:0 auto 0 0;width:var(--side);background:var(--panel);border-right:1px solid var(--line);padding:26px 18px 26px 20px;overflow-y:auto;z-index:30}
+.side-brand{font-weight:900;font-size:18px;letter-spacing:.02em;color:var(--navy)}
+.side-for{margin:6px 0 18px;padding:0 0 16px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted);font-weight:500;line-height:1.5}
+.toc{list-style:none;margin:0;padding:0}
+.toc a{display:block;text-decoration:none;color:inherit;border-radius:6px}
+.toc .l1{display:flex;gap:9px;padding:6px 9px;font-size:13px;font-weight:500;color:var(--body);line-height:1.45}
+.toc .l1 .n{color:var(--accent);font-weight:700;min-width:18px;font-size:12px;padding-top:1px}
+.toc .l1:hover{background:#eef1f6}
+.toc .l1.active{background:var(--navy);color:#fff;font-weight:700}
+.toc .l1.active .n{color:#c7d2fe}
+.toc ul{list-style:none;margin:3px 0 7px 18px;padding:0 0 0 10px;border-left:1.5px solid var(--line)}
+.toc .l2{padding:3px 8px;font-size:12px;color:var(--muted);line-height:1.45}
+.toc .l2:hover{color:var(--ink)}
+.toc .l2.active{color:var(--navy);font-weight:700}
+.mbar,.scrim{display:none}
+.main{margin-left:var(--side)}
+.wrap{max-width:860px;margin:0 auto;padding:0 40px 80px}
+.cover{background:var(--navy);color:#fff;padding:56px 40px 48px}
+.cover .in{max-width:860px;margin:0 auto}
+.cover .en{font-size:12px;letter-spacing:.3em;color:#a5b4fc;font-weight:700}
+.cover h1{margin:10px 0 6px;font-size:40px;font-weight:900;letter-spacing:-.5px;line-height:1.25}
+.cover p{margin:0;color:#c7d2fe;font-size:15px}
+section.sec{padding-top:48px}
+.sec-head{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:6px}
+.sec-head .n{font-size:14px;font-weight:800;color:var(--accent)}
+.sec-head h2{margin:0;font-size:25px;font-weight:900;letter-spacing:-.3px}
+h3{margin:30px 0 10px;font-size:18px;font-weight:800;color:var(--navy)}
+h3 .k{color:var(--accent);margin-right:6px}
+p{margin:8px 0;color:var(--body)}
+em{font-style:normal;color:var(--navy);font-weight:700}
+.big{font-size:19px;font-weight:800;color:var(--ink);line-height:1.6}
+.box{border:1px solid #dbe4ff;background:var(--soft);border-radius:10px;padding:14px 18px;margin:12px 0;color:var(--body)}
+.box .k{display:block;font-size:12px;font-weight:800;color:var(--navy);margin-bottom:4px}
+.quote{border-left:4px solid var(--navy);background:var(--panel);padding:12px 18px;margin:12px 0;color:var(--ink)}
+ul.ev{margin:8px 0;padding-left:20px;color:var(--body)}
+.tag{display:inline-block;font-size:11px;font-weight:700;color:var(--navy);background:var(--soft);border-radius:4px;padding:0 6px;margin-left:6px}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.6;margin:10px 0}
+th{font-size:12.5px;color:var(--muted);text-align:left;padding:6px 8px;border-bottom:1.5px solid var(--ink);font-weight:700}
+td{border-bottom:1px solid var(--line);padding:9px 8px;vertical-align:top;color:var(--body)}
+td b{color:var(--ink)}
+td i{display:block;font-style:normal;font-size:12px;color:var(--muted)}
+td.us,th.us{color:var(--navy);font-weight:700}
+.co td:first-child{width:22%}
+.say{color:var(--navy);font-weight:700}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.three div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px;color:var(--body)}
+.three b{display:block;color:var(--navy);margin-bottom:4px}
+.flow{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+.flow .col{border:1px solid var(--line);border-radius:10px;padding:14px}
+.flow .ct{font-size:12px;font-weight:800;color:var(--muted)}
+.flow .cn{font-weight:800;margin-bottom:8px}
+.flow .st{border:1px solid var(--line);border-radius:6px;padding:6px 10px;margin:6px 0;font-size:14px;color:var(--body)}
+.flow .bad{background:#fef2f2;border-color:#fecaca;color:#991b1b;font-weight:700}
+.flow .good{background:var(--soft);border-color:#c7d2fe;color:var(--navy);font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.steps div{border:1px solid #dbe4ff;border-radius:10px;padding:12px 14px;font-size:14.5px;color:var(--body)}
+.steps i{display:block;font-style:normal;font-size:12px;font-weight:800;color:var(--accent)}
+.strike{color:var(--muted);text-decoration:line-through}
+@media (max-width:1000px){
+  .sidebar{transform:translateX(-102%);transition:transform .22s;top:56px;width:min(320px,88vw)}
+  body.nav-open .sidebar{transform:none;box-shadow:0 18px 40px rgba(2,6,23,.25)}
+  .mbar{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:40;height:56px;padding:0 14px;background:var(--navy)}
+  .toc-btn{border:1px solid #a5b4fc;border-radius:999px;background:none;color:#fff;font:inherit;font-size:14px;font-weight:700;padding:6px 14px;cursor:pointer}
+  .mb-cur{color:#fff;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .scrim{display:block;position:fixed;inset:56px 0 0 0;background:rgba(15,23,42,.35);z-index:25;opacity:0;pointer-events:none;transition:opacity .2s}
+  body.nav-open .scrim{opacity:1;pointer-events:auto}
+  .main{margin-left:0}
+  html{scroll-padding-top:68px}
+}
+@media (max-width:680px){
+  body{font-size:14.5px}
+  .wrap{padding:0 16px 60px}
+  .cover{padding:32px 16px}
+  .cover h1{font-size:28px}
+  .three,.steps,.flow{grid-template-columns:1fr}
+  table{font-size:13px}
+}
+@media print{.sidebar,.mbar,.scrim{display:none}.main{margin-left:0}}
+</style>
+</head>
+<body>
+
+<div class="mbar"><button class="toc-btn" type="button">목차</button><span class="mb-cur" id="mbCur">표지</span></div>
+<div class="scrim" id="scrim"></div>
+
+<nav class="sidebar" aria-label="목차">
+  <div class="side-brand">NORBIT</div>
+  <div class="side-for">이연수 대표님과 함께 보는 길</div>
+  <ul class="toc" id="toc">
+    <li><a class="l1" href="#cover"><span class="n">00</span><span>표지</span></a></li>
+    <li><a class="l1" href="#s1"><span class="n">01</span><span>NORBIT 소개</span></a>
+      <ul>
+        <li><a class="l2" href="#s1-1">1-1. 한 문장</a></li>
+        <li><a class="l2" href="#s1-2">1-2. 하는 일</a></li>
+        <li><a class="l2" href="#s1-3">1-3. 대표님이 소개하실 때 쓰실 말</a></li>
+        <li><a class="l2" href="#s1-4">1-4. 일하는 방식</a></li>
+      </ul></li>
+    <li><a class="l1" href="#s2"><span class="n">02</span><span>일을 찾는 세 갈래</span></a>
+      <ul>
+        <li><a class="l2" href="#s2-1">2-1. SI·컨설팅의 엔지니어링 파트너</a></li>
+        <li><a class="l2" href="#s2-2">2-2. 제품에 AI가 절실한 회사</a></li>
+        <li><a class="l2" href="#s2-3">2-3. 내부 혁신이 필요한 회사</a></li>
+        <li><a class="l2" href="#s2-4">2-4. 투자사는 통로</a></li>
+      </ul></li>
+    <li><a class="l1" href="#s3"><span class="n">03</span><span>말을 꺼내는 법</span></a>
+      <ul>
+        <li><a class="l2" href="#s3-1">3-1. 꺼내는 말이 반응을 바꾼다</a></li>
+        <li><a class="l2" href="#s3-2">3-2. 사업성을 물으면 상대가 평가자가 된다</a></li>
+        <li><a class="l2" href="#s3-3">3-3. 첫마디</a></li>
+      </ul></li>
+    <li><a class="l1" href="#s4"><span class="n">04</span><span>만남을 이끄는 법</span></a>
+      <ul>
+        <li><a class="l2" href="#s4-1">4-1. 질문과 신호 읽기</a></li>
+        <li><a class="l2" href="#s4-2">4-2. 역할 나누기</a></li>
+        <li><a class="l2" href="#s4-3">4-3. 만남의 끝에 정할 것</a></li>
+      </ul></li>
+    <li><a class="l1" href="#s5"><span class="n">05</span><span>앞으로의 방향</span></a>
+      <ul>
+        <li><a class="l2" href="#s5-1">5-1. NORBIT이 서는 자리</a></li>
+        <li><a class="l2" href="#s5-2">5-2. 사업 기회 발굴 방식의 전환</a></li>
+        <li><a class="l2" href="#s5-3">5-3. 순서</a></li>
+        <li><a class="l2" href="#s5-4">5-4. 함께 정할 것</a></li>
+      </ul></li>
+  </ul>
+</nav>
+
+<main class="main">
+<header class="cover" id="cover" data-spy>
+  <div class="in">
+    <div class="en">NORBIT · 사업개발</div>
+    <h1>이연수 대표님과<br>함께 보는 길</h1>
+    <p>일을 찾는 세 갈래와, 그 길을 여는 말</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+<section class="sec" id="s1" data-spy>
+  <div class="sec-head"><span class="n">01</span><h2>NORBIT 소개</h2></div>
+
+  <h3 id="s1-1" data-spy><span class="k">1-1.</span>한 문장</h3>
+  <p class="big">NORBIT은 <em>대규모 데이터·AI 플랫폼을 처음부터 설계·구축·운영해 온 엔지니어링 팀</em>입니다.</p>
+
+  <h3 id="s1-2" data-spy><span class="k">1-2.</span>하는 일</h3>
+  <p>단순한 AI 교육이나 도입 컨설팅을 넘어, 기업에 필요한 데이터 플랫폼·백엔드·인프라·AI 에이전트 같은 개별 시스템 구축은 물론, 새로운 기술사업을 위한 전체 플랫폼의 설계·개발·상용화까지 수행할 수 있습니다. 문제가 주인공이고, AI는 그 문제를 푸는 도구입니다.</p>
+  <ul class="ev">
+    <li><b>출입관제 AI</b><span class="tag">시연</span> 알람이 울리면 담당자가 말로 묻고, AI가 출입 기록을 뒤져 이유와 근거를 보여 줍니다.</li>
+    <li><b>금융·법률 업무 AI</b><span class="tag">상세 설계</span> 금융 상품 제안, 로펌 사건 관리를 돕는 AI를 구조·데이터·흐름까지 설계했습니다.</li>
+  </ul>
+
+  <h3 id="s1-3" data-spy><span class="k">1-3.</span>대표님이 소개하실 때 쓰실 말</h3>
+  <div class="quote">"이지현 대표는 다운로드 1,900만, 한 해 거래액 5,000억 원짜리 쇼핑 플랫폼에서 데이터·AI를 맡은 본부장(임원)이었고, 최원조 이사는 그 본부의 엔지니어링 총괄이었어. 둘이 그 기술본부를 1명에서 48명까지 직접 꾸렸지. 거기서 받은 과제가 '트래픽은 많은데 왜 적자냐'였고, 그걸 데이터와 AI로 풀어낸 사람들이야."</div>
+
+  <h3 id="s1-4" data-spy><span class="k">1-4.</span>일하는 방식</h3>
+  <p>만나서 고민을 듣고, 다음 만남에는 그 문제를 어떻게 풀지 방법과 범위를 정리해 갑니다. 첫 만남은 영업이 아니라 고객의 이야기를 듣는 자리입니다.</p>
+</section>
+
+<section class="sec" id="s2" data-spy>
+  <div class="sec-head"><span class="n">02</span><h2>일을 찾는 세 갈래</h2></div>
+  <p>NORBIT이 만난 회사와 대표님 통화에서 만난 회사가 같은 세 갈래로 나뉩니다.</p>
+  <div class="three">
+    <div><b>① SI·컨설팅의 엔지니어링 파트너</b>고객에게 AI를 공급해야 하는 SI·컨설팅 회사의 엔지니어링 파트너가 됩니다.</div>
+    <div><b>② 제품에 AI가 절실한 회사</b>제품을 계속 팔려면 AI를 붙여야 하는 회사에, 필요한 기능을 직접 만들어 붙입니다.</div>
+    <div><b>③ 내부 혁신이 필요한 회사</b>비용 절감과 업무 혁신이 필요한 기업의 일을 AI로 바꿉니다.</div>
+  </div>
+
+  <h3 id="s2-1" data-spy><span class="k">2-1.</span>SI·컨설팅의 엔지니어링 파트너</h3>
+  <table class="co">
+    <tr><th>회사 · 누가 만났나</th><th>거기서 본 것</th><th>대표님이 이렇게 다가가시면</th></tr>
+    <tr><td><b>이노트리</b><i>NORBIT이 만남</i></td><td>데이터 SI라 일감은 많고, 금융 고객이 AI를 요구한다</td><td>이노트리 같은 데이터 SI를 더 찾아 주세요. <span class="say">"고객이 AI 해 달라는데, 엔지니어는 어떻게 구해?"</span></td></tr>
+    <tr><td><b>삼정회계법인</b><i>대표님 통화</i></td><td>AI 센터에 사람은 있지만, 구축은 IT 업체와 컨소시엄으로 한다. 계열 컨설팅: 중소·중견은 여력이 없다</td><td><span class="say">"다음 컨소시엄 짤 때 구축 쪽 후보로 한번 불러 줘."</span> 삼정보다 작은 회계·컨설팅에는 <span class="say">"고객이 AI 물으면 어떻게 해?"</span></td></tr>
+    <tr><td><b>이트라이브</b><i>대표님 통화</i></td><td>홈페이지 회사가 먼저 준비해 코리아리서치의 기술 짝이 됐다. NORBIT과 같은 자리</td><td>경쟁자이자 증거입니다. 이 짝이 실제로 돈이 된다는 것. 이트라이브 같은 짝이 아직 없는 회사를 찾으시면 됩니다</td></tr>
+  </table>
+
+  <h3 id="s2-2" data-spy><span class="k">2-2.</span>제품에 AI가 절실한 회사</h3>
+  <table class="co">
+    <tr><th>회사 · 누가 만났나</th><th>거기서 본 것</th><th>대표님이 이렇게 다가가시면</th></tr>
+    <tr><td><b>출입관제 회사</b><i>NORBIT이 만남</i></td><td>보안관제 제품에 대화형 AI를 붙이는 시연을 만들었다</td><td>NORBIT이 직접 이어 갑니다. 대표님은 다른 업종의 제품 회사를 찾아 주세요</td></tr>
+    <tr><td><b>AI 영상분석 회사</b><i>대표님 통화</i></td><td>컨설팅은 큰돈이 안 된다. 내 제품에 AI를 얹어 팔아야 한다</td><td><span class="say">"제품에 얹고 싶은데 손이 모자란 기능 하나 있어? 그 얘기 30분만 들어 보게 할게"</span></td></tr>
+    <tr><td><b>코리아리서치</b><i>대표님 통화 · 후배</i></td><td>설문 패널을 AI로 만들어 비용 1/3, 하루면 끝. 수익은 이트라이브와 반반</td><td>엔지니어 자리는 이미 찼습니다. 대신 업계를 아는 후배로: <span class="say">"리서치 업계에 너처럼 AI 얹고 싶은데 짝 못 찾은 데 있어?"</span></td></tr>
+  </table>
+  <p>처음 꺼낼 말: <span class="say">"요즘 제품에 AI 붙여 달라는 얘기 들어? 그럴 땐 어떻게 해?"</span></p>
+
+  <h3 id="s2-3" data-spy><span class="k">2-3.</span>내부 혁신이 필요한 회사</h3>
+  <table class="co">
+    <tr><th>회사 · 누가 만났나</th><th>거기서 본 것</th><th>대표님이 이렇게 다가가시면</th></tr>
+    <tr><td><b>도산 · 성호전자</b><i>NORBIT이 만남</i></td><td>도산이 성호전자 계열사 일을 맡았다. 계열사가 많다</td><td>함께 갈 방식은 5-4에서 정합니다</td></tr>
+    <tr><td><b>반도체 제조 대표</b><i>대표님 통화</i></td><td>생각은 많은데 못 한다. 보안이 걸린다. 1월에 젊은 엔지니어를 만나 보기로</td><td>보안이 무거운 곳은 정말 들어가기 어렵습니다. <b>보안 부담이 크지 않은 회사</b>를 먼저 찾아 주세요</td></tr>
+  </table>
+  <p>처음 꺼낼 말: <span class="say">"AI로 일하는 방식 바꿔 보려고 생각은 해 봤어? 어디서 막혀?"</span></p>
+
+  <h3 id="s2-4" data-spy><span class="k">2-4.</span>투자사는 통로</h3>
+  <table class="co">
+    <tr><th>누구</th><th>들은 말</th></tr>
+    <tr><td><b>PE 대표</b><i>대표님 통화</i></td><td>VC 투자사는 여력이 없고, PE가 인수한 회사는 가능성 있다. 미팅 주선 제안</td></tr>
+    <tr><td><b>VC 심사역</b><i>대표님 통화</i></td><td>투자사에 권하진 않는다. 소개는 해 줄 수 있다</td></tr>
+  </table>
+  <p>투자를 받으러 가는 것이 아니라, 포트폴리오 중 위 세 갈래 회사를 소개받으러 갑니다.</p>
+  <div class="box"><span class="k">투자사에 건넬 말</span>"투자 얘기 아니고, 포트폴리오 중에 AI 붙일 손이 없는 회사 있으면 소개해 줘." — 투자 검토가 아니라 그 회사의 불편을 듣는 자리를 부탁합니다.</div>
+  <p style="font-size:14px;color:var(--muted)">참고 · 케스피온 감사 변호사: "법률 전용 AI보다 범용 AI가 낫다. 엔지니어를 직접 만나 보겠다."</p>
+</section>
+
+<section class="sec" id="s3" data-spy>
+  <div class="sec-head"><span class="n">03</span><h2>말을 꺼내는 법</h2></div>
+
+  <h3 id="s3-1" data-spy><span class="k">3-1.</span>꺼내는 말이 반응을 바꾼다</h3>
+  <p>투자 얘기로 꺼내면 "형 그거 하지 마"로 막히고, "젊은 기업들이 이런 일을 한다"로 꺼내면 대화가 열렸습니다.</p>
+
+  <h3 id="s3-2" data-spy><span class="k">3-2.</span>사업성을 물으면 상대가 평가자가 된다</h3>
+  <p>"AI 사업 되겠냐"고 물으면 평가가 돌아옵니다. 고민을 물어야 이야기가 나옵니다.</p>
+
+  <h3 id="s3-3" data-spy><span class="k">3-3.</span>첫마디</h3>
+  <div class="box"><span class="k">시작 원칙</span><b>AX·에이전트라는 말로 시작하지 않는다.</b> 상대의 일과 불편부터 묻는다.</div>
+</section>
+
+<section class="sec" id="s4" data-spy>
+  <div class="sec-head"><span class="n">04</span><h2>만남을 이끄는 법</h2></div>
+
+  <h3 id="s4-1" data-spy><span class="k">4-1.</span>질문과 신호 읽기</h3>
+  <table>
+    <tr><th>물을 질문</th><th>이런 말이 들리면 → 대표님 한마디</th></tr>
+    <tr><td>제품을 팔 때 고객이 AI 기능을 묻나요? 그때 뭐라고 답하고 계세요?</td><td>"고객이 우리 제품에도 AI 되냐고 물어" → <span class="say">"그런 일 하는 엔지니어 팀을 알아. 한번 얘기 들어 보게 할까?"</span></td></tr>
+    <tr><td>사람이 반복하는 일이 어디서 제일 많나요?</td><td>"같은 일을 사람이 매일 반복해" → <span class="say">"그 일이 어떻게 돌아가는지 30분만 들어 보게 해 줘"</span><br>"보고·메일이 너무 많아 다 못 봐" → <span class="say">"그거 어디서 제일 시간 잡아먹어?"</span></td></tr>
+    <tr><td>그 일에 쓰는 데이터는 어디에 있고, 바깥으로 내보낼 수 있나요?</td><td>"데이터는 쌓여 있는데 못 쓰고 있어" → <span class="say">"데이터 본부 하던 사람들이 있는데, 한번 봐 달라고 할까?"</span></td></tr>
+    <tr><td>AI를 써 보려다 막힌 적이 있다면, 무엇 때문이었나요?</td><td>막힌 이유를 그대로 적어 온다 — 기술로 풀 수 있는지는 최원조 이사가 판단</td></tr>
+  </table>
+
+  <h3 id="s4-2" data-spy><span class="k">4-2.</span>역할 나누기</h3>
+  <table>
+    <tr><th>누구</th><th>맡는 일</th></tr>
+    <tr><td><b>이연수</b><i>사업개발 파트너</i></td><td>소개와 맥락 설명, 상대의 고민 끌어내기. 그 자리가 본인이 관심 있는 틈새시장인지 함께 판단.</td></tr>
+    <tr><td><b>이지현</b><i>사례·제약</i></td><td>비슷한 적용 사례 공유. 보안·데이터·현실적 제약 확인.</td></tr>
+    <tr><td><b>최원조</b><i>기술 판단</i></td><td>들은 문제가 기술적으로 가능한지, 어디까지 할 수 있는지 판단.</td></tr>
+  </table>
+
+  <h3 id="s4-3" data-spy><span class="k">4-3.</span>만남의 끝에 정할 것</h3>
+  <p>다음 만남에 <em>가져갈 것 하나</em>를 그 자리에서 정합니다. 들은 불편 하나를 골라, 푸는 방법·범위·필요하면 비용까지 정리해 갑니다.</p>
+  <div class="box"><span class="k">미리 정해 둘 것</span>자료에 나오는 상품명과 가격, 첫 레퍼런스 후보는 아직 시장 검증을 거치지 않은 <b>가설</b>입니다. 미팅의 목적은 무엇을 팔지 설명하는 것이 아니라, <b>상대가 NORBIT 역량 중 무엇을 돈 주고 사고 싶어 하는지 듣는 것</b>입니다.<br>· 자체 거대 AI 모델은 만들지 않습니다.<br>· 투자 이야기로 시작하지 않습니다.</div>
+</section>
+
+<section class="sec" id="s5" data-spy>
+  <div class="sec-head"><span class="n">05</span><h2>앞으로의 방향</h2></div>
+
+  <h3 id="s5-1" data-spy><span class="k">5-1.</span>NORBIT이 서는 자리</h3>
+  <p><span class="strike">AI 자체를 파는 회사가 아니다</span></p>
+  <p class="big">자기 제품에 AI를 얹어야 하는 회사 옆에 선다.</p>
+
+  <h3 id="s5-2" data-spy><span class="k">5-2.</span>사업 기회 발굴 방식의 전환</h3>
+  <table>
+    <tr><th>구분</th><th>처음 흐르던 대화</th><th class="us">대화 속에서 찾아낸 방향</th></tr>
+    <tr><td>출발점</td><td>사업 아이템</td><td class="us">보유한 엔지니어링 역량</td></tr>
+    <tr><td>찾는 대상</td><td>투자자</td><td class="us">고객사·사업 파트너</td></tr>
+    <tr><td>핵심 질문</td><td>얼마나 크게 성장할 수 있는가?</td><td class="us">어떤 문제를 해결해 줄 수 있는가?</td></tr>
+    <tr><td>당면 목표</td><td>투자 유치 및 고성장</td><td class="us">프로젝트 수주 및 매출 창출</td></tr>
+    <tr><td>사업화 방향</td><td>상품 개발 후 시장 확보</td><td class="us">고객 확보 후 상품화 기회 발견</td></tr>
+  </table>
+  <div class="flow">
+    <div class="col">
+      <div class="ct">AS-IS</div><div class="cn">AI·AX 중심 접근</div>
+      <div class="st">AI·AX 사업 소개</div><div class="st">기술 역량 설명</div><div class="st">상대방의 사업성 평가</div><div class="st">경쟁 상황 및 리스크 논쟁</div>
+      <div class="st bad">사업의 가능성을 평가받는 자리</div>
+    </div>
+    <div class="col">
+      <div class="ct">TO-BE</div><div class="cn">고객 문제 중심 접근</div>
+      <div class="st">고객의 업무와 고민 청취</div><div class="st">구체적인 기술 적용 사례 공유</div><div class="st">함께 적용 가능성 탐색</div><div class="st">보안·데이터·현실적 제약 확인</div>
+      <div class="st good">유상 사업 기회를 발견하는 자리</div>
+    </div>
+  </div>
+  <p class="big" style="text-align:center">AI가 주인공이 아니라, 고객의 문제가 주인공이다.</p>
+  <p style="text-align:center">사업 아이템을 검증하는 단계가 아니라, 엔지니어링 역량의 판로를 개척하는 단계입니다.</p>
+
+  <h3 id="s5-3" data-spy><span class="k">5-3.</span>순서</h3>
+  <div class="steps">
+    <div><i>지금</i>작은 유상 프로젝트로 <b>돈을 조금씩 벌면서</b></div>
+    <div><i>그 안에서</i>여러 회사에 <b>반복해서 나오는 문제</b>를 찾고</div>
+    <div><i>다음</i>그 문제를 <b>제품형 사업</b>으로 — 그 회사와 함께, 또는 NORBIT 상품으로</div>
+  </div>
+
+  <h3 id="s5-4" data-spy><span class="k">5-4.</span>함께 정할 것</h3>
+  <ul class="ev">
+    <li>이노트리 다음 제안</li>
+    <li>도산·성호전자와 함께 갈 방식</li>
+    <li>1월 반도체 제조 대표와의 만남</li>
+    <li>투자사를 통한 포트폴리오 회사 소개</li>
+  </ul>
+</section>
+
+</div>
+</main>
+
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('#toc a')),map={};
+  links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+  var targets=[].slice.call(document.querySelectorAll('[data-spy]')).filter(function(el){return map[el.id];});
+  var cur=document.getElementById('mbCur');
+  function setNav(o){document.body.classList.toggle('nav-open',o);}
+  document.querySelector('.toc-btn').addEventListener('click',function(){setNav(!document.body.classList.contains('nav-open'));});
+  document.getElementById('scrim').addEventListener('click',function(){setNav(false);});
+  links.forEach(function(a){a.addEventListener('click',function(){setNav(false);});});
+  function update(){
+    var y=window.scrollY+120,c=targets[0];
+    targets.forEach(function(el){if(el.getBoundingClientRect().top+window.scrollY<=y)c=el;});
+    if(window.innerHeight+window.scrollY>=document.body.scrollHeight-4)c=targets[targets.length-1];
+    links.forEach(function(a){a.classList.remove('active');});
+    var a=map[c.id];a.classList.add('active');
+    var li=a.closest('#toc > li');if(li)li.querySelector('.l1').classList.add('active');
+    cur.textContent=a.textContent.replace(/^\d+/,'').trim();
+  }
+  window.addEventListener('scroll',update,{passive:true});update();
+})();
+</script>
+</body>
+</html>
