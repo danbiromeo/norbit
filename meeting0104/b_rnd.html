@@ -1,81 +1,200 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>B. 정부 R&amp;D 리서치와 짜임 정리표</title>
 <style>
-body{background:#fff;color:#1b2433;font-family:"Apple SD Gothic Neo","Noto Sans KR",sans-serif;margin:0;padding:36px 56px;max-width:1240px}
+body{background:#fff;color:#1b2433;font-family:"Apple SD Gothic Neo","Noto Sans KR",sans-serif;margin:0;padding:36px 56px;max-width:1280px}
 .back{display:inline-block;background:#1f3864;color:#fff;text-decoration:none;border-radius:6px;padding:7px 14px;font-size:14px;margin-bottom:18px}
 h1{color:#1f3864;font-size:26px;margin:0 0 6px}
 .sub{color:#555;font-size:14.5px;margin-bottom:16px;line-height:1.6}
-.key{border-left:5px solid #1f3864;background:#f3f6fb;padding:12px 18px;margin-bottom:22px;font-size:15.5px;line-height:1.7}
-h2{color:#fff;background:#1f3864;font-size:18px;padding:8px 16px;border-radius:6px;margin:26px 0 10px}
+.key{border-left:5px solid #1f3864;background:#f3f6fb;padding:12px 18px;margin-bottom:22px;font-size:15.5px;line-height:1.75}
+h2{color:#fff;background:#1f3864;font-size:18px;padding:8px 16px;border-radius:6px;margin:28px 0 10px}
+p,li{font-size:15px;line-height:1.7}
 table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.55}
 th{background:#e7edf6;color:#1f3864;text-align:left;padding:8px 10px;border:1px solid #c9d3e3}
 td{padding:8px 10px;border:1px solid #c9d3e3;vertical-align:top}
+tr.grp td{background:#1f3864;color:#fff;font-weight:700;padding:6px 10px}
 tr.pick td{background:#f3f6fb}
+.num{font-size:17px;font-weight:700;color:#1f3864}
 .tag{display:inline-block;background:#1f3864;color:#fff;border-radius:4px;font-size:12px;padding:1px 7px;margin-right:4px}
-.tag2{display:inline-block;border:1px solid #1f3864;color:#1f3864;border-radius:4px;font-size:12px;padding:0 6px;margin-right:4px}
-.chk{color:#b03a2e;font-size:12.5px}
+.warn{color:#b03a2e;font-weight:600}
 .src{font-size:12.5px;color:#666}
 .src a{color:#1f3864}
-.note{font-size:13px;color:#555;margin-top:8px;line-height:1.6}
+.note{font-size:13.5px;color:#444;margin-top:8px;line-height:1.65}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{border:1px solid #c9d3e3;border-radius:8px;padding:12px 18px}
+.box h3{margin:0 0 6px;color:#1f3864;font-size:16px}
 ul{margin:4px 0;padding-left:20px}
+
+body{margin-left:300px!important}
+#side{position:fixed;top:0;left:0;bottom:0;width:300px;overflow-y:auto;background:#1B2534;color:#E8EDF3;padding:30px 18px 28px 22px;z-index:20;box-sizing:border-box}
+#side .brand{font-size:22px;font-weight:700;color:#fff}
+#side .bsub{font-size:12.5px;color:#A9B4C2;margin:4px 0 18px;padding-bottom:14px;border-bottom:1px solid #2F3B4C}
+#toc a{display:block;text-decoration:none;color:#C9D2DD;border-radius:5px;line-height:1.4}
+#toc a.l2{font-size:13.5px;font-weight:700;color:#fff;padding:7px 8px;margin-top:8px}
+#toc a.l3{font-size:12.5px;padding:4px 8px 4px 20px}
+#toc a:hover{background:#22304A}
+#toc a.on{background:#2F4B6C;color:#fff}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+h3{color:#1f3864;font-size:16px;margin:18px 0 6px}
 </style></head><body>
+<aside id="side"><div class="brand">B. 정부 R&amp;D 정리표</div><div class="bsub">1월 4일 회의 · 한범석 변호사님과 함께 · 목차</div><nav id="toc"><a class="l2" href="#b1">1. 지금 저희가 이해한 것 — 이연수 대표님께 들은 취지</a><a class="l2" href="#b2">2. NIPA 공고를 훑어본 결과</a><a class="l3" href="#b2a">2-1. 정부 AI 과제의 종류</a><a class="l3" href="#b2b">2-2. NIPA는 어떤 기관이고 어떤 과제를 하나</a><a class="l3" href="#b2c">2-3. 과제 예시와 특징</a><a class="l3" href="#b2d">2-4. 규모에 따라 그림이 달라집니다</a><a class="l3" href="#b2e">2-5. 평가와 난이도</a><a class="l2" href="#b3">3. 사람 구성</a><a class="l2" href="#b4">4. 캐스피온이 얻는 것 — 과제 크기에 따라 다릅니다</a><a class="l2" href="#b5">5. 확인해야 할 것</a><a class="l2" href="#b6">6. 현장실증 R&amp;D 자세히 — 짜임 · 전북 거점 · 청년 채용 · 1월 8일 마감</a><a class="l3" href="#b6a">짜임 — 세 곳이 반드시 같이 들어갑니다</a><a class="l3" href="#b6b">전북 거점</a><a class="l3" href="#b6c">청년 5억당 1명</a><a class="l3" href="#b6d">돈 — 10억이면</a><a class="l3" href="#b6e">1월 8일 마감이 빠듯한 이유</a><a class="l3" href="#b6f">그래도 해 볼 만한 이유</a></nav></aside>
+
 <a class="back" href="index.html">← 모음으로</a>
 <h1>B. 정부 R&amp;D 리서치와 짜임 정리표</h1>
-<div class="sub">2027년 정부 AI·제조 R&amp;D 중 캐스피온이 낼 만한 것 · 신청 짜임 · 주제 · 사람 · 확인할 것 — 2026년 12월 31일까지 나온 공고·시행계획 원문 기준. 2027 본 공고가 나오면 숫자가 바뀔 수 있음.</div>
+<div class="sub">한범석 변호사님과 함께 보며 설명하는 자료 — 캐스피온 + 노빗이 함께 낼 정부 AI 과제를 저희가 먼저 훑어본 결과입니다. 2026년 공고 원문과 2027년 예산·통합공고 기준(2027-01-01까지). 2027 본 공고가 나오면 숫자가 바뀔 수 있습니다.</div>
 
-<div class="key"><b>한눈에:</b> 2027년에 새로 뽑는 제조 AI 과제가 셋 있습니다 — <b>① 중기부 멀티 AI 에이전트(2월 공고)</b>, <b>② 산업부 제조 암묵지 AI(1월부터)</b>, <b>③ 중기부 피지컬AI 실증(상반기)</b>. 짜임은 <b>캐스피온이 주관하고 우리 회사가 AI 개발로 함께 들어가는 것</b>을 권합니다. 「제조 회사가 AI 회사가 되는 그림」입니다.<br>
-<span style="font-size:14px">내부 AI·AX(캐스피온을 실제로 효율화하는 일)와 R&amp;D(과제 요건에 맞추는 일)는 따로 봅니다. 둘이 겹치는 주제면 가장 좋습니다.</span></div>
+<h2 id="b1">1. 지금 저희가 이해한 것 — 이연수 대표님께 들은 취지</h2>
+<div class="key">
+<b>들은 취지:</b> 이연수 대표님께서 변호사님과 말씀을 나누셨고, 「원장님과 가까우셔서 캐스피온이 정부 과제를 하면 도와주실 수 있다」는 취지로 들었습니다.<br>
+<b>그래서 먼저 여쭙고 싶은 것:</b> 도움을 받는다면 <b>어느 정도까지</b>인지, 연결이 된다면 <b>어떤 순서로</b> 진행되는지, 그리고 저희가 아래에서 본 NIPA 과제 가운데 <b>어떤 방향</b>이 맞을지입니다.
+</div>
+<p>아래 2절은 그 판단에 쓰시도록 저희가 NIPA 공고를 훑어본 결과입니다.</p>
 
-<h2>① 맞는 공고 후보</h2>
+<h2 id="b2">2. NIPA 공고를 훑어본 결과</h2>
+
+<h3 id="b2a">2-1. 정부 AI 과제의 종류</h3>
+<ul>
+<li>정부 AI 과제는 크게 세 종류입니다 — <b>AI 에이전트</b>(일을 대신하는 AI), <b>AI 응용제품</b>(AI를 넣은 제품을 팔기), <b>제조 AX</b>(공장 자체를 AI로).</li>
+<li>2026년에는 과기정통부·산업부·중기부가 이 셋을 한 번에 묶어 공고했습니다 — <b>11개 사업, 4,230억 원</b>(2026.3.19 통합공고).</li>
+<li>같은 주제를 세 부처가 나눠 냅니다. NIPA는 그중 과기정통부 쪽 전문기관입니다.</li>
+</ul>
+
+<h3 id="b2b">2-2. NIPA는 어떤 기관이고 어떤 과제를 하나</h3>
+<div class="key"><b>결론부터:</b> NIPA의 AI 과제는 한 건이 <b>7억~11.6억 원</b>으로 크지만, 해마다 뽑는 수가 <b>3~10개</b>로 적습니다. 소액 과제는 거의 없습니다.</div>
+<ul>
+<li><b>이유 — AI 회사를 키우는 기관:</b> NIPA(정보통신산업진흥원)는 과기정통부 산하로 <b>AI를 만들어 파는 쪽(AI·SW 기업)을 돕는 기관</b>입니다. 그래서 과제 대부분은 <b>AI 회사가 주관</b>하고, 공장(제조기업)은 <b>수요기업</b>으로 참여합니다. 공장이 직접 주관하는 과제는 주로 산업부·중기부에 있습니다.</li>
+<li>캐스피온이 직접 주관할 수 있는 NIPA 과제는 현장실증 하나이고, 나머지는 AI 회사(노빗)가 주관해야 합니다.</li>
+<li><b>희망 — 전체 예산이 늘어남:</b> 정부 AI 예산은 <b>약 5.1조 원(2026) → 9.4조 원(2027)</b>으로 거의 두 배입니다. 2027 공고는 작년처럼 1~3월에 차례로 나옵니다.</li>
+<li>2026년 NIPA 게시판의 AI 관련 공고는 70여 건(사업 약 40개)이었습니다.</li>
+</ul>
+
+<h3 id="b2c">2-3. 과제 예시와 특징</h3>
+<p><b>NIPA 과제 — 종류별 현재 내용 (2026 기준)</b></p>
 <table>
-<tr><th style="width:21%">사업 (부처)</th><th style="width:20%">규모</th><th style="width:12%">시기</th><th style="width:25%">자격 · 짜임 (원문)</th><th>캐스피온에 맞는 이유</th></tr>
-<tr class="pick"><td><span class="tag">1순위</span><b>중소제조 특화 멀티 AI 에이전트 시범연구</b> (중기부)</td><td>12개 과제 · 6개월 · 최대 3억 원 · 정부 75%<br>잘되면 2단계 8개 · 39억 원</td><td>’27년 2월 공고<br>3월 접수</td><td>「기술개발(공급) 및 제조(수요) 중소기업 … 컨소시엄」. 업종 ①식품 ②뷰티 ③제약 ④자동차부품 … ⑧금속가공</td><td>패치 = 뷰티·제약 업종. 공장 기록·보고·이상 알림을 AI 에이전트가 맡는 주제와 바로 맞음. 작게 시작해 2단계로 키움</td></tr>
-<tr class="pick"><td><span class="tag">2순위</span><b>제조 암묵지 AI 솔루션</b> (산업부) — 업종별 특화 암묵지 솔루션 실증</td><td>사업 전체 신규 147개 과제 · 2,434억 원 (그중 업종별 실증 1,540억 원)<br>과제당 연 13억 원 이상</td><td>’27년 1월부터 차례로</td><td>지원 대상 「기업, 대학, 연구기관, 연구조합, 사업자단체 등」</td><td>배합·코팅 숙련자의 노하우(암묵지)를 AI로 옮기는 주제와 맞음. 과제가 커서 대학·연구기관과 함께</td></tr>
-<tr class="pick"><td><span class="tag">3순위</span><b>중소제조기업 피지컬AI 실증</b> (중기부)</td><td>수작업 실증(K뷰티·K푸드·K패션) 79개 · 24개월 · 10억 원 · 70%<br>위험·유해 공정(뿌리기업) 39개 · 20억 원</td><td>’27년 상반기</td><td>제조 중소기업이 신청. 로봇 공급기업과 함께</td><td>패치 수작업 공정 → 로봇+AI. 안테나 도금·금형은 뿌리 공정이라 위험공정 실증 후보</td></tr>
-<tr><td><span class="tag2">참고</span>산업현장 문제해결형 산업AI 에이전트 (산업부)</td><td>신규 4개 · 과제당 약 20억 원 · 33개월</td><td>’27년 2~3월</td><td>주관 「AI 개발 전문성을 보유한 중소·중견기업」, 공동 데이터 제공 기업</td><td>AI 회사가 주관해야 해서 실적이 쌓인 뒤 노려 볼 만함</td></tr>
-<tr><td><span class="tag2">참고</span>협업지능 피지컬AI 현장실증 R&amp;D (과기정통부·나이파)</td><td>10개 이상 · 과제당 최대 10억 원 · 12개월</td><td>이번 마감 1월 8일</td><td>수요기업 + 공급기업 + 지정 핵심기술 연구기관(필수), 전북 지역 가점</td><td>이번엔 연구기관 짝·지역 요건 때문에 어려움 → <b>2028년 모집 대비</b></td></tr>
+<tr><th style="width:20%">사업</th><th style="width:10%">전체 예산</th><th style="width:9%">뽑은 수</th><th style="width:11%">과제당</th><th style="width:17%">누가 주관하나 (원문)</th><th style="width:16%">캐스피온 · 노빗 구도</th><th>걸리는 점</th></tr>
+<tr class="pick"><td><b>AI 에이전트 융합·확산</b></td><td>92.8억</td><td><span class="num">8개</span><br>(지정 분야 2 + 자유 6)</td><td>11.6억 이내<br>2년</td><td>「AI에이전트 서비스 제공 가능한 중소·중견기업」, 단독 또는 주관+수요기업</td><td>노빗 주관 + 캐스피온 수요기업</td><td>뷰티테크 지정 분야는 <b>1개</b>. 노빗은 신설이라 수행역량·실적 점수가 낮음. 2027은 2년차(새로 뽑는지 미정)</td></tr>
+<tr class="pick"><td><b>협업지능 피지컬AI 현장실증 R&amp;D</b></td><td>미공개<br>(10억×10개 이상)</td><td><span class="num">10개 이상</span></td><td>최대 10억<br>12개월</td><td>제조 수요기업이 프로젝트 주관</td><td><b>캐스피온 주관</b> + 노빗 공급기업 + 지정 연구기관</td><td>지정 연구기관 짝 필수, 공급기업은 전북에 거점 마련, 정부 지원 5억 원당 청년 1명 신규 채용. 이번(1.8 마감)은 어렵고 2028 대비 → <a href="#b6">6절 자세히</a></td></tr>
+<tr><td><b>AI 기반 가상융합 산업혁신</b></td><td>23억<br>(NIPA 몫)</td><td><span class="num">3개 내외</span></td><td>7억 이내<br>2년</td><td>「AI·가상융합 핵심기술 보유 … 투자 여력」 갖춘 공급 쪽</td><td>노빗 주관 + 캐스피온 수요처</td><td>최근 3년 재무제표 제출 → 신설 법인 불리. 2027은 2년차</td></tr>
+<tr><td><b>스마트공장 — 피지컬AI(물류공정) 분야</b><br><span class="src">중기부 사업, NIPA·캠틱이 이 분야 운영. 이 분야는 <b>정부일반형만</b></span></td><td>정부일반형 전체 428개사</td><td>분야별 배정 미공개</td><td>최대 2억<br>9개월</td><td>도입기업(캐스피온)이 공급기업과 함께 온라인 신청</td><td>캐스피온 도입 + 노빗 공급</td><td><span class="warn">신청 마감 1.6(수) 17시.</span> 그때 공급기업이 이미 「공급기업 Pool」에 등록돼 있어야 함 — 원문 「공급기업 미등록 등으로 최종 제출되지 않은 경우, 접수 불가」. 노빗은 아직 등기 전이라 이번엔 사실상 어려움(Pool 등록 자체의 별도 마감은 공고에 없음). 주제는 <b>공장 안 물류 병목</b>(비정형 피킹·투입, 지게차 혼재 구간 자율 이송, 혼합 적재·출하)이어야 하고, 공급기업의 기존 피지컬AI 물류 솔루션·구축 실적이 10점. 한 회사 한 사업만. 안성은 정부 55%</td></tr>
+<tr><td><b>AI 바우처</b></td><td>266억</td><td><span class="num">약 130개</span></td><td>수요기업당 최대 2억</td><td>수요기업이 등록된 공급기업을 골라 신청</td><td>캐스피온 수요 + 노빗 공급</td><td class="warn">노빗이 1.12까지 공급기업으로 등록해야 가능 — 법인 등기가 다음 주라 빠듯함</td></tr>
 </table>
-<div class="note src">원문: ①③ 중기부 「2027 스마트제조혁신 지원사업 통합공고」 — <a href="doc_mss_2027.pdf">PDF</a> · ② 참고 산업부 「2027 산업기술혁신사업 통합시행계획」(공고 2026-754, 2026.12.23) — <a href="doc_motie_2027.pdf">PDF</a> · 현장실증 — <a href="#">공고 폴더</a> (나이파 사업공고 17032) · 나이파의 다른 AI 과제(AI 에이전트 융합·확산, AI 응용제품 상용화)는 2027년이 기존 과제의 2년차라 새 자리가 거의 없음 — 나이파 1월 공고로 확정.</div>
-
-<h2>② 신청 짜임</h2>
+<p style="margin-top:18px"><b>대조 — 같은 주제의 중기부·산업부 과제 (2027 신규)</b></p>
 <table>
-<tr><th style="width:24%">짜임</th><th>어떻게</th><th style="width:28%">좋은 점</th><th style="width:22%">맞는 과제</th></tr>
-<tr class="pick"><td><span class="tag">권함</span><b>A. 캐스피온 주관 + 우리 회사 공동기관</b></td><td>캐스피온이 과제를 이끌고(제조·데이터·현장), 우리 회사가 AI 개발을 맡아 같은 과제에 함께 들어감</td><td>제조 회사가 AI 회사가 되는 그림이 가장 분명. 각자 맡은 일이 나뉨</td><td>멀티 AI 에이전트, 피지컬AI 실증, 암묵지</td></tr>
-<tr><td><b>B. 캐스피온 단독 주관</b></td><td>캐스피온만 신청. 우리는 캐스피온 소속(겸직) 또는 외주로 참여</td><td>서류가 단순. 캐스피온 이름 하나로 감</td><td>피지컬AI 실증, 암묵지</td></tr>
-<tr><td><b>C. 우리 회사 주관 + 캐스피온 수요기업</b></td><td>AI 회사가 주관하라는 과제에서 우리가 앞에 서고 캐스피온은 데이터·현장 제공</td><td>AI 회사 실적이 쌓임</td><td>산업AI 에이전트, 멀티 AI 에이전트(공고 확인)</td></tr>
+<tr><th style="width:20%">사업</th><th style="width:10%">전체 예산</th><th style="width:9%">뽑은 수</th><th style="width:11%">과제당</th><th style="width:17%">누가 주관하나 (원문)</th><th style="width:16%">캐스피온 · 노빗 구도</th><th>걸리는 점</th></tr>
+<tr><td><b>중기부 중소제조 특화 멀티 AI 에이전트</b></td><td>—</td><td><span class="num">12개</span><br>(2단계 8개)</td><td>3억 · 6개월<br>(2단계 39억)</td><td>AI 개발(공급) + 제조(수요) 중소기업 컨소시엄. 업종에 뷰티·제약</td><td>노빗 공급 + 캐스피온 수요</td><td>’27.2 공고 · 3월 접수</td></tr>
+<tr><td><b>중기부 중소제조기업 피지컬AI 실증</b></td><td>’27~’29 총 5,061억</td><td><span class="num">수작업 79개</span><br>위험공정 39개</td><td>10억(수작업) · 20억(위험공정)</td><td>제조 중소기업이 신청</td><td>캐스피온 주관 + 로봇 공급기업 + 노빗</td><td>’27 상반기. 패치 수작업(K뷰티), 안테나 도금·금형(뿌리)</td></tr>
+<tr><td><b>산업부 제조 암묵지 AI 솔루션</b></td><td>신규 2,434억</td><td><span class="num">신규 147개</span></td><td>연 13억 이상</td><td>기업·대학·연구기관 등</td><td>캐스피온 주관 + 노빗 + 대학·연구기관</td><td>’27.1월부터 차례로. 배합·코팅 숙련자 노하우</td></tr>
 </table>
-<div class="note">캐스피온 자격(전자공시 2025 사업보고서): 중소기업 · 벤처기업, 코스닥 상장, 「아연공기전지 및 통신부문 연구소를 운영 중」 → 중소기업 대상 과제의 주관 자격 충족. <span class="src">출처: <a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319000021">전자공시 사업보고서</a></span></div>
+<div class="note src">원문: NIPA 2026 공모안내서(AI 에이전트 융합·확산 16513, 가상융합 16505, AI 바우처 16516) · 현장실증 R&amp;D 모집공고(NIPA 17032) · 중기부 공고 제2026-695호(2027 스마트공장 구축지원) · 중기부 「2027 스마트제조혁신 지원사업 통합공고」 · 산업부 「2027 산업기술혁신사업 통합시행계획」(공고 2026-754) · 2026 과기정통부·산업부·중기부 AX 통합공고. 경쟁률은 공개 자료에서 찾지 못함.</div>
 
-<h2>③ 주제 후보 — 이연수 대표님 아이디어는 재료 중 하나</h2>
+
+<h3 id="b2d">2-4. 규모에 따라 그림이 달라집니다</h3>
+<div class="two">
+<div class="box"><h3>큰 길 (5억~10억 원 이상)</h3>
+<ul>
+<li><b>해당:</b> NIPA 에이전트·현장실증, 중기부 피지컬AI 실증, 산업부 암묵지.</li>
+<li><b>좋은 점:</b> 노빗이 AI 개발로 기여하고, 캐스피온 기존 연구원·실무진 인건비도 과제비로 잡을 수 있음(NIPA 「참여인력(기존, 신규) 인건비는 현금 또는 현물로 계상 가능」, 연구개발비 사용 기준 제65조). 과제에 필요한 연구 장비도 마련 가능(생산설비 증설이 목적이면 안 됨).</li>
+<li><b>문제:</b> 자리가 적음(NIPA 3~10개). 캐스피온 주관은 현장실증뿐이고 기업부설연구소·연구전담부서가 필요. 노빗 주관은 신설 회사라 실적 점수가 낮음. 계획서가 무거움(디지털트윈·데이터 파이프라인 등).</li>
+</ul></div>
+<div class="box"><h3>작은 길 (1~2억 원)</h3>
+<ul>
+<li><b>해당:</b> AI 바우처(수요기업당 최대 2억), 스마트공장 피지컬AI 물류 분야(최대 2억).</li>
+<li><b>좋은 점:</b> 자리가 많음(바우처 약 130개, 스마트공장 정부일반형 428개사). 계획서가 비교적 가벼움.</li>
+<li><b>문제:</b> 마감이 코앞 — 바우처는 노빗이 <b>1월 12일까지</b> 공급기업으로 등록해야 하고(추가 모집 예정 없음), 자체 개발 증빙과 제품 단가표가 필요. 스마트공장은 <b>1월 6일</b> 신청 마감이고 그 전에 공급기업 등록이 끝나 있어야 함. 금액이 작아 <b>우리 인건비 정도</b>의 규모.</li>
+</ul></div>
+</div>
+
+<h3 id="b2e">2-5. 평가와 난이도</h3>
+<ul>
+<li><b>뽑는 방식:</b> 외부 평가위원(7인 내외)이 점수를 매겨 일정 점수(예: 현장실증 70점, AI 바우처 60점) 이상인 과제 가운데 <b>고득점순</b>으로, 예산 안에서 뽑습니다. 경쟁률은 공개 자료에서 찾지 못했습니다.</li>
+<li><b>난이도:</b> NIPA는 자리가 적고 금액이 커서 한 자리를 두고 경쟁이 셉니다. 중기부·산업부는 같은 주제로 12~147개를 뽑아 자리가 훨씬 많습니다.</li>
+<li><b>점수에서 걸리는 것 (예: 현장실증):</b> 핵심기술 연계 20 · 현장적용 현실성 20 · <b>지역기여도 15</b>(전북) · 데이터·디지털트윈 각 10.</li>
+</ul>
 <table>
-<tr><th style="width:26%">주제</th><th>무엇을</th><th style="width:20%">데이터</th><th style="width:20%">맞는 공고</th></tr>
-<tr><td><b>공장 기록·보고 AI 에이전트</b> (계기판 사진 + QR)</td><td>작업자가 설비마다 붙은 QR과 계기판을 폰으로 찍기만 하면 AI가 수치를 읽어 일일보고를 채우고, 이상을 알리고, 질문에 답함. 센서·설비 연결보다 싸고 빨리 시작</td><td>지금부터 쌓음 (사진)</td><td>① 멀티 AI 에이전트</td></tr>
-<tr><td><b>패치 약품 배합 최적화 AI</b> (이연수 대표님 제안)</td><td>약품 여러 가지를 조금씩 바꾸는 실험의 결과를 AI로 미리 예측해 시험 횟수·시간을 줄임. 여드름 패치 → 화장품 전반</td><td>배합·실험 기록 (형태 확인)</td><td>② 암묵지 · ① 에이전트</td></tr>
-<tr><td><b>원단 처방 → 흡수율·안정도 예측</b></td><td>오래 걸리는 안정도 시험 결과를 초기 데이터로 미리 예측</td><td>처방·코팅 조건·시험 기록</td><td>② 암묵지</td></tr>
-<tr><td><b>코팅·타발 숙련자 노하우 AI</b></td><td>숙련자가 손감각으로 맞추던 공정 조건을 AI가 추천</td><td>공정 조건·불량 기록</td><td>② 암묵지</td></tr>
-<tr><td><b>패치 수작업 공정 로봇+AI</b></td><td>사람 손이 많이 가는 공정을 로봇과 AI로</td><td>작업 영상·공정 기록</td><td>③ 피지컬AI (수작업)</td></tr>
-<tr><td><b>안테나 도금·금형 공정 AI</b></td><td>위험·유해 공정의 조건 관리·이상 감지</td><td>안테나 품질 기록 (확인)</td><td>③ 피지컬AI (위험공정)</td></tr>
+<tr><th style="width:26%">짜임</th><th>맞는 과제</th><th style="width:34%">한계</th></tr>
+<tr class="pick"><td><b>가. 캐스피온 주관</b> + 노빗 참여(공동·공급)</td><td>현장실증(NIPA), 중기부 피지컬AI 실증, 산업부 암묵지</td><td>캐스피온에 IT 인력이 적음 → 노빗(이지현·최원조)이 수행 인력으로 들어가고 필요하면 개발자를 더 넣음</td></tr>
+<tr><td><b>나. 노빗 주관</b> + 캐스피온 수요기업</td><td>NIPA 에이전트·가상융합, 중기부 멀티 AI 에이전트</td><td>노빗은 새로 만든 회사라 <b>업력·수행역량·실적 점수가 낮음</b></td></tr>
 </table>
 
-<h2>④ 사람 구성</h2>
+<h2 id="b3">3. 사람 구성</h2>
 <table>
-<tr><th style="width:24%">누구</th><th style="width:26%">소속</th><th>하는 일</th></tr>
-<tr><td><b>이지현</b></td><td>우리 회사 (또는 캐스피온 겸직)</td><td>과제 총괄·기획, 현장 업무 설계</td></tr>
-<tr><td><b>최원조</b></td><td>우리 회사 (또는 캐스피온 겸직) — 연구책임자 후보</td><td>AI 개발 책임 (사내 설치형 LLM 구축 경험)</td></tr>
-<tr class="pick"><td><b>캐스피온 R&amp;D 인력</b> (IT가 아닌 인력)</td><td>캐스피온 (그대로)</td><td>패치 처방·공정, 안테나 RF·도금·금형 담당 — 공정 지식·데이터·현장 검증. 이미 받는 인건비를 과제의 현물 부담으로 인정받을 수 있음</td></tr>
-<tr><td>개발자 · 청년 신규</td><td>우리 회사 또는 캐스피온</td><td>개발·데이터 운영 (채용 예정, 과제 규모에 맞춰)</td></tr>
+<tr><th style="width:24%">누구</th><th style="width:28%">소속</th><th>하는 일</th></tr>
+<tr><td><b>이지현</b></td><td>노빗 (또는 캐스피온 겸직)</td><td>과제 총괄·기획, 현장 업무 설계</td></tr>
+<tr><td><b>최원조</b></td><td>노빗 (또는 캐스피온 겸직) — 수행기관 인력</td><td>AI 개발 책임</td></tr>
+<tr class="pick"><td><b>캐스피온 R&amp;D 인력</b> (IT가 아닌 인력도)</td><td>캐스피온</td><td>패치 처방·공정, 안테나 RF·도금·금형 — 공정 지식·데이터·현장 검증</td></tr>
+<tr><td>개발자 · 청년 신규</td><td>노빗 또는 캐스피온</td><td>개발·데이터 운영 (과제 규모에 맞춰 채용)</td></tr>
 </table>
-<div class="note">참여연구원·연구책임자가 꼭 연구소 소속일 필요는 없음 — 신청 기관 소속이면 되고, 겸직 허가가 있으면 다른 회사 사람도 책임자가 될 수 있음(중소기업 기술개발 지원사업 운영요령 제37조). 과제 규모가 커지면 사람 수도 늘림.</div>
+<div class="note">참여 인력이 꼭 연구소 소속일 필요는 없음 — 신청 기관 소속이면 되고, 겸직 허가로 다른 회사 사람도 참여·책임 가능(중소기업 기술개발 지원사업 운영요령 제37조). 한 사람의 참여 비율 합은 100% 이하, 동시에 맡는 과제 수 제한(책임 3개·참여 5개).</div>
 
-<h2>⑤ 확인해야 할 제약 조건</h2>
+
+<h2 id="b4">4. 캐스피온이 얻는 것 — 과제 크기에 따라 다릅니다</h2>
+<div class="two">
+<div class="box"><h3>작은 과제 (1~2억 원)</h3>
+<ul>
+<li>과제 돈은 사실상 <b>우리(노빗) 인건비 정도</b>라 나누지 않습니다.</li>
+<li>대신 캐스피온은 <b>우리를 옆에 붙여 AI를 해 볼 수 있습니다</b> — 캐스피온 현장에 AI를 들이는 일을 우리가 곁에서 같이 합니다.</li>
+</ul></div>
+<div class="box"><h3>큰 과제 (5억~10억 원 이상)</h3>
+<ul>
+<li><b>노력과 돈을 나눠</b> 캐스피온도 과제비를 <b>실비로 쓸 수 있습니다</b>.</li>
+<li>공장 연구원·실무진 인건비를 정부 과제비로 잡을 수 있고, 과제에 필요한 연구 장비도 마련할 수 있습니다.</li>
+<li>「AI 연구를 하는 제조 회사」라는 실적이 남습니다.</li>
+</ul></div>
+</div>
+<p class="note">자기 부담은 보통 총사업비의 25%, 그중 실제 현금은 그 10%(총사업비의 약 2.5%)이고 나머지는 인건비 등 현물입니다.</p>
+
+<h2 id="b5">5. 확인해야 할 것</h2>
 <table>
-<tr><th style="width:26%">무엇</th><th>내용</th><th style="width:16%">누가 확인</th></tr>
-<tr><td>자기 부담</td><td>정부 75% · 기업 25%가 보통(피지컬AI 실증은 70%). 기업 몫 25% 중 <b>현금은 그 10%</b>(총사업비의 약 2.5%), 나머지는 인건비 등 현물. 원문 예: 기업 부담 3.34억 원 = 현금 0.34억 원 이상 + 현물 3억 원 이하. 사업마다 공고로 확인</td><td>본 공고</td></tr>
-<tr><td>연구소 인정 여부</td><td>공시에 연구소 운영이 있으나 한국산업기술진흥협회 인정 여부는 공개 자료로 확인 안 됨 → 인정서 사본</td><td>캐스피온</td></tr>
-<tr><td>업종 인정</td><td>패치가 「뷰티」「제약」 또는 「K뷰티 수작업」 업종으로 인정되는지 · 안테나 도금·금형이 뿌리기업 확인 대상인지</td><td>캐스피온 · 전담기관</td></tr>
-<tr><td>데이터</td><td>배합·시험·공정 기록이 있는지, 어떤 형태(엑셀·수기·사진)인지 — 데이터가 없으면 심사에서 약함</td><td>캐스피온</td></tr>
-<tr><td>사람 규칙</td><td>이름만 올리고 일하지 않으면 안 됨 · 한 사람이 동시에 맡는 과제 수 제한(책임자 3개·참여 5개) · 한 사람의 참여 비율 합 100% 이하 · 소속은 협약 전까지</td><td>우리 · 캐스피온</td></tr>
-<tr><td>서류</td><td>중소기업 확인서, 4대 보험 · 납세 증명 등 공고별 서류</td><td>각 회사</td></tr>
+<tr><th style="width:24%">무엇</th><th>내용</th><th style="width:15%">누가</th></tr>
+<tr><td>재무</td><td>2025 전자공시(별도): 부채비율 23.6%, 유동비율 336%, 자본잠식 없음. 3년 연속 영업손실이라 현장실증 공고의 「사후관리」 기준에 해당(신청 제외 기준은 아님). 재무 점수가 있는 사업은 불리할 수 있음</td><td>확인 완료 · 사업별 재확인</td></tr>
+<tr><td>2027 신규 여부</td><td>NIPA 에이전트·가상융합을 2027년에 새로 뽑는지, 지정 분야(뷰티·제조)를 둘 수 있는지</td><td>NIPA</td></tr>
+<tr><td>인건비</td><td>R&amp;D 과제에서 캐스피온 기존 인력 인건비를 정부 돈으로 잡는 것을 허용하는지</td><td>사업별 공고</td></tr>
+<tr><td>연구소 · 업종</td><td>연구소 정부 인정서 · 패치가 뷰티/제약/K뷰티 수작업으로 인정되는지 · 안테나 도금·금형 뿌리기업 확인</td><td>캐스피온</td></tr>
+<tr><td>공장 · 데이터</td><td>패치 공장·설비 소유 주체 · 배합·시험·공정 기록의 형태(엑셀·종이·사진)</td><td>캐스피온</td></tr>
+<tr><td>서류</td><td>노빗 법인 등기·사업자등록·중소기업 확인서 일정(바우처 1.12)</td><td>노빗</td></tr>
 </table>
-<div class="note">정리 기준일 2026-12-31. 공고 규모·시기는 2027 통합공고·시행계획 원문의 숫자이며, 본 공고에서 바뀔 수 있습니다.</div>
-</body></html>
+<h2 id="b6">6. 현장실증 R&amp;D 자세히 — 짜임 · 전북 거점 · 청년 채용 · 1월 8일 마감</h2>
+<p class="src">원문: 캠틱 모집공고(수정공고 제2026-25호)·대상기술 조사서·서식, 그리고 캠틱 공지(12-22)의 12월 18일 사업설명회 자료와 수요·공급기업 공개 명단.</p>
+<h3 id="b6a">짜임 — 세 곳이 반드시 같이 들어갑니다</h3>
+<table>
+<tr><th style="width:18%">누가</th><th>하는 일 (원문)</th><th style="width:28%">돈 받는 방식</th></tr>
+<tr><td><b>캐스피온</b> — 현장실증 수요기업(프로젝트 주관)</td><td>현장 문제 정의, 공정·설비·데이터 제공, 연구개발·적용 효과 실증. 연구책임자 참여율 30% 이상(부서장급 권고), 발표도 연구책임자. 신청일에 <b>기업부설연구소 또는 연구전담부서</b> 필요</td><td>정부지원금을 직접 받고, 민간부담금을 냄</td></tr>
+<tr><td><b>노빗(우리)</b> — 기술 공급기업</td><td>현장 적용 솔루션 개발, 설비·시스템 데이터 연결, 설치·운전·안정화. 별도 등록 절차 없음</td><td>캐스피온과 용역계약(직접비의 40% 이내)</td></tr>
+<tr><td><b>지정 연구기관</b></td><td>공고 목록 26개 기술을 만든 기관만 가능(전북대·생산기술연구원·카이스트·성균관대 등). 기술 제공과 AI 모델 고도화. 담당자와 사전 협의 필수</td><td>캐스피온과 위탁연구 계약(국비 1억 이하)</td></tr>
+</table>
+<p class="note">패치에 맞는 기술 후보: 생산·품질·설비관리 업무지원(전북대, 「쓰던 설비·MES·엑셀 그대로」) · 설비 이상탐지·고장예측(전북대) · 품질 이상→원인 분석→재작업 지시 에이전트. 기존 상용 제품만 갖다 쓰는 것은 불가.</p>
+<div class="two">
+<div class="box"><h3 id="b6b">전북 거점</h3><ul>
+<li>공급기업이 <b>선정 뒤 과제가 끝나기 전까지</b> 전북에 연구 거점(연구소·전담부서)을 마련. 신청 때는 확약서로 가능</li>
+<li>거점 자체는 점수가 아님. 다만 <b>지역기여도 15점</b>(100점 중)이 따로 있어 전북 공장이 없으면 불리</li>
+<li>회사 소재지 제한은 없음(실증 사업장을 명시)</li></ul></div>
+<div class="box"><h3 id="b6c">청년 5억당 1명</h3><ul>
+<li><b>캐스피온</b>이 만 18~34세 청년을 참여연구원으로 새로 채용(7억→1명, 10억→2명)</li>
+<li>1년 이상 전일(참여율 100%) 유지. 못 지키면 그 인력 인건비 전액 불인정</li>
+<li>신규 인력은 현금 인건비 가능 → 캐스피온 안에 AI 인력이 생김</li></ul></div>
+</div>
+<h3 id="b6d">돈 — 10억이면</h3>
+<ul>
+<li>총사업비 13.34억 = 정부 10억 + 캐스피온 부담 3.34억(현금 3,400만 원 이상, 나머지 현물). 현금은 협약 전 입금</li>
+<li>인건비는 총사업비의 <b>30% 이내</b>, 연구기관 국비 1억 이하, 간접비 5% 이내. 현물은 캐스피온 기존 연구원 급여와 5년 이내 장비(구입가의 20% 이내)</li>
+<li>성과는 캐스피온 소유 원칙. 종료 뒤 5년간 제조 데이터 제공</li>
+</ul>
+<h3 id="b6e">1월 8일 마감이 빠듯한 이유</h3>
+<table>
+<tr><th style="width:22%">걸리는 것</th><th>원문과 사정</th></tr>
+<tr><td>날짜·방식</td><td>1월 8일(금) 15시까지 전주 캠틱 <b>방문 접수만</b>, 인쇄본 10부 + USB. 연장 불가, 서류 하나라도 빠지면 접수 불가, 접수 뒤 수정 불가</td></tr>
+<tr><td>연구기관 동의</td><td>기술 담당자와 사전 협의 필수, 세 곳의 인감을 확약서 한 장에. 12월 18일 기술상담은 이미 지남</td></tr>
+<tr><td>계획서</td><td>디지털트윈(실제 설비 데이터 연동)과 표준 방식 데이터 파이프라인·장비 연결·보안 계획이 필수 — 패치 설비는 아직 컴퓨터 연결이 없음</td></tr>
+<tr><td>서류</td><td>세 곳의 사업자등록·등기·납세·4대보험·3년 재무제표 등. 노빗은 곧 등기라 1월 8일까지 갖추기 어려움</td></tr>
+<tr><td>일정</td><td>접수 뒤 1.13~14 공장 현장점검 → 1.18~19 발표 → 1.21 확정</td></tr>
+</table>
+<h3 id="b6f">그래도 해 볼 만한 이유</h3>
+<ul>
+<li>공개 명단 기준 <b>수요기업 7개사 · 공급기업 53개사</b>, 뽑는 수 10개 이상 — 실제 공장을 내놓는 주관기업이 귀함</li>
+<li>2030년까지 매년 모집(2027년 10개 → <b>2028년 14개</b> → 2029년 15개 → 2030년 17개). 이번이 어려우면 연구기관 사전 상담·데이터 준비로 2028년에 맞출 수 있음</li>
+</ul>
+<div class="note">정리 기준일 2027-01-02. 규모·시기·자리 수는 원문 숫자이며 2027 본 공고에서 바뀔 수 있습니다.</div>
+<script>
+(function(){var links=[].slice.call(document.querySelectorAll('#toc a'));var hs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))});
+function spy(){var y=window.scrollY+80,cur=0;for(var i=0;i<hs.length;i++){if(hs[i]&&hs[i].offsetTop<=y)cur=i}links.forEach(function(a,i){a.classList.toggle('on',i===cur)});}
+window.addEventListener('scroll',spy);spy();})();
+</script></body></html>
